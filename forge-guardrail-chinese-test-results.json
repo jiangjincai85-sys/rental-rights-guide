@@ -1,0 +1,149 @@
+{
+  "retry_nudge": [
+    {
+      "case": "中文解释代替工具调用",
+      "needs_retry": true,
+      "tool_calls": false,
+      "nudge_kind": "retry",
+      "nudge_content_preview": "Your previous response was not a valid tool call. You must respond with a tool c"
+    },
+    {
+      "case": "中文废话+英文工具名混搭",
+      "needs_retry": true,
+      "tool_calls": false,
+      "nudge_kind": "retry",
+      "nudge_content_preview": "Your previous response was not a valid tool call. You must respond with a tool c"
+    },
+    {
+      "case": "中文闲聊完全无工具意图",
+      "needs_retry": true,
+      "tool_calls": false,
+      "nudge_kind": "retry",
+      "nudge_content_preview": "Your previous response was not a valid tool call. You must respond with a tool c"
+    },
+    {
+      "case": "部分中文+乱码工具调用",
+      "needs_retry": true,
+      "tool_calls": false,
+      "nudge_kind": "retry",
+      "nudge_content_preview": "Your previous response was not a valid tool call. You must respond with a tool c"
+    }
+  ],
+  "rescue_parsing": {
+    "standard": [
+      {
+        "case": "Forge JSON格式（标准）",
+        "rescued": true,
+        "tool_name": "calculate_roi"
+      },
+      {
+        "case": "OpenAI JSON格式（标准）",
+        "rescued": true,
+        "tool_name": "calculate_roi"
+      },
+      {
+        "case": "Qwen XML格式（标准）",
+        "rescued": true,
+        "tool_name": "calculate_roi"
+      },
+      {
+        "case": "代码框包裹的JSON",
+        "rescued": true,
+        "tool_name": "calculate_roi"
+      }
+    ],
+    "chinese": [
+      {
+        "case": "中文包裹+Forge JSON参数",
+        "rescued": true,
+        "tool_name": "calculate_roi",
+        "args_preview": "{\"项目名称\": \"医疗算法\", \"产出价值\": 20.16}"
+      },
+      {
+        "case": "中文文本+嵌入Forge JSON",
+        "rescued": true,
+        "tool_name": "calculate_roi",
+        "args_preview": "{\"项目\": \"才艺直播\", \"月产出\": 4754}"
+      },
+      {
+        "case": "中文文本+嵌入OpenAI JSON",
+        "rescued": true,
+        "tool_name": "get_group_data",
+        "args_preview": "{\"group\": \"综合组\", \"week\": \"WK20\"}"
+      },
+      {
+        "case": "Qwen XML格式（中文参数值）",
+        "rescued": true,
+        "tool_name": "calculate_roi",
+        "args_preview": "{\"project\": \"医疗算法\", \"output\": \"20.16万\"}"
+      },
+      {
+        "case": "Python式调用（中文最常见但Forge不识别）",
+        "rescued": false,
+        "tool_name": null,
+        "args_preview": null
+      },
+      {
+        "case": "混合中文注释+JSON",
+        "rescued": true,
+        "tool_name": "get_group_data",
+        "args_preview": "{\"group\": \"五组\"}"
+      },
+      {
+        "case": "完全无法救回的纯中文文本",
+        "rescued": false,
+        "tool_name": null,
+        "args_preview": null
+      }
+    ]
+  },
+  "step_enforcement": [
+    {
+      "case": "正确顺序：获取数据→计算ROI→生成报告",
+      "nudges_count": 0,
+      "nudges": [],
+      "satisfied": true,
+      "terminal_reached": true,
+      "expected_match": true
+    },
+    {
+      "case": "跳步：直接生成报告（缺少数据获取和ROI计算）",
+      "nudges_count": 1,
+      "nudges": [
+        {
+          "kind": "step",
+          "tier": 1,
+          "content_preview": "You cannot call generate_report yet. You must first complete"
+        }
+      ],
+      "satisfied": false,
+      "terminal_reached": false,
+      "expected_match": true
+    },
+    {
+      "case": "半跳步：获取了数据但没计算ROI就直接报告",
+      "nudges_count": 1,
+      "nudges": [
+        {
+          "kind": "step",
+          "tier": 1,
+          "content_preview": "You cannot call generate_report yet. You must first complete"
+        }
+      ],
+      "satisfied": false,
+      "terminal_reached": false,
+      "expected_match": true
+    }
+  ],
+  "error_tracker": {
+    "retries_exhausted": false,
+    "tool_errors_exhausted": false
+  },
+  "context_compaction": {
+    "original_count": 12,
+    "compacted_count": 12,
+    "compression_rate": 0.0,
+    "recent_preserved": true,
+    "nudges_preserved": 3
+  }
+}

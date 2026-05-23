@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>粉条社群活跃度趋势看板</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0e1a;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;padding:24px;max-width:1200px;margin:0 auto}
+.hdr{text-align:center;padding:28px 0 20px;border-bottom:2px solid rgba(99,102,241,.25)}
+.hdr h1{font-size:26px;font-weight:700;background:linear-gradient(90deg,#a78bfa,#fbbf24,#4ade80);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr .meta{font-size:13px;color:#64748b;margin-top:6px}
+.sec{margin:28px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sec-head .lv{font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;color:#fff;letter-spacing:1px}
+.lv1{background:linear-gradient(90deg,#7c3aed,#a78bfa)}.lv2{background:linear-gradient(90deg,#d97706,#fbbf24)}.lv3{background:linear-gradient(90deg,#059669,#4ade80)}.lv4{background:linear-gradient(90deg,#dc2626,#f87171)}
+.sec-head h2{font-size:18px;font-weight:600;color:#f8fafc}
+.card{background:#111827;border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,.06);margin-bottom:16px}
+.ch{width:100%;height:300px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:#64748b;text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+td{font-size:13px;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.04)}
+tr:hover td{background:rgba(255,255,255,.02)}
+.bar{display:inline-block;height:6px;border-radius:3px;min-width:3px;vertical-align:middle;margin-right:5px}
+.ins{background:linear-gradient(135deg,#1a1040,#0f172a);border:1px solid rgba(139,92,246,.2);border-radius:14px;padding:20px;margin:24px 0}
+.ins h2{color:#c4b5fd;font-size:16px;margin-bottom:14px}
+.ins-item{margin-bottom:12px;padding:10px 14px;background:rgba(255,255,255,.03);border-radius:10px}
+.ins-item .t{font-size:14px;font-weight:600;margin-bottom:4px}
+.ins-item .d{font-size:13px;color:#cbd5e1;line-height:1.6}
+.hl{color:#fbbf24;font-weight:600}.red{color:#f87171;font-weight:600}.grn{color:#4ade80;font-weight:600}
+.ft{text-align:center;padding:16px;font-size:11px;color:#475569;border-top:1px solid rgba(255,255,255,.06)}
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{text-align:center;padding:12px;background:rgba(255,255,255,.03);border-radius:10px}
+.kpi .wk{font-size:11px;color:#64748b}.kpi .v{font-size:22px;font-weight:700}.kpi .d{font-size:11px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="hdr">
+<h1>粉条社群活跃度趋势看板</h1>
+<div class="meta">W16→W21 · 5群4类目 · L1总体→L2分类→L3群聊→L4用户级流失+沉默分析</div>
+</div>
+
+<!-- L1 总体 -->
+<div class="sec">
+<div class="sec-head"><span class="lv lv1">L1</span><h2>粉条新客全部群聊活跃趋势</h2></div>
+<div class="kpi-row">
+<div class="kpi"><div class="wk">W16</div><div class="v" style="color:#4ade80">33.6%</div><div class="d">36/107</div></div>
+<div class="kpi"><div class="wk">W18</div><div class="v" style="color:#fbbf24">31.9%</div><div class="d">60/188</div></div>
+<div class="kpi"><div class="wk">W19</div><div class="v" style="color:#f59e0b">19.6%</div><div class="d">47/240</div></div>
+<div class="kpi"><div class="wk">W20</div><div class="v" style="color:#f87171">17.0%</div><div class="d">49/289</div></div>
+<div class="kpi"><div class="wk">W21</div><div class="v" style="color:#ef4444">10.8%</div><div class="d">34/315</div></div>
+</div>
+<div class="card"><div id="c1" class="ch"></div></div>
+</div>
+
+<!-- L2 分类 -->
+<div class="sec">
+<div class="sec-head"><span class="lv lv2">L2</span><h2>各类目活跃率趋势</h2></div>
+<div class="card"><div id="c2" class="ch"></div></div>
+</div>
+
+<!-- L3 TOP/BOTTOM -->
+<div class="sec">
+<div class="sec-head"><span class="lv lv3">L3-TOP</span><h2>高活跃群聊（归零群·鞋服·陪跑营）</h2></div>
+<div class="card"><div id="c3t" class="ch"></div></div>
+</div>
+<div class="sec">
+<div class="sec-head"><span class="lv lv4">L3-BOTTOM</span><h2>低活跃群聊（基础客户·汽车）</h2></div>
+<div class="card"><div id="c3b" class="ch"></div></div>
+</div>
+
+<!-- L4 入群沉默率 -->
+<div class="sec">
+<div class="sec-head"><span class="lv lv4">L4 沉默</span><h2>入群沉默率分析（按群×按入群时间）</h2></div>
+<div class="card">
+<table>
+<tr><th>群名</th><th>类目</th><th>总成员</th><th>发言</th><th>沉默</th><th>总沉默率</th><th>老用户</th><th>老发言</th><th>老沉默率</th><th>新用户</th><th>新发言</th><th>新沉默率</th></tr>
+<tr><td>归零【游戏专属服务群】</td><td>🎮 游戏</td><td>14</td><td style="color:#4ade80">8</td><td>6</td><td><span class="bar" style="background:#f59e0b;width:9px"></span>42.9%</td><td>0</td><td>0</td><td>—</td><td>14</td><td>8</td><td><span class="bar" style="background:#f59e0b;width:9px"></span>42.9%</td></tr>
+<tr><td>快手粉条基础客户交流群</td><td>📦 综合</td><td>85</td><td>7</td><td style="color:#f87171">78</td><td><span class="bar" style="background:#ef4444;width:18px"></span>91.8%</td><td>8</td><td>4</td><td>50%</td><td style="color:#f87171">77</td><td>3</td><td><span class="bar" style="background:#ef4444;width:19px"></span><strong style="color:#ef4444">96.1%</strong></td></tr>
+<tr><td>快手粉条汽车行业交流群</td><td>🚗 二手车</td><td>59</td><td>7</td><td style="color:#f87171">52</td><td><span class="bar" style="background:#ef4444;width:18px"></span>88.1%</td><td>8</td><td>5</td><td>37.5%</td><td style="color:#f87171">51</td><td>2</td><td><span class="bar" style="background:#ef4444;width:19px"></span><strong style="color:#ef4444">96.1%</strong></td></tr>
+<tr><td>快手粉条鞋服行业交流群</td><td>👟 鞋服</td><td>114</td><td style="color:#4ade80">17</td><td>97</td><td><span class="bar" style="background:#f59e0b;width:17px"></span>85.1%</td><td style="color:#f87171">96</td><td>15</td><td><span class="bar" style="background:#f59e0b;width:17px"></span>84.4%</td><td>17</td><td>2</td><td>88.2%</td></tr>
+<tr><td>粉条游戏用户投流陪跑营</td><td>🎮 游戏</td><td>146</td><td>18</td><td style="color:#f87171">128</td><td><span class="bar" style="background:#f59e0b;width:18px"></span>87.7%</td><td style="color:#f87171">133</td><td>14</td><td><span class="bar" style="background:#f59e0b;width:18px"></span>89.5%</td><td>13</td><td>4</td><td>69.2%</td></tr>
+<tr style="background:rgba(255,255,255,.05)"><td><strong>总计</strong></td><td></td><td>418</td><td>57</td><td style="color:#f87171"><strong>361</strong></td><td><strong style="color:#ef4444">86.4%</strong></td><td>245</td><td>38</td><td>84.5%</td><td>172</td><td>19</td><td>89.0%</td></tr>
+</table>
+</div>
+<div class="card"><div id="c4" class="ch"></div></div>
+</div>
+
+<!-- L4 流失用户明细 -->
+<div class="sec">
+<div class="sec-head"><span class="lv lv4">L4 流失</span><h2>W20活跃→W21沉默 流失用户明细</h2></div>
+
+<div class="card">
+<div style="font-size:15px;font-weight:600;color:#f8fafc;margin-bottom:8px">🚗 二手车 · 汽车群 · 流失5人/留存5人</div>
+<table><tr><th>用户名</th><th>入群日期</th><th>UID合并</th><th>W20发言</th><th>W21</th><th>状态</th></tr>
+<tr><td>A 临沂永祥二手车虎弟</td><td>2026-05-06</td><td>44547988</td><td style="color:#fbbf24">40条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>快手平台-平安</td><td>2026-04-30</td><td>无</td><td>19条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>安萨路小王子</td><td>2026-05-06</td><td>1315594212</td><td>17条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>蓝牌货车赵二</td><td>2026-05-06</td><td>2639091694</td><td>15条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>易车刘伟</td><td>2026-05-06</td><td>3505572718</td><td>6条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div style="font-size:15px;font-weight:600;color:#f8fafc;margin-bottom:8px">👟 鞋服群 · 流失7人/留存13人</div>
+<table><tr><th>用户名</th><th>入群日期</th><th>UID合并</th><th>W20发言</th><th>W21</th><th>状态</th></tr>
+<tr><td><strong>TG Shoe Talk</strong></td><td>2026-04-24</td><td>1238441167</td><td style="color:#fbbf24"><strong>84条</strong></td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 核心流失</td></tr>
+<tr><td>皮博士</td><td>2026-05-06</td><td>547957907</td><td>6条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>礼物</td><td>2026-04-24</td><td>2705167913</td><td>3条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>沪上皇</td><td>2026-04-27</td><td>1748408938</td><td>2条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>零学</td><td>2026-04-27</td><td>1566630462</td><td>2条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>花天酒地少爷</td><td>2026-04-24</td><td>4195389684</td><td>1条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>百味人生</td><td>2026-04-30</td><td>308368778</td><td>1条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div style="font-size:15px;font-weight:600;color:#f8fafc;margin-bottom:8px">🎮 陪跑营 · 流失8人/留存11人</div>
+<table><tr><th>用户名</th><th>入群日期</th><th>UID合并</th><th>W20发言</th><th>W21</th><th>状态</th></tr>
+<tr><td><strong>小凡不平凡</strong></td><td>2026-04-29</td><td>2071027550</td><td style="color:#ef4444"><strong>107条</strong></td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 最核心流失</td></tr>
+<tr><td><strong>Z</strong></td><td>2026-04-24</td><td>1864361546</td><td style="color:#fbbf24"><strong>31条</strong></td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 核心流失</td></tr>
+<tr><td>姜·星宇</td><td>2026-05-06</td><td>2981051240</td><td>18条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>臻嘉</td><td>2026-04-26</td><td>5117663067</td><td>9条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>3.9</td><td>2026-04-30</td><td>2809115747</td><td>6条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>MChen</td><td>2026-04-24</td><td>4376359629等8个</td><td>6条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>川富.</td><td>2026-04-30</td><td>2709907605</td><td>1条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+<tr><td>nozomi</td><td>2026-04-24</td><td>2239267721</td><td>1条</td><td style="color:#ef4444">0</td><td style="color:#f87171">❌ 流失</td></tr>
+</table>
+</div>
+
+<div class="card">
+<div style="font-size:15px;font-weight:600;color:#f8fafc;margin-bottom:8px">📦 综合群 · 流失12人/留存4人 · 🎮 归零群 · 流失2人/留存7人</div>
+<table><tr><th>群</th><th>用户名</th><th>入群日期</th><th>UID合并</th><th>W20发言</th><th>W21</th></tr>
+<tr><td>📦 综合</td><td>快手平台-小汤圆</td><td>内部</td><td>无</td><td style="color:#4ade80">41→13留存</td><td style="color:#4ade80">✅</td></tr>
+<tr><td>📦 综合</td><td>全国工伤处理彭老师</td><td>2026-05-13</td><td>5126259等</td><td>6→0</td><td style="color:#f87171">❌</td></tr>
+<tr><td>📦 综合</td><td>莒县血浆捐献邀约</td><td>2026-05-14</td><td>2949293473</td><td>3→0</td><td style="color:#f87171">❌</td></tr>
+<tr><td>🎮 归零</td><td>王烁</td><td>2026-05-06</td><td>无</td><td style="color:#fbbf24">21→0</td><td style="color:#f87171">❌</td></tr>
+<tr><td>🎮 归零</td><td>快手平台-泡沫</td><td>内部</td><td>无</td><td style="color:#fbbf24">12→0</td><td style="color:#f87171">❌</td></tr>
+</table>
+</div>
+</div>
+
+<!-- 观点 -->
+<div class="ins">
+<h2>💡 核心观点</h2>
+<div class="ins-item"><div class="t" style="color:#ef4444">86.4%入群沉默率——418人中361人从不发言</div><div class="d">总沉默率86.4%，综合群和二手车新用户沉默率高达<span class="red">96.1%</span>。77人入综合群仅3人发言，51人入二手车群仅2人发言。<span class="red">拉人进群≠激活人</span>，大部分人进了群就沉默了。</div></div>
+<div class="ins-item"><div class="t" style="color:#fbbf24">核心流失：3个高贡献用户沉默导致活跃率崩塌</div><div class="d">陪跑营"小凡不平凡"107→0、"Z"31→0，鞋服"TG Shoe Talk"84→0，二手车"虎弟"40→0。这4人W20贡献<span class="hl">262条消息</span>，W21全部消失。一个核心用户沉默，整个群活跃度就塌了。</div></div>
+<div class="ins-item"><div class="t" style="color:#a78bfa">入群时间规律：5月入群的新用户沉默率89%</div><div class="d">新用户（5月入群）沉默率89%，比老用户（4月底前）84.5%还高。说明<span class="hl">越晚入群越容易沉默</span>——可能是入群时缺少引导和破冰环节。</div></div>
+<div class="ins-item"><div class="t" style="color:#4ade80">归零群例外：6人小群42.9%沉默率，远低于大群86%</div><div class="d">归零群仅6人但8人发言（含跨群发言），沉默率42.9%。验证小群高粘规律。<span class="grn">建议：把100+人的大群拆成20人小组，复制归零群模式</span>。</div></div>
+</div>
+
+<div class="ft">粉条社群运营 · 活跃度监控 · L1→L2→L3→L4 · 2026-05-23</div>
+
+<script>
+const W=['W16\n4.20-4.26','W18\n4.27-5.03','W19\n5.04-5.10','W20\n5.11-5.17','W21\n5.18-5.24'];
+function mk(n,d,c,w,mark){var o={name:n,type:'line',symbol:'circle',symbolSize:8,smooth:true,lineStyle:{width:w,color:c},itemStyle:{color:c},data:d,connectNulls:true};if(mark)o.markPoint={data:[{type:'max',name:'峰值',symbolSize:36}]};return o}
+function iC(id,series,unit,ymax){var ch=echarts.init(document.getElementById(id));ch.setOption({tooltip:{trigger:'axis'},legend:{data:series.map(function(s){return s.name}),top:6,textStyle:{color:'#94a3b8',fontSize:12}},grid:{left:60,right:20,top:48,bottom:36},xAxis:{type:'category',data:W,axisLabel:{color:'#94a3b8',fontSize:11,interval:0},axisLine:{lineStyle:{color:'#334155'}}},yAxis:{type:'value',max:ymax,axisLabel:{color:'#94a3b8',formatter:function(v){return v+unit}},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}}},series:series});return ch}
+
+var c1=iC('c1',[mk('总活跃率',[33.6,31.9,19.6,17.0,10.8],'#f8fafc',4,true),mk('发言人数',[36,60,47,49,34],'#4ade80',2),mk('群人数',[107,188,240,289,315],'#94a3b8',2)],'%',70);
+var c2=iC('c2',[mk('二手车',[null,0,23.1,9.1,4.4],'#c084fc',3),mk('鞋服',[34.1,29.3,17.6,16.0,13.0],'#fbbf24',3),mk('综合',[null,0,0,25.0,4.6],'#fb7185',3),mk('游戏(2群)',[33.3,36.0,20.8,17.8,15.0],'#4ade80',3,true)],'%',90);
+var c3t=iC('c3t',[mk('归零群',[null,null,66.7,83.3,66.7],'#4ade80',3,true),mk('鞋服群',[34.1,29.3,17.6,16.0,13.0],'#fbbf24',3),mk('陪跑营',[33.3,36.0,18.0,13.9,12.1],'#22d3ee',3)],'%',90);
+var c3b=iC('c3b',[mk('基础客户群',[null,0,0,25.0,4.6],'#fb7185',3,true),mk('汽车群',[null,0,23.1,9.1,4.4],'#c084fc',3)],'%',50);
+// L4 沉默率图
+var c4=iC('c4',[mk('总沉默率',[42.9,91.8,88.1,85.1,87.7],'#ef4444',4),mk('老用户沉默率',[null,50.0,37.5,84.4,89.5],'#f59e0b',3),mk('新用户沉默率',[42.9,96.1,96.1,88.2,69.2],'#a78bfa',3)],'%',100);
+// x axis for c4 needs different labels
+c4.setOption({xAxis:{type:'category',data:['归零群','综合群','汽车群','鞋服群','陪跑营'],axisLabel:{color:'#94a3b8',fontSize:12,interval:0}},tooltip:{trigger:'axis',formatter:function(p){return p[0].axisValue+'<br>'+p.map(function(x){return x.marker+x.seriesName+': '+x.value+'%'}).join('<br>')}}});
+
+window.addEventListener('resize',function(){c1.resize();c2.resize();c3t.resize();c3b.resize();c4.resize()});
+</script>
+</body>
+</html>

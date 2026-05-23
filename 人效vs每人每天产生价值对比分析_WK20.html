@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人效 vs 每人每天产生价值 对比分析 — 第二十周</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#f5f7fa;color:#333;line-height:1.7}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.header{background:linear-gradient(135deg,#1a237e,#283593);color:#fff;padding:30px;border-radius:12px;margin-bottom:20px;text-align:center}
+.header h1{font-size:26px;margin-bottom:6px}
+.header .subtitle{font-size:13px;opacity:0.85}
+.header .badge{padding:6px 14px;border-radius:20px;font-size:12px;display:inline-block;margin:8px 4px 0}
+.section{background:#fff;border-radius:12px;padding:24px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.section-title{font-size:18px;color:#1a237e;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e8eaf6}
+.chart-box{width:100%;height:400px;margin:12px 0}
+.chart-box-sm{width:100%;height:180px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+th{background:#e8eaf6;color:#1a237e;padding:8px 10px;text-align:left;font-weight:600;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #f0f0f0}
+tr:hover td{background:#f8f9ff}
+.up{color:#c62828;font-weight:700}
+.down{color:#2e7d32;font-weight:700}
+.tag-up{background:#ffebee;color:#c62828;padding:1px 5px;border-radius:3px;font-size:11px;font-weight:700}
+.tag-down{background:#e8f5e9;color:#2e7d32;padding:1px 5px;border-radius:3px;font-size:11px;font-weight:700}
+.tag-neutral{background:#f5f5f5;color:#666;padding:1px 5px;border-radius:3px;font-size:11px}
+.insight-box{background:#e8eaf6;border-left:4px solid #3f51b5;padding:14px;margin:10px 0;border-radius:4px;font-size:13px}
+.insight-box.warn{border-color:#e65100;background:#fff3e0}
+.insight-box.ok{border-color:#2e7d32;background:#e8f5e9}
+.insight-box h4{color:#1a237e;margin-bottom:6px;font-size:14px}
+.rank-change{display:inline-block;margin:0 4px;font-weight:700}
+.rank-up{color:#c62828}
+.rank-down{color:#2e7d32}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0}
+.card{background:linear-gradient(135deg,#e8eaf6,#c5cae9);padding:18px;border-radius:10px;text-align:center}
+.card .title{font-size:12px;color:#5c6bc0;margin-bottom:4px}
+.card .value{font-size:24px;font-weight:700;color:#1a237e}
+.card .desc{font-size:11px;color:#7986cb;margin-top:3px}
+.card.highlight{background:linear-gradient(135deg,#fff3e0,#ffe0b2);box-shadow:0 0 0 2px #e65100}
+.formula{background:#f5f5f5;padding:3px 7px;border-radius:4px;font-family:monospace;font-size:12px}
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.scenario-card{border:1px solid #e0e0e0;border-radius:8px;padding:14px}
+.scenario-card .s-title{font-weight:700;font-size:13px;color:#1a237e}
+.scenario-card .s-detail{font-size:12px;color:#666;margin-top:4px}
+.scenario-card .s-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff;margin-top:6px}
+.tag-pj{display:inline-block;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:700;color:#fff;margin:0 2px}
+.footer{text-align:center;color:#999;font-size:11px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== 标题横幅 ===== -->
+<div class="header">
+  <h1>📊 人效 vs 每人每天产生价值 对比分析</h1>
+  <div class="subtitle">第二十周（2026.5.11–5.17） · 6个运营组 · 20个项目 · 总产出 3,630.81 万元</div>
+  <div><span class="badge" style="background:rgba(255,255,255,0.2)">两个指标统一为"万/人/天"，可直接对比</span></div>
+</div>
+
+<!-- ===== 第一屏：核心结论 ===== -->
+<div class="section">
+  <div class="section-title">🔑 核心结论</div>
+  <div class="card-grid">
+    <div class="card highlight">
+      <div class="title">排名最大跃升</div>
+      <div class="value">谈娟组 ↑2</div>
+      <div class="desc">人效第五 → 每人每天第三</div>
+    </div>
+    <div class="card">
+      <div class="title">排名下滑</div>
+      <div class="value">综合组/六组 ↓1</div>
+      <div class="desc">综合组第四→第五，六组第三→第四</div>
+    </div>
+    <div class="card">
+      <div class="title">锁定不变</div>
+      <div class="value">3组锁定</div>
+      <div class="desc">三组第一、五组第二、二组第六</div>
+    </div>
+  </div>
+
+  <div class="insight-box" style="margin-top:10px">
+    <h4>💡 一句话结论</h4>
+    <p><strong>排名差异根源：管理岗分摊拖低人效</strong>。人效的分母是"挂靠人力（含管理岗）"，挂了一堆督导、支持岗人头，但产出只靠一线员工做；每人每天只看一线出勤，所以值更高。谈娟组挂了6.53人（含谈娟本人及支持岗），但一线出勤日均仅2.3人，等于管理岗分摊把分母拖大，人效自然低（8.98万/人/天），调到一线口径后冲到25.65万/人/天。</p>
+    <p style="margin-top:4px"><strong>目标场景对照</strong>：看编制利用率→用人效（管理岗分摊大不大）；看一线效率→用每人每天（一线员工干得好不好）。</p>
+  </div>
+</div>
+
+<!-- ===== 第二屏：双指标柱状图 + 排名对比表（核心） ===== -->
+<div class="section">
+  <div class="section-title">📊 核心对比：人效 vs 每人每天产生价值</div>
+
+  <!-- 柱状图 -->
+  <div style="display:flex;gap:16px;font-size:12px;margin:8px 0">
+    <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1565c0;margin-right:4px"></span>人效（万/人/天）— 挂靠编制÷7天</div>
+    <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#e53935;margin-right:4px"></span>每人每天（万/人/天）— 实际出勤次数</div>
+  </div>
+  <div class="chart-box" id="chart-dual"></div>
+
+  <!-- 排名对比表 -->
+  <table style="margin-top:14px">
+    <tr>
+      <th>组别</th><th>督导</th><th>产出(万元)</th><th>挂靠</th><th>出勤</th>
+      <th>人效<br>(万/人/天)</th><th>排名</th>
+      <th>每人每天<br>(万/人/天)</th><th>排名</th>
+      <th>变化</th>
+    </tr>
+    <tr>
+      <td>三组</td><td>张津闻</td><td class="up">1,547.77</td><td>10.31</td><td>28.5</td>
+      <td class="up">21.45</td><td>🥇 第一</td>
+      <td class="up">54.31</td><td>🥇 第一</td>
+      <td><span class="tag-neutral">─</span></td>
+    </tr>
+    <tr>
+      <td>五组</td><td>贾婕</td><td class="up">655.68</td><td>6.42</td><td>17.7</td>
+      <td class="up">14.59</td><td>🥈 第二</td>
+      <td class="up">37.04</td><td>🥈 第二</td>
+      <td><span class="tag-neutral">─</span></td>
+    </tr>
+    <tr style="background:#fff8e1">
+      <td><strong>一组</strong></td><td>谈娟</td><td>410.33</td><td>6.53</td><td>16.0</td>
+      <td>8.98</td><td>第五</td>
+      <td class="up">25.65</td><td>🥉 第三</td>
+      <td><span class="rank-up">↑ 2</span></td>
+    </tr>
+    <tr>
+      <td>六组</td><td>贾婕</td><td>556.71</td><td>6.83</td><td>23.0</td>
+      <td>11.64</td><td>第三</td>
+      <td>24.20</td><td>第四</td>
+      <td><span class="rank-down">↓ 1</span></td>
+    </tr>
+    <tr>
+      <td>综合组</td><td>贾婕</td><td>417.25</td><td>5.88</td><td>22.1</td>
+      <td>10.14</td><td>第四</td>
+      <td>18.88</td><td>第五</td>
+      <td><span class="rank-down">↓ 1</span></td>
+    </tr>
+    <tr>
+      <td>二组</td><td>张子涵</td><td class="down">43.07</td><td>8.04</td><td>47.0</td>
+      <td>0.77</td><td>第六</td>
+      <td>0.92</td><td>第六</td>
+      <td><span class="tag-neutral">─</span></td>
+    </tr>
+    <tr style="background:#e8eaf6;font-weight:700">
+      <td>大盘</td><td>—</td><td>3,630.81</td><td>44.01</td><td>132.5</td>
+      <td>11.79</td><td>—</td><td>27.40</td><td>—</td><td>—</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ===== 第三屏：公式说明 + 适用场景 ===== -->
+<div class="section">
+  <div class="section-title">📐 指标怎么算 & 什么时候用</div>
+
+  <table>
+    <tr><th style="width:14%">指标</th><th style="width:32%">公式</th><th>单位</th><th>体现什么</th></tr>
+    <tr>
+      <td><strong>人效</strong></td>
+      <td><span class="formula">产出 ÷ 挂靠人力（含管理岗分摊）÷ 7</span></td>
+      <td>万/人/天</td>
+      <td>含管理岗分摊后，每份挂靠编制的日产出</td>
+    </tr>
+    <tr>
+      <td><strong>每人每天</strong></td>
+      <td><span class="formula">产出 ÷ 一线出勤次数</span></td>
+      <td>万/人/天</td>
+      <td>只看一线出勤人员，每个工作日的实际产出</td>
+    </tr>
+  </table>
+
+  <div style="font-size:12px;color:#666;margin:8px 0"><strong>关键差异</strong>：人效分母含管理岗分摊（如督导、支持岗），每人每天分母只计一线出勤。两个指标分母不同，单位统一为"万/人/天"后，可直接对比差异大小。</div>
+
+  <div class="scenario-grid">
+    <div class="scenario-card">
+      <div class="s-title">📆 年度预算/编制规划</div>
+      <div class="s-detail">纸面编制含管理岗分摊，稳定适合做年度对比，决定要不要加人/减人</div>
+      <div><span class="s-tag" style="background:#1565c0">用人效</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="s-title">📊 每周运营监控</div>
+      <div class="s-detail">一线出勤人数看得见，反映一线员工实时劳动效率</div>
+      <div><span class="s-tag" style="background:#e53935">用每人每天</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="s-title">🔍 跨组横向对比</div>
+      <div class="s-detail">如谈娟组人效低（管理岗分摊大）但每人每天高→一线效率有潜力</div>
+      <div><span class="s-tag" style="background:#e65100">双指标并看</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="s-title">🩺 人力缺口诊断</div>
+      <div class="s-detail">两指标差异大→管理岗占比高 vs 一线出勤不足</div>
+      <div><span class="s-tag" style="background:#e65100">看差异</span></div>
+    </div>
+  </div>
+
+  <!-- 差异归因放这里 -->
+  <div class="insight-box" style="margin-top:12px">
+    <h4>🎯 排名变化归因：管理岗分摊 vs 一线产出</h4>
+    <p><strong>谈娟组 ↑2</strong>：挂靠6.53人（含管理岗分摊），一线出勤仅16人天（日均2.3人），管理岗占比高 → 人效被拖低到第五。但一线效率很猛（25.65万/人/天），4个项目全线增长，调口径后直接第三。</p>
+    <p><strong>综合/六组 ↓1</strong>：综合组挂靠5.88人最少（管理岗比例低），含管理岗的人效看起来不差；但调到一线口径后，一线效率反而不如谈娟组。</p>
+    <p><strong>二组垫底</strong>：挂靠8.04人（含管理岗），一线出勤47人天（日均6.7人，管理岗占比较低），但产出仅43万。问题不在口径，在项目产出太弱，无论用哪个口径都是垫底。</p>
+  </div>
+</div>
+
+<!-- ===== 第四屏：各组项目贡献分析（佐证项目维度差异） ===== -->
+<div class="section">
+  <div class="section-title">🏗️ 各组项目支柱分析</div>
+  <p style="font-size:13px;color:#666;margin-bottom:12px">看每个组的产出依赖哪些项目，理解指标差异背后的项目结构</p>
+
+  <!-- 快速概览 -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+    <div style="background:#e8eaf6;padding:12px;border-radius:8px;text-align:center">
+      <div style="font-size:11px;color:#5c6bc0">三组·张津闻</div>
+      <div style="font-size:16px;font-weight:700;color:#1a237e">1,547.77万</div>
+      <div style="font-size:11px;color:#c62828">音乐44.7% + 舞蹈44.2%</div>
+    </div>
+    <div style="background:#e0f2f1;padding:12px;border-radius:8px;text-align:center">
+      <div style="font-size:11px;color:#00695c">五组·贾婕</div>
+      <div style="font-size:16px;font-weight:700;color:#00695c">655.68万</div>
+      <div style="font-size:11px;color:#00695c">粉条-游戏60.5% + 金条-医疗33.6%</div>
+    </div>
+    <div style="background:#fff3e0;padding:12px;border-radius:8px;text-align:center">
+      <div style="font-size:11px;color:#e65100">一组·谈娟</div>
+      <div style="font-size:16px;font-weight:700;color:#e65100">410.33万</div>
+      <div style="font-size:11px;color:#e65100">美妆50.5% + 美妆金牛34.2%</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+    <div style="background:#fce4ec;padding:12px;border-radius:8px;text-align:center">
+      <div style="font-size:11px;color:#c62828">六组·贾婕</div>
+      <div style="font-size:16px;font-weight:700;color:#c62828">556.71万</div>
+      <div style="font-size:11px;color:#c62828">⚠️ 社交-特效师占98.6%</div>
+    </div>
+    <div style="background:#fff8e1;padding:12px;border-radius:8px;text-align:center">
+      <div style="font-size:11px;color:#e65100">综合组·贾婕</div>
+      <div style="font-size:16px;font-weight:700;color:#e65100">417.25万</div>
+      <div style="font-size:11px;color:#e65100">⚠️ 金条-头客占96.5%</div>
+    </div>
+    <div style="background:#eceff1;padding:12px;border-radius:8px;text-align:center">
+      <div style="font-size:11px;color:#546e7a">二组·张子涵</div>
+      <div style="font-size:16px;font-weight:700;color:#546e7a">43.07万</div>
+      <div style="font-size:11px;color:#546e7a">泛知识61.1% + 二次元38.9%</div>
+    </div>
+  </div>
+
+  <!-- 6个组的迷你饼图 -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0">
+    <div><div style="font-size:12px;font-weight:700;color:#1a237e;text-align:center">三组·张津闻</div><div class="chart-box-sm" id="p-san"></div></div>
+    <div><div style="font-size:12px;font-weight:700;color:#00695c;text-align:center">五组·贾婕</div><div class="chart-box-sm" id="p-wu"></div></div>
+    <div><div style="font-size:12px;font-weight:700;color:#c62828;text-align:center">六组·贾婕</div><div class="chart-box-sm" id="p-liu"></div></div>
+    <div><div style="font-size:12px;font-weight:700;color:#e65100;text-align:center">综合组·贾婕</div><div class="chart-box-sm" id="p-zong"></div></div>
+    <div><div style="font-size:12px;font-weight:700;color:#e65100;text-align:center">一组·谈娟</div><div class="chart-box-sm" id="p-tan"></div></div>
+    <div><div style="font-size:12px;font-weight:700;color:#546e7a;text-align:center">二组·张子涵</div><div class="chart-box-sm" id="p-er"></div></div>
+  </div>
+
+  <!-- 发现 -->
+  <div class="insight-box warn" style="margin-top:10px">
+    <h4>⚠️ 集中度警示</h4>
+    <p><strong>六组</strong>社交-特效师占98.6% · <strong>综合组</strong>金条-头客占96.5%——这两个组的风险高度集中，一旦核心项目下滑，整组产出将剧烈波动。六组社交-特效师本周已下滑-11.70万（-2.09%）。</p>
+  </div>
+</div>
+
+<!-- ===== 第五屏：全量项目一览（补充） ===== -->
+<div class="section">
+  <div class="section-title">📋 全量项目一览</div>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>#</th><th>项目</th><th>组</th><th>类型</th><th>产出(万)</th><th>变化</th><th>趋势</th></tr>
+    <tr><td>1</td><td>音乐高价值主播</td><td>三组</td><td><span class="tag-pj" style="background:#5c6bc0">直播</span></td><td class="up">692.66</td><td class="up">+23.73</td><td><span class="tag-up">📈 1周</span></td></tr>
+    <tr><td>2</td><td>舞蹈高价值主播</td><td>三组</td><td><span class="tag-pj" style="background:#5c6bc0">直播</span></td><td class="down">683.48</td><td class="down">-11.95</td><td><span class="tag-down">📉 3周</span></td></tr>
+    <tr><td>3</td><td>社交-特效师</td><td>六组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td class="down">549.18</td><td class="down">-11.70</td><td><span class="tag-down">📉 2周</span></td></tr>
+    <tr><td>4</td><td>金条-头客</td><td>综合组</td><td><span class="tag-pj" style="background:#ff8f00">金条粉条</span></td><td class="up">402.51</td><td class="up">+89.77</td><td><span class="tag-up">📈</span></td></tr>
+    <tr><td>5</td><td>粉条-游戏</td><td>五组</td><td><span class="tag-pj" style="background:#ff8f00">金条粉条</span></td><td class="up">396.74</td><td class="up">+30.53</td><td><span class="tag-up">📈</span></td></tr>
+    <tr><td>6</td><td>金条-医疗</td><td>五组</td><td><span class="tag-pj" style="background:#ff8f00">金条粉条</span></td><td class="up">220.63</td><td class="up">+9.22</td><td><span class="tag-up">📈</span></td></tr>
+    <tr><td>7</td><td>美妆电商中小商家</td><td>一组</td><td><span class="tag-pj" style="background:#1565c0">磁力金牛</span></td><td class="up">207.12</td><td class="up">+3.01</td><td><span class="tag-up">📈</span></td></tr>
+    <tr><td>8</td><td>磁力金牛美妆</td><td>一组</td><td><span class="tag-pj" style="background:#1565c0">磁力金牛</span></td><td class="up">140.51</td><td class="up">+0.20</td><td><span class="tag-up">📈</span></td></tr>
+    <tr><td>9</td><td>传统文化高价值主播</td><td>三组</td><td><span class="tag-pj" style="background:#5c6bc0">直播</span></td><td class="up">95.32</td><td class="up">+6.07</td><td><span class="tag-up">📈 2周</span></td></tr>
+    <tr><td>10</td><td>直播大舞台高价值主播</td><td>三组</td><td><span class="tag-pj" style="background:#5c6bc0">直播</span></td><td class="up">76.31</td><td class="up">+0.79</td><td><span class="tag-up">📈 2周</span></td></tr>
+    <tr><td>11</td><td>磁力金牛大服饰</td><td>一组</td><td><span class="tag-pj" style="background:#1565c0">磁力金牛</span></td><td class="up">62.25</td><td class="up">+29.90</td><td><span class="tag-up">📈 2周</span></td></tr>
+    <tr><td>12</td><td>泛知识</td><td>二组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td class="down">26.30</td><td class="down">-0.26</td><td><span class="tag-down">📉 4周</span></td></tr>
+    <tr><td>13</td><td>村医</td><td>五组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td class="down">24.44</td><td class="down">-1.56</td><td><span class="tag-down">📉</span></td></tr>
+    <tr><td>14</td><td>二次元青娱</td><td>二组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td class="down">16.77</td><td class="down">-2.32</td><td><span class="tag-down">📉 2周</span></td></tr>
+    <tr><td>15</td><td>健康-医生认证</td><td>五组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td class="down">13.87</td><td class="down">-0.25</td><td><span class="tag-neutral">─</span></td></tr>
+    <tr><td>16</td><td>生活家</td><td>综合组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td>10.52</td><td>-0.04</td><td><span class="tag-neutral">─</span></td></tr>
+    <tr><td>17</td><td>AI创想家</td><td>六组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td class="down">6.58</td><td class="down">-0.27</td><td><span class="tag-down">📉 2周</span></td></tr>
+    <tr><td>18</td><td>影视-版权</td><td>综合组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td class="down">4.22</td><td class="down">-0.15</td><td><span class="tag-neutral">─</span></td></tr>
+    <tr><td>19</td><td>影视综</td><td>六组</td><td><span class="tag-pj" style="background:#78909c">打开理由</span></td><td class="down">0.95</td><td class="down">-0.09</td><td><span class="tag-neutral">─</span></td></tr>
+    <tr><td>20</td><td>粉条-鞋服</td><td>一组</td><td><span class="tag-pj" style="background:#ff8f00">金条粉条</span></td><td class="up">0.45</td><td class="up">+0.22</td><td><span class="tag-up">📈</span></td></tr>
+  </table>
+  </div>
+</div>
+
+<!-- ===== 出勤率数据（支撑） ===== -->
+<div class="section">
+  <div class="section-title">📋 人力数据（理解两个分母的差异）</div>
+  <table>
+    <tr><th>组别</th><th>挂靠人力<br>（含管理岗）</th><th>一线出勤<br>(人天)</th><th>日均一线<br>出勤</th><th>管理岗<br>占比估算</th><th>人效排名</th><th>每人每天排名</th></tr>
+    <tr style="background:#fff8e1"><td>谈娟组</td><td>6.53人</td><td>16.0</td><td>2.3人/天</td><td class="down">较高</td><td>第五</td><td class="up">第三 ↑2</td></tr>
+    <tr><td>张津闻组</td><td>10.31人</td><td>28.5</td><td>4.1人/天</td><td class="down">中等偏高</td><td>第一</td><td>第一 ─</td></tr>
+    <tr><td>贾婕五组</td><td>6.42人</td><td>17.7</td><td>2.5人/天</td><td class="down">中等偏高</td><td>第二</td><td>第二 ─</td></tr>
+    <tr><td>贾婕六组</td><td>6.83人</td><td>23.0</td><td>3.3人/天</td><td>中等</td><td>第三</td><td>第四 ↓1</td></tr>
+    <tr><td>综合组</td><td>5.88人</td><td>22.1</td><td>3.2人/天</td><td>较低</td><td>第四</td><td>第五 ↓1</td></tr>
+    <tr><td>张子涵组</td><td>8.04人</td><td>47.0</td><td>6.7人/天</td><td class="up">较低</td><td>第六</td><td>第六 ─</td></tr>
+  </table>
+</div>
+
+<div class="footer">
+  数据：社群项目产出数据情况wk20-1.xlsx + 出勤人力情况wk20-1.xlsx · 生成：2026-05-20 22:15
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+// 双指标柱状图
+(function(){
+  var chart = echarts.init(document.getElementById('chart-dual'));
+  chart.setOption({
+    tooltip:{trigger:'axis'},
+    legend:{data:['人效（万/人/天）','每人每天（万/人/天）'],bottom:0},
+    grid:{left:'7%',right:'5%',bottom:'14%',top:'6%'},
+    xAxis:{type:'category',data:['三组\n张津闻','五组\n贾婕','六组\n贾婕','综合组\n贾婕','一组\n谈娟','二组\n张子涵'],axisLabel:{fontSize:11}},
+    yAxis:{type:'value',name:'万/人/天'},
+    series:[
+      {name:'人效（万/人/天）',type:'bar',data:[21.45,14.59,11.64,10.14,8.98,0.77],itemStyle:{color:'#1565c0'},
+       barWidth:'30%',label:{show:true,position:'top',formatter:'{c}',fontSize:11,color:'#1565c0'}},
+      {name:'每人每天（万/人/天）',type:'bar',data:[54.31,37.04,24.20,18.88,25.65,0.92],itemStyle:{color:'#e53935'},
+       barWidth:'30%',label:{show:true,position:'top',formatter:'{c}',fontSize:11,color:'#e53935'}}
+    ]
+  });
+  window.addEventListener('resize',function(){chart.resize();});
+})();
+
+// 6个组迷你占比饼图
+function pie(id, data, colors){
+  var c = echarts.init(document.getElementById(id));
+  var cs = ['#e53935','#ef5350','#ff7043','#ffab91','#ffcc80'];
+  c.setOption({
+    tooltip:{trigger:'item',formatter:'{b}: {c}万 ({d}%)'},
+    series:[{type:'pie',radius:['40%','70%'],data:data.map(function(v,i){return{value:v,itemStyle:{color:cs[i%5]}}}),
+      label:{show:true,formatter:'{d}%',fontSize:10,color:'#555'}}]
+  });
+  window.addEventListener('resize',function(){c.resize();});
+}
+pie('p-san',[692.66,683.48,95.32,76.31]);
+pie('p-wu',[396.74,220.63,24.44,13.87]);
+pie('p-liu',[549.18,6.58,0.95]);
+pie('p-zong',[402.51,10.52,4.22]);
+pie('p-tan',[207.12,140.51,62.25,0.45]);
+pie('p-er',[26.30,16.77]);
+</script>
+</body>
+</html>

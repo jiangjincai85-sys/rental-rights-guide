@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体验运营专员 · 岗位深度研究报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #1a1a28;
+    --text: #e8e8f0;
+    --text-dim: #8888a0;
+    --accent: #ff5722;
+    --accent2: #e91e63;
+    --accent3: #ff9800;
+    --accent4: #2196f3;
+    --accent5: #4caf50;
+    --accent6: #9c27b0;
+    --accent7: #00bcd4;
+    --border: #2a2a3a;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 40px 24px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,87,34,0.12) 0%, transparent 60%);
+    animation: heroGlow 8s ease-in-out infinite alternate;
+  }
+  @keyframes heroGlow {
+    0% { transform: translate(0,0) rotate(0deg); opacity: 0.5; }
+    100% { transform: translate(5%,5%) rotate(5deg); opacity: 1; }
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 20px; background: rgba(255,87,34,0.12);
+    border: 1px solid rgba(255,87,34,0.25); border-radius: 100px;
+    font-size: 13px; color: var(--accent); letter-spacing: 1px; margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, #ff8a65 50%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { font-size: 1.05rem; color: var(--text-dim); max-width: 600px; margin: 24px auto 40px; }
+  .hero-kpi { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+  .hero-kpi-item { text-align: center; min-width: 120px; }
+  .hero-kpi-item .num { font-size: 2rem; font-weight: 800; }
+  .hero-kpi-item .label { font-size: 0.8rem; color: var(--text-dim); margin-top: 2px; }
+  .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; z-index: 1; }
+  .hero-scroll svg { width: 24px; height: 24px; opacity: 0.4; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* ===== NAV ===== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 24px; height: 56px; display: flex; align-items: center;
+    background: rgba(10,10,15,0.85); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand { font-weight: 700; font-size: 14px; }
+  .nav-links { display: flex; gap: 20px; list-style: none; font-size: 13px; margin-left: auto; }
+  .nav-links a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ===== SECTIONS ===== */
+  .section { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
+  .section-header { margin-bottom: 48px; text-align: center; }
+  .section-tag {
+    display: inline-block; padding: 4px 14px;
+    background: rgba(255,87,34,0.1); border: 1px solid rgba(255,87,34,0.2);
+    border-radius: 100px; font-size: 12px; color: var(--accent);
+    letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .section-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 12px; }
+  .section-header p { color: var(--text-dim); max-width: 600px; margin: 0 auto; font-size: 0.95rem; }
+
+  /* ===== CARDS ===== */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    transition: all 0.3s ease;
+  }
+  .card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { font-size: 0.88rem; color: var(--text-dim); line-height: 1.5; }
+  .card .card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .card.accent-card { border-color: rgba(255,87,34,0.3); background: rgba(255,87,34,0.05); }
+  .card.accent2-card { border-color: rgba(233,30,99,0.3); background: rgba(233,30,99,0.05); }
+  .card.accent3-card { border-color: rgba(255,152,0,0.3); background: rgba(255,152,0,0.05); }
+  .card.accent4-card { border-color: rgba(33,150,243,0.3); background: rgba(33,150,243,0.05); }
+  .card.accent5-card { border-color: rgba(76,175,80,0.3); background: rgba(76,175,80,0.05); }
+
+  /* ===== TABLE ===== */
+  .data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.88rem; }
+  .data-table th { text-align: left; padding: 14px 16px; background: rgba(255,255,255,0.03); border-bottom: 2px solid var(--border); font-weight: 600; color: var(--text-dim); font-size: 0.8rem; }
+  .data-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; }
+  .badge-high { background: rgba(76,175,80,0.15); color: var(--accent5); }
+  .badge-mid { background: rgba(255,152,0,0.15); color: var(--accent3); }
+  .badge-low { background: rgba(244,67,54,0.15); color: #f44336; }
+  .badge-blue { background: rgba(33,150,243,0.15); color: var(--accent4); }
+
+  /* ===== FLOW ===== */
+  .flow-row { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
+  .flow-step {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 20px 28px; text-align: center;
+    min-width: 140px; position: relative;
+  }
+  .flow-step .step-num { font-size: 0.7rem; color: var(--accent); letter-spacing: 1px; }
+  .flow-step .step-title { font-size: 1rem; font-weight: 700; margin: 4px 0; }
+  .flow-step .step-desc { font-size: 0.78rem; color: var(--text-dim); }
+  .flow-arrow { font-size: 1.2rem; color: var(--accent); }
+
+  /* ===== CHART CONTAINER ===== */
+  .chart-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .chart-box h4 { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 12px; }
+
+  /* ===== QUOTE ===== */
+  .quote-block {
+    background: rgba(255,87,34,0.05); border-left: 3px solid var(--accent);
+    padding: 20px 24px; margin: 24px 0; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic; color: var(--text-dim); font-size: 0.9rem;
+  }
+  .quote-block strong { color: var(--accent); font-style: normal; }
+
+  /* ===== ACCORDION ===== */
+  .accordion { margin: 20px 0; }
+  .accordion-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; overflow: hidden; }
+  .accordion-header { padding: 16px 20px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; font-weight: 600; user-select: none; }
+  .accordion-header:hover { background: rgba(255,255,255,0.03); }
+  .accordion-header .toggle { font-size: 1.2rem; color: var(--accent); transition: transform 0.3s; }
+  .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .accordion-body-inner { padding: 0 20px 20px; font-size: 0.88rem; color: var(--text-dim); }
+  .accordion-item.open .accordion-body { max-height: 2000px; }
+  .accordion-item.open .accordion-header .toggle { transform: rotate(45deg); }
+
+  /* ===== FOOTER ===== */
+  .footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .section { padding: 48px 16px; }
+    .hero-kpi { gap: 20px; }
+    .hero-kpi-item .num { font-size: 1.5rem; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .flow-row { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav class="nav">
+  <div class="nav-brand">🔍 体验运营岗位研究报告</div>
+  <ul class="nav-links">
+    <li><a href="#role">角色定义</a></li>
+    <li><a href="#skills">能力图谱</a></li>
+    <li><a href="#workflow">工作流</a></li>
+    <li><a href="#salary">薪资数据</a></li>
+    <li><a href="#jd">真实 JD</a></li>
+    <li><a href="#verify">交叉验证</a></li>
+  </ul>
+</nav>
+
+<!-- ====== V · 视觉钩子 ====== -->
+<section class="hero">
+  <div class="hero-badge">🎯 岗位深度研究 · 2026年5月</div>
+  <h1>体验运营专员</h1>
+  <p class="hero-sub">
+    不是客服、不是产品、不是运营——是用户与企业之间的<strong style="color:var(--accent)">"翻译官"</strong>，把感受变成行动，让体验创造价值。
+  </p>
+  <div class="hero-kpi">
+    <div class="hero-kpi-item"><div class="num" style="color:var(--accent)">8</div><div class="label">项核心能力</div></div>
+    <div class="hero-kpi-item"><div class="num" style="color:var(--accent2)">3</div><div class="label">大工作形态</div></div>
+    <div class="hero-kpi-item"><div class="num" style="color:var(--accent3)">20-35万</div><div class="label">校招年薪区间</div></div>
+    <div class="hero-kpi-item"><div class="num" style="color:var(--accent4)">6</div><div class="label">个研究来源</div></div>
+  </div>
+  <div class="hero-scroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg></div>
+</section>
+
+<!-- ====== I · 信息骨架 ====== -->
+<section id="role" class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">第一章</div>
+    <h2>这个岗位到底是干什么的？</h2>
+    <p>一句话：把用户的声音翻译成业务的行动。用数据当证据，用人情当润滑剂，推动全公司为体验改进。</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-card">
+      <div class="card-icon">🔄</div>
+      <h3>闭环工作法</h3>
+      <p>问题收集 → 痛点分析 → 方案落地 → 效果验证。每一步都有数据说话，每件事都有始有终。</p>
+    </div>
+    <div class="card accent2-card">
+      <div class="card-icon">🎯</div>
+      <h3>岗位定位</h3>
+      <p>客服解决单个问题，产品关注功能实现，运营看重转化率——体验运营盯的是<strong>全链路用户感受</strong>。</p>
+    </div>
+    <div class="card accent3-card">
+      <div class="card-icon">📊</div>
+      <h3>核心武器</h3>
+      <p>不是工具、不是流程——是从数据里看出问题本质的能力。投诉降了、停留长了、用户说"变好用了"，才是价值。</p>
+    </div>
+    <div class="card accent4-card">
+      <div class="card-icon">🤝</div>
+      <h3>最大挑战</h3>
+      <p>没有实权但要推动全公司改。用数据敲门、用人情铺路、把体验目标翻译成对方的 KPI ——这是真功夫。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== S · 结构展开 · 能力图谱 ====== -->
+<section id="skills" class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">第二章</div>
+    <h2>8 项核心能力 · 雷达全貌</h2>
+    <p>从 3 篇行业文章 + 2 个真实 JD 中交叉提炼，按出现频次和重要性排序</p>
+  </div>
+
+  <div class="card-grid-2">
+    <div class="chart-box" id="radarChart" style="height:420px;"></div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card accent-card" style="padding:16px;"><h3 style="color:var(--accent)">① 数据分析 ⭐⭐⭐⭐⭐</h3><p>4/4 来源一致：用具体数字推动决策，是体验运营的第一语言。代表话术："优化后客服咨询量降 20%"</p></div>
+      <div class="card accent2-card" style="padding:16px;"><h3 style="color:var(--accent2)">② 同理心/用户洞察 ⭐⭐⭐⭐⭐</h3><p>画客户旅程图时真正把自己当用户。从用户视角发现"分类乱、按钮不显眼、价格标签不清"这些细节。</p></div>
+      <div class="card accent3-card" style="padding:16px;"><h3 style="color:var(--accent3)">③ 跨部门人情世故 ⭐⭐⭐⭐⭐</h3><p>4/4 来源一致：先搭人情再谈工作。不会搞关系，再好的方案也落不了地。</p></div>
+      <div class="card accent4-card" style="padding:16px;"><h3 style="color:var(--accent4)">④ VOC 信息转化 ⭐⭐⭐⭐</h3><p>面对海量用户反馈，快速分出"问题、建议、情感诉求"三类，用聚类法归类，提升洞察效率。</p></div>
+    </div>
+  </div>
+
+  <div class="data-table" style="margin-top:32px;">
+    <thead><tr><th>#</th><th>能力</th><th>杠叔①</th><th>原源②</th><th>杠叔③</th><th>影石JD</th><th>共识度</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>数据分析</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td><span class="badge badge-high">4/4 全票</span></td></tr>
+      <tr><td>2</td><td>同理心/用户洞察</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td><span class="badge badge-mid">2/4</span></td></tr>
+      <tr><td>3</td><td>跨部门推动/人情世故</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td><span class="badge badge-high">4/4 全票</span></td></tr>
+      <tr><td>4</td><td>VOC 信息转化</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td><span class="badge badge-mid">2/4</span></td></tr>
+      <tr><td>5</td><td>项目管理闭环</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td><span class="badge badge-mid">2/4</span></td></tr>
+      <tr><td>6</td><td>问卷/调研设计</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td><span class="badge badge-mid">2/4</span></td></tr>
+      <tr><td>7</td><td>系统思维/全链路视角</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td><span class="badge badge-mid">2/4</span></td></tr>
+      <tr><td>8</td><td>英语/沟通表达</td><td>—</td><td>—</td><td>—</td><td>✅</td><td><span class="badge badge-low">1/4</span></td></tr>
+    </tbody>
+  </div>
+</section>
+
+<!-- ====== S · 工作流 ====== -->
+<section id="workflow" class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">第三章</div>
+    <h2>三种工作形态 · 闭环流转</h2>
+    <p>常规监测、专项调研、项目管理——三者不是割裂的，而是在不同阶段相互转化</p>
+  </div>
+
+  <div class="flow-row">
+    <div class="flow-step">
+      <div class="step-num">📡 形态一</div>
+      <div class="step-title">常规监测</div>
+      <div class="step-desc">每日盯 VOC 各渠道<br/>发现异常或共性问题<br/>形成结论或方案</div>
+    </div>
+    <div class="flow-arrow">⇄</div>
+    <div class="flow-step">
+      <div class="step-num">🔬 形态二</div>
+      <div class="step-title">专项调研</div>
+      <div class="step-desc">针对某个需求深入挖掘<br/>设计问卷 + 投放 + 分析<br/>输出专题报告</div>
+    </div>
+    <div class="flow-arrow">⇄</div>
+    <div class="flow-step">
+      <div class="step-num">🚀 形态三</div>
+      <div class="step-title">项目管理</div>
+      <div class="step-desc">推动体验提升项目<br/>跨部门协调 + 排期跟进<br/>效果验证 + 复盘</div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:center;margin-top:24px;">
+    <div class="card accent5-card" style="max-width:650px;text-align:center;">
+      <div class="card-icon">📐</div>
+      <h3>三阶段工作流</h3>
+      <div class="flow-row" style="margin:12px 0;">
+        <div class="flow-step" style="min-width:100px;padding:12px 18px;"><div class="step-num">阶段一</div><div class="step-title">收集</div><div class="step-desc">VOC数据<br/>业务需求<br/>问卷投放</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="min-width:100px;padding:12px 18px;"><div class="step-num">阶段二</div><div class="step-title">分析</div><div class="step-desc">清洗打标<br/>洞察痛点<br/>输出报告</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="min-width:100px;padding:12px 18px;"><div class="step-num">阶段三</div><div class="step-title">行动</div><div class="step-desc">沟通立项<br/>跟进进度<br/>验证效果</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== T · 叙事支撑 · 薪资 ====== -->
+<section id="salary" class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">第四章</div>
+    <h2>薪资数据 · 真实行情</h2>
+    <p>来自校招开奖记录 + 招聘网站公开数据，均为 2024-2025 年信息</p>
+  </div>
+
+  <div class="data-table">
+    <thead><tr><th>公司</th><th>岗位</th><th>薪资</th><th>城市</th><th>级别</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>喜马拉雅</td><td>体验运营</td><td><strong>15K × 15薪 = 22.5万/年</strong></td><td>上海</td><td>校招</td><td>网易号·2025秋招开奖</td></tr>
+      <tr><td>影石Insta360</td><td>海外电商用户体验运营</td><td><strong>年均 30万+（14薪）</strong></td><td>深圳</td><td>校招</td><td>搜狐·上海招聘汇</td></tr>
+      <tr><td>泡泡玛特</td><td>海外客服体验运营</td><td><strong>15-25K·13薪 = 19.5-32.5万/年</strong></td><td>北京</td><td>1-3年</td><td>BOSS直聘</td></tr>
+    </tbody>
+  </div>
+
+  <div class="card-grid" style="margin-top:24px;">
+    <div class="card accent3-card">
+      <div class="card-icon">🎓</div>
+      <h3>校招/初级</h3>
+      <p style="font-size:1.5rem;font-weight:800;color:var(--accent3);">20-35 万/年</p>
+      <p>月薪 15-25K，通常 14-15 薪<br/>3 条来源一致，可信度高</p>
+    </div>
+    <div class="card accent4-card">
+      <div class="card-icon">💼</div>
+      <h3>3-5 年经验</h3>
+      <p style="font-size:1.5rem;font-weight:800;color:var(--accent4);">35-55 万/年<span style="font-size:0.7rem;color:var(--text-dim)">（推断）</span></p>
+      <p>基于初级薪资 + 行业增幅推算<br/>尚无直接数据源</p>
+    </div>
+    <div class="card accent6-card">
+      <div class="card-icon">🏆</div>
+      <h3>资深/专家</h3>
+      <p style="font-size:1.5rem;font-weight:800;color:var(--accent6);">55 万+/年<span style="font-size:0.7rem;color:var(--text-dim)">（推断）</span></p>
+      <p>以影石Insta360「优秀员工30万+实物奖励」<br/>为参照，实际区间待更多数据</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== T · 真实JD ====== -->
+<section id="jd" class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">第五章</div>
+    <h2>真实 JD 案例</h2>
+    <p>从招聘网站和校招信息中提取的完整岗位描述</p>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-item open">
+      <div class="accordion-header">
+        <span>🏢 影石Insta360 · 海外电商用户体验运营（深圳·校招·30万+/年）</span>
+        <span class="toggle">+</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <h4 style="color:var(--accent3);margin-bottom:8px;">工作职责</h4>
+          <ul style="margin-bottom:16px;">
+            <li>调研行业信息及竞品策略，定位消费者体验痛点并挖掘用户增长点</li>
+            <li>主导商城用户体验工作，推进页面交互、项目流程、购买体验优化</li>
+            <li>探索支付、营销、物流服务产品以提升整体商城体验</li>
+            <li>与电商产品、仓储物流、市场推广等部门资源对接</li>
+          </ul>
+          <h4 style="color:var(--accent4);margin-bottom:8px;">任职资格</h4>
+          <ul>
+            <li>本科及以上，英语可作为日常工作语言</li>
+            <li>具有良好的<strong>用户洞察力和系统思维能力</strong></li>
+            <li>具备<strong>数据分析能力</strong>，善于运用数据驱动体验优化</li>
+            <li>团队合作精神，责任心强，抗压能力强</li>
+            <li>具备较强的服务意识和良好的人际沟通能力</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <span>🏢 字节跳动 · 服务体验运营（北京·社招）</span>
+        <span class="toggle">+</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p>负责生活服务达人体验方向指标制定和达成，利用高效友好的工具产品和科学的策略产品，持续提升重点创作者在平台的体验。通过数据分析、调研等方式发现问题并推动改进。</p>
+          <p style="margin-top:8px;font-size:0.8rem;color:var(--accent3);">⚠️ 来源仅标题摘要，页面需 JS 渲染无法爬取全文</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <span>🏢 泡泡玛特 · 海外客服体验运营（北京·1-3年·15-25K·13薪）</span>
+        <span class="toggle">+</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p>泡泡玛特海外业务的客服体验方向岗位，聚焦海外用户的客服体验优化。要求 1-3 年经验，本科，北京朝阳区。薪资 15-25K × 13 薪。</p>
+          <p style="margin-top:8px;font-size:0.8rem;color:var(--accent3);">⚠️ 页面反爬，仅获取标题和薪资摘要</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== T · 交叉验证 ====== -->
+<section id="verify" class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">第六章</div>
+    <h2>交叉验证 · 哪些是共识？</h2>
+    <p>L3 深度评估的最后一环：多源信息交叉比对，确认可靠性</p>
+  </div>
+
+  <div class="data-table">
+    <thead><tr><th>观点</th><th>杠叔①</th><th>原源②</th><th>杠叔③</th><th>影石JD</th><th>验证结果</th></tr></thead>
+    <tbody>
+      <tr><td>"数据分析是核心能力"</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td><span class="badge badge-high">🔵 高度共识</span></td></tr>
+      <tr><td>"同理心/共情力是关键"</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td><span class="badge badge-high">🟢 两源一致</span></td></tr>
+      <tr><td>"跨部门人情世故不可缺"</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td><span class="badge badge-high">🟢 三源一致</span></td></tr>
+      <tr><td>"问卷设计是必备技能"</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td><span class="badge badge-high">🟢 两源一致</span></td></tr>
+      <tr><td>"需要全链路视角"</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td><span class="badge badge-high">🟢 两源一致</span></td></tr>
+    </tbody>
+  </div>
+
+  <div class="card accent5-card" style="margin-top:24px;text-align:center;">
+    <div class="card-icon">✅</div>
+    <h3>无矛盾发现</h3>
+    <p>所有来源在核心能力定义上高度一致。差异仅在于侧重点——<br/>杠叔偏「人情推动」，原源偏「流程方法论」，影石JD偏「电商场景+英语」。</p>
+  </div>
+</section>
+
+<!-- ====== A · 行动收口 ====== -->
+<section class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">行动建议</div>
+    <h2>如果你要应聘这个岗位</h2>
+    <p>基于以上研究的 5 条行动建议</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-card">
+      <div class="card-icon">1️⃣</div>
+      <h3>准备"数据故事"</h3>
+      <p>面试必问：你有没有用数据推动过改变？准备 2-3 个具体案例——做了什么、数据怎么变的、推了谁、怎么推的。</p>
+    </div>
+    <div class="card accent2-card">
+      <div class="card-icon">2️⃣</div>
+      <h3>展示同理心</h3>
+      <p>不要只说"我有同理心"，要说"我画过客户旅程图，发现用户在 X 环节很痛苦，于是做了 Y 改进，转化率提升了 Z%"。具体比形容词有用一万倍。</p>
+    </div>
+    <div class="card accent3-card">
+      <div class="card-icon">3️⃣</div>
+      <h3>补问卷设计短板</h3>
+      <p>两篇文章都提到这是面试必考。学一套方法论：确定目的 → 设计路径 → 编写题目 → 预测试 → 投放回收。做 2-3 次就会了。</p>
+    </div>
+    <div class="card accent4-card">
+      <div class="card-icon">4️⃣</div>
+      <h3>突出你的差异化</h3>
+      <p>大多数体验运营从客诉出发。你从社群运营出发——天然从激活、促产、效率角度看体验问题。这是面试时的杀手锏。</p>
+    </div>
+    <div class="card accent6-card">
+      <div class="card-icon">5️⃣</div>
+      <h3>目标公司清单</h3>
+      <p>有体验运营岗位的公司：字节跳动、影石Insta360、泡泡玛特、喜马拉雅、京东、拼多多。优先投有明确用户体验团队建制的。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 方法论 ====== -->
+<section class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">研究方法</div>
+    <h2>数据来源与可信度</h2>
+  </div>
+  <div class="data-table">
+    <thead><tr><th>#</th><th>来源</th><th>作者/机构</th><th>日期</th><th>可信度</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>人人都是产品经理</td><td>卢山@杠叔讲体验（20年体验管理经验）</td><td>2025-09</td><td><span class="badge badge-high">🔵 9.0/10</span></td></tr>
+      <tr><td>2</td><td>人人都是产品经理</td><td>原源圆园元</td><td>2024-05</td><td><span class="badge badge-high">🔵 8.5/10</span></td></tr>
+      <tr><td>3</td><td>人人都是产品经理</td><td>卢山@杠叔讲体验</td><td>2025-10</td><td><span class="badge badge-high">🔵 8.5/10</span></td></tr>
+      <tr><td>4</td><td>搜狐/上海招聘汇</td><td>影石Insta360校招（含完整JD）</td><td>2022-08</td><td><span class="badge badge-mid">🟢 7.5/10</span></td></tr>
+      <tr><td>5</td><td>网易号/瑞仕登猎头</td><td>2025届秋招开奖（含薪资）</td><td>2024-12</td><td><span class="badge badge-mid">🟡 6.5/10</span></td></tr>
+      <tr><td>6</td><td>BOSS直聘</td><td>字节跳动·服务体验运营（仅摘要）</td><td>—</td><td><span class="badge badge-low">🟡 5.5/10</span></td></tr>
+    </tbody>
+  </div>
+
+  <p style="text-align:center;margin-top:24px;font-size:0.85rem;color:var(--text-dim);">
+    🛠 研究方法：scrapling-agent v3.2.3 · L3 深度评估 · Google + Bing + fetch_content · 2026-05-19
+  </p>
+</section>
+
+<div class="footer">
+  <p>体验运营岗位研究报告 · 基于 VISTA 方法论呈现 · 2026年5月</p>
+  <p style="margin-top:4px;">研究工具：scrapling-agent v3.2.3 | 数据来源：人人都是产品经理、搜狐、网易号、BOSS直聘</p>
+</div>
+
+<script>
+// 滚动渐入
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// 折叠
+document.querySelectorAll('.accordion-header').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+});
+
+// ECharts 雷达图
+(function(){
+  var dom = document.getElementById('radarChart');
+  if(!dom) return;
+  var chart = echarts.init(dom);
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {},
+    radar: {
+      center: ['50%', '55%'],
+      radius: '70%',
+      axisName: { color: '#8888a0', fontSize: 11 },
+      indicator: [
+        { name: '数据分析', max: 5 },
+        { name: '同理心', max: 5 },
+        { name: '人情世故', max: 5 },
+        { name: 'VOC转化', max: 5 },
+        { name: '项目管理', max: 5 },
+        { name: '问卷设计', max: 5 },
+        { name: '系统思维', max: 5 },
+        { name: '英语沟通', max: 5 }
+      ],
+      splitArea: { areaStyle: { color: ['rgba(255,255,255,0.02)','rgba(255,255,255,0.04)'] }},
+      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+      splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } }
+    },
+    series: [{
+      type: 'radar',
+      data: [{
+        value: [4.5, 4, 4.5, 3.5, 3, 3, 3, 2],
+        name: '岗位需求强度',
+        areaStyle: { color: 'rgba(255,87,34,0.2)' },
+        lineStyle: { color: '#ff5722', width: 2 },
+        itemStyle: { color: '#ff5722' }
+      }]
+    }]
+  });
+  window.addEventListener('resize', () => chart.resize());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目管理看板</title>
+<style>
+:root{--bg:#080b12;--s:#111827;--s2:#1a2235;--b:#1e2d4a;--bl:#263555;--t:#e5eaf2;--t2:#8895b3;--t3:#4a5578;--blue:#5b8af7;--green:#34d399;--yellow:#fbbf24;--orange:#f97316;--red:#f87171;--purple:#a78bfa;--cyan:#22d3ee;--pink:#f472b6;--r:12px;--rs:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+.gate{display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:32px}
+.gate h2{font-size:1.2em;margin-bottom:16px}
+.gate input{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:10px 16px;color:var(--t);font-size:1em;width:220px;text-align:center;outline:none;margin-bottom:12px}
+.gate input:focus{border-color:var(--green)}
+.gate button{background:var(--green);color:#000;font-weight:700;border:none;border-radius:8px;padding:8px 20px;font-size:.85rem;cursor:pointer}
+.gate .err{font-size:.65rem;color:var(--red);margin-top:8px;min-height:1em}
+.gate .hint{font-size:.55rem;color:var(--t3);margin-top:12px}
+#mainContent{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--b)}
+.top h1{font-size:1.1em;font-weight:700;white-space:nowrap}
+.top .sub{font-size:.7rem;color:var(--t3)}
+.top .badge{font-size:.65rem;padding:3px 10px;border-radius:999;font-weight:700}
+.top .badge-n{background:rgba(52,211,153,.15);color:var(--green)}
+.top .badge-time{background:rgba(91,138,247,.15);color:var(--blue)}
+.kpi-row{display:flex;gap:8px;padding:12px 24px;flex-wrap:wrap}
+.kpi{min-width:100px;padding:10px 16px;background:var(--s);border:1px solid var(--b);border-radius:var(--rs)}
+.kpi .kn{font-size:1.2em;font-weight:700}.kpi .kl{font-size:.55rem;color:var(--t3)}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;padding:16px 24px}
+.col-header{font-size:.75rem;font-weight:700;padding:8px;display:flex;align-items:center;gap:6px;border-radius:8px 8px 0 0}
+.col-dot{width:8px;height:8px;border-radius:50%}
+.d1{background:var(--green)}.d2{background:var(--cyan)}.d3{background:var(--yellow)}.d4{background:var(--purple)}.d5{background:var(--red)}
+.col-count{font-size:.6rem;background:rgba(255,255,255,.1);padding:2px 8px;border-radius:999}
+.col-body{min-height:120px;background:var(--s2);border-radius:0 0 8px 8px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:var(--rs);padding:10px 12px;cursor:pointer;transition:all .15s}
+.card:hover{border-color:var(--bl);transform:translateY(-1px)}
+.card .pri{font-size:.55rem;padding:2px 6px;border-radius:4px;font-weight:700;display:inline-block;margin-bottom:4px}
+.card .pri.sp{background:#1a0a2e;color:var(--pink)}.card .pri.hi{background:#1a2e1a;color:var(--green)}.card .pri.mi{background:#1a1a2e;color:var(--purple)}.card .pri.lo{background:#1a2e3a;color:var(--cyan)}
+.card h3{font-size:.85rem;font-weight:600;margin-bottom:4px}
+.card .def{font-size:.7rem;color:var(--t2);margin-bottom:6px;line-height:1.4}
+.card .owner{font-size:.6rem;color:var(--t3)}
+.tag-row{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:.55rem;padding:2px 6px;border-radius:4px;border:1px solid var(--b);color:var(--t2)}
+.tag.uc{border-color:var(--orange);color:var(--orange)}.tag.sk{border-color:var(--green);color:var(--green)}.tag.src{border-color:var(--blue);color:var(--blue)}.tag.rk{border-color:var(--red);color:var(--red)}
+.detail{display:none;padding:10px;border-top:1px solid var(--b);margin-top:6px;font-size:.7rem}
+.detail.show{display:block}
+.detail h4{font-size:.75rem;color:var(--t2);margin:4px 0 2px;font-weight:600}
+.refresh-bar{padding:6px 24px;font-size:.65rem;color:var(--t2);display:flex;align-items:center;gap:8px;background:var(--s);border-bottom:1px solid var(--b)}
+.refresh-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.refresh-bar .time{margin-left:auto;color:var(--t3)}
+.footer{text-align:center;padding:14px;font-size:.6rem;color:var(--t3);border-top:1px solid var(--b)}
+@media(max-width:768px){.cols{grid-template-columns:1fr}.kpi-row{gap:6px}.kpi{min-width:80px;padding:8px}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate"><div><h2>🔒 项目管理看板</h2><input type="password" id="pwInput" placeholder="输入密码" autocomplete="off"><button onclick="checkPW()">进入</button><div class="err" id="pwErr"></div><div class="hint">本地访问免密码</div></div></div>
+<div id="mainContent">
+<div class="refresh-bar"><span class="dot"></span> 自动刷新 · 每5分钟 <span class="time" id="refreshTime"></span></div>
+<div class="top"><div><h1>📋 项目管理看板</h1><div class="sub" id="subTitle">加载中...</div></div><div id="topRight"></div></div>
+<div class="kpi-row" id="kpiRow"></div>
+<div class="cols" id="colsContainer"></div>
+<div class="footer">📊 <a href="projects-data.json" style="color:var(--blue)">数据JSON</a> · <a href="tracking-audit.html" style="color:var(--purple)">追踪诊断</a> · <a href="pm-intro.html" style="color:var(--cyan)">新人介绍</a></div>
+</div>
+<script>
+var PW_HASH='4b8aa5ead36754781efa1662729bb555ff212613aa9760fb76e690cc0f7a21c6';
+var NEED_PW=!(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+var AUTH_KEY='kanban_auth_v2';
+function checkPW(){var input=document.getElementById('pwInput').value;if(!input){document.getElementById('pwErr').textContent='请输入密码';return}crypto.subtle.digest('SHA-256',new TextEncoder().encode(input)).then(function(hash){var hex=Array.from(new Uint8Array(hash),function(b){return b.toString(16).padStart(2,'0')}).join('');if(hex===PW_HASH){sessionStorage.setItem(AUTH_KEY,'1');showContent()}else{document.getElementById('pwErr').textContent='密码错误'}})}
+function showContent(){document.getElementById('gate').style.display='none';document.getElementById('mainContent').style.display='block';loadData()}
+if(!NEED_PW||sessionStorage.getItem(AUTH_KEY)){showContent()}else{document.getElementById('pwInput').addEventListener('keydown',function(e){if(e.key==='Enter')checkPW()})}
+var DATA_URL='projects-data.json';
+function loadData(){fetch(DATA_URL+'?_t='+Date.now()).then(function(r){return r.json()}).then(function(data){render(data)}).catch(function(e){console.error('加载失败:',e)})}
+function render(data){
+var projects=data.projects||[];var meta=data.meta||{};
+var total=projects.length;
+var done=projects.filter(function(p){return p.status==='已完成'||p.status==='已完成（完整版）'}).length;
+var active=projects.filter(function(p){return p.status==='进行中'}).length;
+var pending=projects.filter(function(p){return p.status==='待启动'||p.status==='跟踪观察'}).length;
+var paused=projects.filter(function(p){return p.status==='暂停'}).length;
+document.getElementById('subTitle').textContent='自动更新 · '+total+' 个项目 · '+meta.last_updated;
+document.getElementById('topRight').innerHTML='<span class="badge badge-n">✅ 已完成 '+done+'</span><span class="badge badge-time">🔄 '+meta.last_updated+'</span>';
+var riskRed=0,riskY=0,ucC=0,outC=0;
+projects.forEach(function(p){(p.risks||[]).forEach(function(r){if(r.risk&&r.risk.startsWith('🔴'))riskRed++;if(r.risk&&r.risk.startsWith('🟡'))riskY++});ucC+=(p.uncertain_items||[]).length;outC+=(p.output_tracking||[]).length});
+var kpis=[{n:total,l:'项目总数',c:'var(--t)'},{n:active,l:'进行中',c:'var(--green)'},{n:done,l:'已完成',c:'var(--cyan)'},{n:riskRed,l:'🔴高风险',c:'var(--red)'},{n:ucC,l:'❓不确定',c:'var(--orange)'},{n:outC,l:'产出物',c:'var(--purple)'}];
+document.getElementById('kpiRow').innerHTML=kpis.map(function(k){return '<div class="kpi"><div class="kn" style="color:'+k.c+'">'+k.n+'</div><div class="kl">'+k.l+'</div></div>'}).join('');
+var SM={'进行中':{col:'active'},'已完成':{col:'done'},'已完成（完整版）':{col:'done'},'待启动':{col:'pending'},'跟踪观察':{col:'pending'},'暂停':{col:'paused'}};
+var cols={active:{label:'🟢 进行中',dot:'d1',items:[]},done:{label:'✅ 已完成',dot:'d2',items:[]},paused:{label:'⏸️ 暂停',dot:'d5',items:[]},pending:{label:'📌 待启动/跟踪',dot:'d3',items:[]}};
+projects.forEach(function(p){var s=SM[p.status]||SM['进行中'];cols[s.col].items.push(p)});
+var h='';
+for(var ck in cols){var cd=cols[ck];h+='<div class="column"><div class="col-header"><span class="col-dot '+cd.dot+'"></span>'+cd.label+'<span class="col-count">'+cd.items.length+'</span></div><div class="col-body">';cd.items.forEach(function(p){h+=renderCard(p)});h+='</div></div>'}
+document.getElementById('colsContainer').innerHTML=h;
+document.getElementById('refreshTime').textContent=new Date().toLocaleTimeString();
+}
+function renderCard(p){
+var priClass=p.priority==='S+'?'sp':p.priority==='S'?'hi':p.priority==='A'?'mi':'lo';
+var ucC=(p.uncertain_items||[]).length;var skC=(p.skills_produced||[]).length;var riskR=0;
+(p.risks||[]).forEach(function(r){if(r.risk&&r.risk.startsWith('🔴'))riskR++});
+var outs=p.output_tracking||[];
+var badOuts=outs.filter(function(o){return o.runtime_health&&o.runtime_health.health_status!=='✅正常'});
+var dHTML='';
+if(p.metrics&&p.metrics.length){dHTML+='<h4>📈 关键指标</h4><ul>'+p.metrics.map(function(m){return '<li><strong>'+m.name+'</strong>: '+m.value+(m.target?' → 目标:'+m.target:'')+'</li>'}).join('')+'</ul>'}
+if((p.risks||[]).length){dHTML+='<h4>⚠️ 风险 ('+p.risks.length+')</h4><ul>'+p.risks.map(function(r){return '<li>'+r.risk+(r.mitigation?' → '+r.mitigation:'')+'</li>'}).join('')+'</ul>'}
+if((p.todos||[]).length&&p.todos[0].content!=='已完结'){dHTML+='<h4>📋 待办 ('+p.todos.length+')</h4><ul>'+p.todos.map(function(t){return '<li>'+t.content+(t.deadline?' · '+t.deadline:'')+'</li>'}).join('')+'</ul>'}
+if(ucC){dHTML+='<h4>❓ 不确定 ('+ucC+')</h4><ul>'+p.uncertain_items.map(function(u){return '<li>'+u.content+' · '+u.reason+'</li>'}).join('')+'</ul>'}
+// ── 产出追踪：四级标签 + 迷你趋势图 ──
+if(outs.length){
+dHTML+='<h4>🛠 产出 ('+outs.length+')</h4><ul style="list-style:none;padding:0">';
+for(var i=0;i<outs.length;i++){var o=outs[i];var rh=o.runtime_health;
+if(rh){var clr=rh.health_status==='✅正常'?'#34d399':rh.health_status==='⚠️退化'?'#f59e0b':'#f87171';
+dHTML+='<li style="margin-bottom:3px"><span style="color:'+clr+'">'+rh.health_status+'</span> <b>'+o.output_type+':'+o.output_name+'</b> · 调用'+rh.total_calls+'次 · 错误'+rh.total_errors+'次('+rh.error_rate+'%)</li>';
+}else{var uc=o.usage_count;var hist=o.usage_history||[];var ot=o.output_type;var lb,c2,ic;
+if(ot==='dashboard'){lb='被动产出';c2='var(--t3)';ic='📊'}else if(uc&&uc>0){lb='活跃';c2='var(--green)';ic='🟢'}else if(hist.length>0){lb='积累中';c2='#f59e0b';ic='🟡'}else if(ot==='knowledge_doc'||ot==='memory'){lb='积累中';c2='#f59e0b';ic='🟡'}else{lb='待确认';c2='#f87171';ic='🔴'}
+var sp='';if(hist.length>=2){var vs=hist.map(function(h2){return h2.count});var mx=Math.max.apply(null,vs)||1;var mn=Math.min.apply(null,vs);var w2=60,h3=18;var pts=vs.map(function(v,j){var x=j/(vs.length-1)*w2;var y=h3-((v-mn)/(mx-mn||1))*h3;return x.toFixed(1)+','+y.toFixed(1)}).join(' ');
+sp='<svg width="'+w2+'" height="'+h3+'" style="vertical-align:middle;margin-left:6px;display:inline-block" title="过去'+vs.length+'天趋势"><polyline points="'+pts+'" fill="none" stroke="'+c2+'" stroke-width="1.5" stroke-linecap="round"/></svg>'}
+var sc=uc!=null?'('+uc+'次)':'';
+dHTML+='<li style="margin-bottom:3px;display:flex;align-items:center"><span style="color:'+c2+';font-size:.7rem;min-width:50px">'+ic+' '+lb+'</span> <b>'+o.output_type+':'+o.output_name+'</b>'+sc+sp+'</li>'}}
+dHTML+='</ul>'}
+var tags=[];
+if(ucC)tags.push('<span class="tag uc">❓'+ucC+'不确定</span>');
+if(skC)tags.push('<span class="tag sk">🛠'+skC+'skill</span>');
+if(riskR)tags.push('<span class="tag rk">🔴'+riskR+'高风险</span>');
+if(badOuts.length)tags.push('<span class="tag rk">'+badOuts[0].runtime_health.health_status+badOuts.length+'异常</span>');
+return '<div class="card" onclick="this.querySelector(\'.detail\').classList.toggle(\'show\')"><span class="pri '+priClass+'">'+p.priority+'</span><h3>'+p.name+'</h3><div class="def">'+(p.definition||'')+'</div><div class="owner">👤 '+p.owner+' · 更新:'+p.last_updated+'</div><div class="tag-row">'+tags.join('')+'</div><div class="detail">'+dHTML+'</div></div>';
+}
+loadData();setInterval(loadData,300000);
+</script>
+</div></body></html>

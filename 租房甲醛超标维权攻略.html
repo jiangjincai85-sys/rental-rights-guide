@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>租房甲醛超标维权完全攻略（小白版）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .hero .subtitle {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        .hero .meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+        .hero .meta span {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 35px;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .icon {
+            font-size: 26px;
+        }
+        .day-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        th {
+            background: #f0f4ff;
+            color: #667eea;
+            font-weight: 600;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #667eea;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background: #f9faff;
+        }
+        .template-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            line-height: 2;
+        }
+        .template-box pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: inherit;
+            color: #555;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+        }
+        .danger-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+        }
+        .phone-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .phone-card {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+        .phone-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102,126,234,0.15);
+        }
+        .phone-card .number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 6px;
+        }
+        .phone-card .desc {
+            font-size: 13px;
+            color: #666;
+        }
+        .phone-card .tag {
+            display: inline-block;
+            background: #667eea;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            border-bottom: 1px dashed #eee;
+        }
+        .checklist li::before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+            color: #667eea;
+        }
+        .faq-item {
+            margin-bottom: 20px;
+            padding: 18px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .faq-item .question {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .faq-item .answer {
+            color: #555;
+            font-size: 14px;
+        }
+        .win-rate {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .win-rate-item {
+            text-align: center;
+            padding: 15px;
+            background: #f0f4ff;
+            border-radius: 12px;
+            min-width: 120px;
+        }
+        .win-rate-item .stars {
+            font-size: 20px;
+            color: #ffc107;
+            margin-bottom: 8px;
+        }
+        .win-rate-item .label {
+            font-size: 13px;
+            color: #666;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 25px 30px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+        .footer p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .footer .highlight {
+            color: #667eea;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 22px;
+            }
+            .content {
+                padding: 20px;
+            }
+            .phone-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🏠 租房甲醛超标维权完全攻略</h1>
+            <p class="subtitle">小白版 · 手把手教你从零开始维权</p>
+            <div class="meta">
+                <span>📋 适用：租房后发现甲醛超标</span>
+                <span>⏱️ 预计：2-3天解决</span>
+                <span>🎯 胜率：90%以上</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- 先搞清楚处境 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">📌</span> 先搞清楚你现在的处境</h2>
+                
+                <h3 style="margin: 15px 0 10px; color: #28a745;">✅ 你的优势（非常大）</h3>
+                <table>
+                    <tr>
+                        <th>优势</th>
+                        <th>为什么重要</th>
+                    </tr>
+                    <tr>
+                        <td>中介亲口承诺"甲醛超标无条件退房退款"</td>
+                        <td>这是合同约定，对方必须履行</td>
+                    </tr>
+                    <tr>
+                        <td>有专业检测机构出具的报告</td>
+                        <td>证明甲醛确实超标</td>
+                    </tr>
+                    <tr>
+                        <td>你从未入住过一晚</td>
+                        <td>没有任何"房屋损耗"的争议</td>
+                    </tr>
+                    <tr>
+                        <td>房东收了你所有钱但没开发票</td>
+                        <td>税务违法，是对方的软肋</td>
+                    </tr>
+                    <tr>
+                        <td>你是学生</td>
+                        <td>社会舆论天然同情你</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin: 15px 0 10px; color: #dc3545;">⚠️ 对方的套路</h3>
+                <table>
+                    <tr>
+                        <th>套路</th>
+                        <th>你的应对</th>
+                    </tr>
+                    <tr>
+                        <td>"检测机构有问题"</td>
+                        <td>让对方拿出有资质的检测报告证明达标，拿不出来就是心虚</td>
+                    </tr>
+                    <tr>
+                        <td>"只退一部分"</td>
+                        <td>不接受，法律上你有权拿回全部</td>
+                    </tr>
+                    <tr>
+                        <td>"翻脸不认人"</td>
+                        <td>聊天记录就是证据，对方越恶劣对你越有利</td>
+                    </tr>
+                    <tr>
+                        <td>"拖着你"</td>
+                        <td>不要等，立即启动投诉流程</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 第一天 -->
+            <div class="section">
+                <span class="day-badge">🗓️ 第一天：发通知 + 保存证据（今天必须做完）</span>
+                
+                <h3 style="margin-top: 20px;">步骤1：给中介发书面解除通知</h3>
+                <p style="font-size: 14px; color: #666; margin-bottom: 10px;">操作：打开微信，找到中介的聊天窗口，复制下面这段话发过去。</p>
+                
+                <div class="template-box">
+                    <pre>柏亚鹏/木白房屋中介：
+
+本人于2024年5月21日通过贵司租赁位于[具体地址]的房屋，签约前贵司明确承诺"如果检测出甲醛超标，无条件退房退款"。
+
+现经淮安本地有资质的检测机构检测，该房屋主卧甲醛浓度达0.217mg/m³，超过国家标准（0.08mg/m³）2.7倍，严重危及居住者健康。
+
+根据《中华人民共和国民法典》第731条规定，租赁物危及承租人安全或健康的，承租人可以随时解除合同。同时，贵司的"无条件退房退款"承诺已触发，本人现正式通知：
+
+1. 解除本租房合同
+2. 要求贵司退还中介费[具体金额]元
+3. 要求房东退还租金[具体金额]元、押金[具体金额]元
+
+本人自始未入住该房屋，未产生任何水电费用，未造成任何房屋损耗。
+
+请于收到本通知后3日内退还全部款项。逾期不退，本人将向淮安市住房和城乡建设局、12345政务服务热线、12315消费者热线投诉，并向人民法院提起诉讼。
+
+特此通知。
+
+[你的姓名]
+[日期]</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ 注意：</strong><br>
+                    • 把 [具体金额] 和 [具体地址] 换成你的真实信息<br>
+                    • 发完后<strong>截图保存</strong>（防止对方删除聊天记录）<br>
+                    • 如果对方不回，没关系，你已经履行了通知义务
+                </div>
+
+                <h3 style="margin-top: 25px;">步骤2：给房东发同样的通知</h3>
+                <p style="font-size: 14px; color: #666; margin-bottom: 10px;">操作：同样用微信发给房东，内容基本一样，把"中介"改成"房东"，去掉中介费部分。</p>
+                
+                <div class="template-box">
+                    <pre>[房东姓名]：
+
+本人于2024年5月21日与你签订租房合同，租赁位于[具体地址]的房屋。签约前你明确表示"房子刚通风过，没有任何问题"。
+
+现经专业检测机构检测，该房屋甲醛浓度超过国家标准3倍，严重危及健康，完全不具备居住条件。
+
+根据《民法典》第731条，本人现正式通知解除租房合同，要求你退还全部租金[具体金额]元、押金[具体金额]元。
+
+本人从未入住该房屋，未使用任何家具家电，未产生水电费用。
+
+请于3日内退还。逾期不退，本人将向相关部门投诉并起诉。
+
+[你的姓名]
+[日期]</pre>
+                </div>
+
+                <h3 style="margin-top: 25px;">步骤3：整理证据清单（拍照/截图存档）</h3>
+                <table>
+                    <tr>
+                        <th>序号</th>
+                        <th>证据</th>
+                        <th>怎么保存</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>租房合同</td>
+                        <td>每一页拍照，重点拍签字页和金额页</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>甲醛检测报告</td>
+                        <td>原件拍照，重点拍公章和检测数据</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>甲醛自测试纸照片</td>
+                        <td>找到当时的照片，保存</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>与中介的聊天记录</td>
+                        <td>截图，从承诺"无条件退"到翻脸的全过程</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>与房东的聊天记录</td>
+                        <td>截图，同上</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>转账记录</td>
+                        <td>微信/支付宝/银行转账截图</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>检测费支付凭证</td>
+                        <td>200元检测费的转账记录</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>房东不开发票的证据</td>
+                        <td>聊天记录里对方说"没有发票"的截图</td>
+                    </tr>
+                </table>
+
+                <div class="success-box">
+                    <strong>💡 小技巧：</strong><br>
+                    • 建一个手机相册文件夹叫"维权证据"<br>
+                    • 同时备份到微信收藏或云盘，防止手机丢失<br>
+                    • 所有截图要包含<strong>时间戳</strong>（显示聊天日期）
+                </div>
+            </div>
+
+            <!-- 第二天 -->
+            <div class="section">
+                <span class="day-badge">🗓️ 第二天：开始投诉（如果第一天没收到退款）</span>
+                
+                <h3 style="margin-top: 20px;">第一通：12345 政务服务热线（最推荐先打这个）</h3>
+                <div class="phone-card" style="max-width: 300px;">
+                    <div class="number">📞 12345</div>
+                    <div class="desc">淮安本地直接打，外地加区号 0517-12345</div>
+                    <span class="tag">第一步 · 最推荐</span>
+                </div>
+
+                <div class="template-box">
+                    <pre>你好，我要投诉租房甲醛超标问题。
+
+我是淮安某高校学生，5月21日通过清江浦区木白房屋中介经营部租了一套房，中介承诺"甲醛超标无条件退房退款"。
+
+我入住前检测发现甲醛超标2.7倍，拿着检测报告找中介和房东，对方现在翻脸不认人，只愿意退一部分钱，拒绝全额退款。
+
+我一次都没住过，没用过水电，现在房子住不了，钱也要不回来。
+
+请帮忙协调处理，要求中介和房东退还全部租金、押金和中介费。</pre>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>对方可能会问</th>
+                        <th>你的回答</th>
+                    </tr>
+                    <tr>
+                        <td>"你有检测报告吗？"</td>
+                        <td>"有，是淮安本地有资质的检测机构出具的，甲醛超标2.7倍"</td>
+                    </tr>
+                    <tr>
+                        <td>"你入住了吗？"</td>
+                        <td>"没有，一次都没住过"</td>
+                    </tr>
+                    <tr>
+                        <td>"对方是什么公司？"</td>
+                        <td>"清江浦区木白房屋中介经营部，经营者柏亚鹏"</td>
+                    </tr>
+                    <tr>
+                        <td>"你想要什么结果？"</td>
+                        <td>"全额退还租金、押金、中介费，一共[具体金额]元"</td>
+                    </tr>
+                </table>
+
+                <div class="success-box">
+                    <strong>12345处理流程：</strong>接线员记录 → 转派到淮安市住建局 → 住建局联系你核实 → 住建局联系中介/房东协调。一般3-5个工作日会有回复。记得记下你的<strong>工单编号</strong>，方便后续查询。
+                </div>
+
+                <h3 style="margin-top: 25px;">第二通：淮安市住房和城乡建设局</h3>
+                <div class="phone-card" style="max-width: 300px;">
+                    <div class="number">📞 0517-83661611</div>
+                    <div class="desc">直接管房产中介的部门，有行政处罚权</div>
+                    <span class="tag">第二步 · 管中介</span>
+                </div>
+
+                <div class="template-box">
+                    <pre>你好，我要投诉一家房产中介违规经营。
+
+中介名称：清江浦区木白房屋中介经营部
+经营者：柏亚鹏
+问题：该中介出租甲醛超标房源，且签约前承诺"甲醛超标无条件退房退款"，现在检测报告出来了（甲醛超标2.7倍），对方拒绝履行承诺，拒绝全额退款。
+
+我作为租客从未入住，权益受到严重侵害。请住建部门核查该中介是否具备房地产经纪资质、是否备案登记，并协调退款事宜。</pre>
+                </div>
+
+                <div class="danger-box">
+                    <strong>🎯 杀手锏：</strong>"另外我怀疑该中介可能没有正规的房地产经纪备案资质，请住建部门核查。"<br><br>
+                    如果中介确实没有备案资质，住建局可以直接处罚甚至责令停业，这是对方最怕的。
+                </div>
+
+                <h3 style="margin-top: 25px;">第三通：12315 消费者投诉热线</h3>
+                <div class="phone-card" style="max-width: 300px;">
+                    <div class="number">📞 12315</div>
+                    <div class="desc">针对虚假宣传、合同欺诈</div>
+                    <span class="tag">第三步 · 消协</span>
+                </div>
+
+                <div class="template-box">
+                    <pre>你好，我要投诉房产中介欺诈消费者。
+
+中介名称：清江浦区木白房屋中介经营部
+经营者：柏亚鹏
+
+问题：签约前承诺"甲醛超标无条件退房退款"，现在检测确实超标了，对方却拒绝退款，属于虚假宣传、合同欺诈。
+
+要求：退还中介费[具体金额]元，并依法处理该中介的欺诈行为。</pre>
+                </div>
+
+                <h3 style="margin-top: 25px;">第四通：12366 税务举报热线（杀手锏）</h3>
+                <div class="phone-card" style="max-width: 300px;">
+                    <div class="number">📞 12366</div>
+                    <div class="desc">举报房东不开发票，偷税漏税</div>
+                    <span class="tag">第四步 · 杀手锏</span>
+                </div>
+
+                <div class="template-box">
+                    <pre>你好，我要举报偷税漏税。
+
+被举报人：[房东姓名]
+问题：我租房支付了租金[具体金额]元、押金[具体金额]元，对方从未开具任何发票或收据，涉嫌偷税漏税。
+
+我的联系方式：[你的电话]</pre>
+                </div>
+
+                <div class="danger-box">
+                    <strong>为什么这招厉害：</strong><br>
+                    • 房东最怕税务查，一查一个准<br>
+                    • 税务处罚很重，补税+罚款+滞纳金<br>
+                    • 很多房东宁可退钱也不愿被税务盯上
+                </div>
+            </div>
+
+            <!-- 第三天 -->
+            <div class="section">
+                <span class="day-badge">🗓️ 第三天：升级施压（如果投诉还没解决）</span>
+                
+                <h3 style="margin-top: 20px;">方案A：社交媒体曝光</h3>
+                <table>
+                    <tr>
+                        <th>平台</th>
+                        <th>怎么做</th>
+                    </tr>
+                    <tr>
+                        <td>小红书</td>
+                        <td>标题："淮安租房避雷！甲醛超标3倍中介房东联合坑学生"<br>内容：简述经过，放检测报告照片、聊天记录截图<br>标签：#淮安租房 #甲醛超标 #租房避雷 #学生维权</td>
+                    </tr>
+                    <tr>
+                        <td>抖音</td>
+                        <td>拍一段口述视频，讲清楚事情经过<br>展示检测报告和聊天记录</td>
+                    </tr>
+                    <tr>
+                        <td>学校渠道</td>
+                        <td>向辅导员/学生会/后勤处反映<br>很多学校有法律援助中心，可以免费帮你</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <strong>⚠️ 注意：</strong><br>
+                    • 只说事实，不要人身攻击<br>
+                    • 不要泄露对方隐私信息（身份证号、家庭住址等）<br>
+                    • 保留对方威胁你的证据（如果有的话）
+                </div>
+
+                <h3 style="margin-top: 25px;">方案B：法院起诉（终极手段）</h3>
+                <p style="font-size: 14px; color: #666; margin-bottom: 10px;">如果以上全部无效，就去法院起诉。你的案子很简单，胜率极高。</p>
+
+                <div class="success-box">
+                    <strong>去哪里起诉：</strong>淮安市清江浦区人民法院（房屋所在地基层法院）<br>
+                    <strong>电话：</strong>12368（全国法院服务热线）
+                </div>
+
+                <h4 style="margin: 15px 0 10px;">需要准备的材料</h4>
+                <table>
+                    <tr>
+                        <th>材料</th>
+                        <th>数量</th>
+                        <th>说明</th>
+                    </tr>
+                    <tr>
+                        <td>起诉状</td>
+                        <td>3份</td>
+                        <td>下面有模板</td>
+                    </tr>
+                    <tr>
+                        <td>你的身份证复印件</td>
+                        <td>1份</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>租房合同复印件</td>
+                        <td>1份</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>检测报告复印件</td>
+                        <td>1份</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>聊天记录截图</td>
+                        <td>1套</td>
+                        <td>按时间顺序排列</td>
+                    </tr>
+                    <tr>
+                        <td>转账记录</td>
+                        <td>1套</td>
+                        <td>证明你付了多少钱</td>
+                    </tr>
+                    <tr>
+                        <td>检测费支付凭证</td>
+                        <td>1份</td>
+                        <td>200元的转账记录</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 15px 0 10px;">起诉状模板</h4>
+                <div class="template-box">
+                    <pre>民事起诉状
+
+原告：[你的姓名]，性别：，民族：，出生年月：，
+身份证号：，住址：，联系电话：
+
+被告一（房东）：[房东姓名]，性别：，民族：，出生年月：，
+身份证号：，住址：，联系电话：
+
+被告二（中介）：清江浦区木白房屋中介经营部
+经营者：柏亚鹏
+统一社会信用代码：[可从天眼查获取]
+经营场所：[从天眼查获取]
+
+诉讼请求：
+
+1. 确认原告与被告一签订的租房合同已解除；
+2. 判令被告一退还原告租金[具体金额]元、押金[具体金额]元；
+3. 判令被告二退还原告中介费[具体金额]元；
+4. 判令二被告赔偿原告甲醛检测费200元；
+5. 本案诉讼费用由二被告承担。
+
+事实与理由：
+
+2024年5月21日，原告通过被告二与被告一签订租房合同，约定原告租赁位于[具体地址]的房屋，5月25日入住。
+
+签约前，被告二明确承诺"如果检测出甲醛超标，无条件退房退款"。被告一亦表示房屋"刚通风过，没有任何问题"。
+
+签约后，原告自行购买甲醛自测试纸检测，结果显示甲醛严重超标。随后原告委托淮安本地有资质的检测机构上门检测，结果显示该房屋主卧甲醛浓度达0.217mg/m³，次卧0.103mg/m³，客厅0.113mg/m³，均超过国家标准（0.08mg/m³），主卧超标达2.7倍。
+
+原告从未入住该房屋，未使用任何家具家电，未产生水电费用。
+
+原告持检测报告与二被告协商退款，被告二拒绝履行"无条件退房退款"的承诺，被告一亦拒绝退还全部款项。
+
+根据《中华人民共和国民法典》第731条规定："租赁物危及承租人的安全或者健康的，即使承租人订立合同时明知该租赁物质量不合格，承租人仍然可以随时解除合同。"
+
+同时，根据《民法典》第962条规定，中介人故意隐瞒与订立合同有关的重要事实或者提供虚假情况，损害委托人利益的，不得请求支付报酬并应当承担赔偿责任。
+
+综上，该房屋甲醛严重超标，危及原告健康，原告有权解除合同并要求全额退款。二被告的行为已严重侵害原告合法权益，恳请法院依法判决。
+
+此致
+
+淮安市清江浦区人民法院
+
+具状人：[你的签名]
+日期：[日期]</pre>
+                </div>
+
+                <div class="success-box">
+                    <strong>诉讼费用：</strong>你的案子争议金额在1万以内，<strong>受理费只要50元</strong>。如果你胜诉，诉讼费由对方承担。
+                </div>
+            </div>
+
+            <!-- 所有电话 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">📞</span> 所有重要电话汇总（收藏备用）</h2>
+                <div class="phone-list">
+                    <div class="phone-card">
+                        <div class="number">12345</div>
+                        <div class="desc">万能投诉热线，第一步最推荐</div>
+                        <span class="tag">第一步</span>
+                    </div>
+                    <div class="phone-card">
+                        <div class="number">0517-83661611</div>
+                        <div class="desc">淮安市住建局，管中介的部门</div>
+                        <span class="tag">第二步</span>
+                    </div>
+                    <div class="phone-card">
+                        <div class="number">0517-89333561</div>
+                        <div class="desc">清江浦区住建局，属地投诉</div>
+                        <span class="tag">属地</span>
+                    </div>
+                    <div class="phone-card">
+                        <div class="number">12315</div>
+                        <div class="desc">消费者投诉，中介欺诈</div>
+                        <span class="tag">第三步</span>
+                    </div>
+                    <div class="phone-card">
+                        <div class="number">12366</div>
+                        <div class="desc">税务举报，房东不开发票</div>
+                        <span class="tag">杀手锏</span>
+                    </div>
+                    <div class="phone-card">
+                        <div class="number">12348</div>
+                        <div class="desc">法律援助，免费咨询律师</div>
+                        <span class="tag">咨询</span>
+                    </div>
+                    <div class="phone-card">
+                        <div class="number">12368</div>
+                        <div class="desc">法院服务热线，起诉相关</div>
+                        <span class="tag">法院</span>
+                    </div>
+                    <div class="phone-card">
+                        <div class="number">12319</div>
+                        <div class="desc">城建服务热线，备选</div>
+                        <span class="tag">备选</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 每日清单 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">✅</span> 每日检查清单</h2>
+                
+                <h3 style="margin: 15px 0 10px; color: #667eea;">第一天</h3>
+                <ul class="checklist">
+                    <li>给中介发书面解除通知（微信）</li>
+                    <li>给房东发书面解除通知（微信）</li>
+                    <li>截图保存所有聊天记录</li>
+                    <li>整理证据文件夹（8项证据）</li>
+                </ul>
+
+                <h3 style="margin: 20px 0 10px; color: #667eea;">第二天</h3>
+                <ul class="checklist">
+                    <li>打12345投诉（记工单号）</li>
+                    <li>打住建局投诉（0517-83661611）</li>
+                    <li>打12315投诉</li>
+                    <li>打12366举报房东不开发票</li>
+                </ul>
+
+                <h3 style="margin: 20px 0 10px; color: #667eea;">第三天</h3>
+                <ul class="checklist">
+                    <li>查12345回复进度</li>
+                    <li>如未解决，发小红书/抖音曝光</li>
+                    <li>联系学校法律援助中心</li>
+                    <li>准备起诉材料（备用）</li>
+                </ul>
+            </div>
+
+            <!-- FAQ -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">💡</span> 常见问题解答</h2>
+                
+                <div class="faq-item">
+                    <div class="question">Q1：对方说"检测机构不正规"怎么办？</div>
+                    <div class="answer">让对方拿出有资质的检测报告证明甲醛达标。拿不出来就是心虚。你的报告有公章、有具体数据，已经能证明事实。</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="question">Q2：对方说"你已经签合同了，不能退"怎么办？</div>
+                    <div class="answer">合同不是卖身契。《民法典》第731条明确规定，房屋危及健康的，承租人<strong>随时有权解除</strong>，不需要对方同意。</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="question">Q3：我只想要回钱，不想闹大，怎么办？</div>
+                    <div class="answer">先打12345，这是政府协调，不算"闹大"。如果对方还是不退，再逐步升级。记住：<strong>你越软弱，对方越欺负你</strong>。</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="question">Q4：我是学生，没钱请律师怎么办？</div>
+                    <div class="answer">1. 打12348法律援助热线，免费咨询<br>2. 联系学校法律援助中心，很多大学都有<br>3. 你的案子很简单，自己起诉也完全没问题（受理费只要50元）</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="question">Q5：对方威胁我怎么办？</div>
+                    <div class="answer">保留威胁证据（录音、截图），立即报警（110）。威胁本身已经违法，对方会更被动。</div>
+                </div>
+            </div>
+
+            <!-- 核心原则 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">🎯</span> 核心原则（记住这3条）</h2>
+                <div class="danger-box" style="font-size: 16px;">
+                    1. <strong>不接受部分退款</strong> —— 你有权拿回全部，对方没有讨价还价的余地<br><br>
+                    2. <strong>不留情面</strong> —— 对方坑你的时候也没留情面，维权不需要不好意思<br><br>
+                    3. <strong>速度要快</strong> —— 对方是2024年新成立的小个体户，可能随时注销跑路
+                </div>
+            </div>
+
+            <!-- 胜率 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">📊</span> 你的胜率评估</h2>
+                <div class="win-rate">
+                    <div class="win-rate-item">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <div class="label">法律依据</div>
+                    </div>
+                    <div class="win-rate-item">
+                        <div class="stars">⭐⭐⭐⭐</div>
+                        <div class="label">检测报告</div>
+                    </div>
+                    <div class="win-rate-item">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <div class="label">中介承诺</div>
+                    </div>
+                    <div class="win-rate-item">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <div class="label">未入住事实</div>
+                    </div>
+                    <div class="win-rate-item">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <div class="label">对方软肋</div>
+                    </div>
+                </div>
+                <div class="success-box" style="text-align: center; font-size: 18px;">
+                    <strong>综合胜率：90%以上</strong><br>
+                    <span style="font-size: 14px; color: #666;">你的案子比网上那些维权成功案例更简单——因为你<strong>还没入住</strong>，没有任何"损耗"争议。坚持下去，一定能赢。</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>本文所有话术和模板，请根据实际情况修改具体金额、地址、姓名等信息后再使用</p>
+            <p>如有疑问，随时拨打 <span class="highlight">12348</span> 法律援助热线免费咨询律师</p>
+            <p style="font-size: 16px; margin-top: 15px; color: #667eea; font-weight: 700;">加油！你的权益值得被保护。💪</p>
+        </div>
+    </div>
+</body>
+</html>

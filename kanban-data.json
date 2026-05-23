@@ -1,0 +1,533 @@
+{
+  "meta": {
+    "week": "W21",
+    "updated": "2026-05-18 00:12:27",
+    "projects_total": 9,
+    "done": 2,
+    "active": 6,
+    "pending": 1,
+    "paused": 0
+  },
+  "kpi": {
+    "completion_rate": 22,
+    "active_count": 6,
+    "at_risk": 0,
+    "blocked": 0,
+    "total_tasks": 44,
+    "done_tasks": 9,
+    "task_progress": 20,
+    "total_calls": 17,
+    "today_calls": 17
+  },
+  "projects": [
+    {
+      "id": "project-expansion-headcount",
+      "name": "人力挂账推动专项",
+      "priority": "S+",
+      "status": "进行中",
+      "type": "业务专项",
+      "owner": "贾婕 / 张津闻",
+      "start_date": "2026-05-01",
+      "deadline": "2026-08-31",
+      "updated": "2026-05-17",
+      "progress_pct": 0,
+      "tasks_done": 0,
+      "tasks_total": 10,
+      "health": "ok",
+      "remaining_days": 105,
+      "metrics": [
+        {
+          "label": "人力挂账总数",
+          "value": ""
+        },
+        {
+          "label": "老业务挂账",
+          "value": ""
+        },
+        {
+          "label": "新业务挂账",
+          "value": ""
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05中",
+          "content": "缺口4个人力拟从泛知识和新业务拓展补足",
+          "context": "Q3盘点仅确认8个，差4个"
+        }
+      ],
+      "color": "#f44336",
+      "stats": {
+        "calls": 0,
+        "calls_today": 0,
+        "calls_week": 0,
+        "errors": 0,
+        "last_activity": null,
+        "tools": []
+      }
+    },
+    {
+      "id": "ai-avatar",
+      "name": "AI分身体系",
+      "priority": "高",
+      "status": "进行中",
+      "type": "内部基建",
+      "owner": "蒋金才 + Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": "",
+      "updated": "2026-05-17",
+      "progress_pct": 0,
+      "tasks_done": 0,
+      "tasks_total": 2,
+      "health": "ok",
+      "remaining_days": null,
+      "metrics": [
+        {
+          "label": "已有分身",
+          "value": "4"
+        },
+        {
+          "label": "覆盖场景",
+          "value": "用户运营 / 汇报审查 / 数据验证 / 能力诊断"
+        },
+        {
+          "label": "待扩展场景",
+          "value": "TBD"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "05-17",
+          "content": "列为 W20 方向之三",
+          "context": "作为整体方向"
+        },
+        {
+          "date": "05-17",
+          "content": "分身定义在 `~/.codeflicker/agents/`",
+          "context": "CodeFlicker 标准位置"
+        }
+      ],
+      "color": "#ff9800",
+      "stats": {
+        "calls": 0,
+        "calls_today": 0,
+        "calls_week": 0,
+        "errors": 0,
+        "last_activity": null,
+        "tools": []
+      }
+    },
+    {
+      "id": "claude-monitor",
+      "name": "ClaudeCode 监控",
+      "priority": "高",
+      "status": "进行中",
+      "type": "内部基建",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": "",
+      "updated": "2026-05-17",
+      "progress_pct": 100,
+      "tasks_done": 3,
+      "tasks_total": 3,
+      "health": "ok",
+      "remaining_days": null,
+      "metrics": [
+        {
+          "label": "累计工具调用",
+          "value": "17"
+        },
+        {
+          "label": "今日调用",
+          "value": "17"
+        },
+        {
+          "label": "本周调用",
+          "value": "17"
+        },
+        {
+          "label": "报错数",
+          "value": "1"
+        },
+        {
+          "label": "最后活动",
+          "value": "2026-05-17T21:34:09.252343"
+        },
+        {
+          "label": "使用工具",
+          "value": "读取、编辑、命令"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "05-17",
+          "content": "Phase 1: hooks 事件采集",
+          "context": "基础设施"
+        },
+        {
+          "date": "05-17",
+          "content": "Phase 2: SQLite 数据仓库",
+          "context": "已完成"
+        },
+        {
+          "date": "05-17",
+          "content": "Phase 3: 可视化监控看板",
+          "context": "今日完成"
+        },
+        {
+          "date": "05-17",
+          "content": "看板生成器：`projects/generate_monitor.py`",
+          "context": "可重复执行，自动更新"
+        }
+      ],
+      "color": "#2196f3",
+      "stats": {
+        "calls": 17,
+        "calls_today": 17,
+        "calls_week": 17,
+        "errors": 1,
+        "last_activity": "2026-05-17",
+        "tools": [
+          "读取",
+          "编辑",
+          "命令"
+        ]
+      }
+    },
+    {
+      "id": "scrapling-research",
+      "name": "Scrapling 爬虫研究",
+      "priority": "高",
+      "status": "进行中",
+      "type": "内部基建",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": "",
+      "updated": "2026-05-18",
+      "progress_pct": 0,
+      "tasks_done": 0,
+      "tasks_total": 3,
+      "health": "ok",
+      "remaining_days": null,
+      "metrics": [
+        {
+          "label": "学习文档",
+          "value": "1 篇（15 章）"
+        },
+        {
+          "label": "Demo 脚本",
+          "value": "2 个（全部通过）"
+        },
+        {
+          "label": "应用场景",
+          "value": "0 个（待挖掘）"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "05-17",
+          "content": "启动 Scrapling 系统学习",
+          "context": "自适应特性有独特价值"
+        },
+        {
+          "date": "05-17",
+          "content": "创建基础+进阶 Demo 验证",
+          "context": "确保实操可用"
+        },
+        {
+          "date": "05-18",
+          "content": "纳入项目管理体系",
+          "context": "持续跟踪应用落地"
+        }
+      ],
+      "color": "#00e676",
+      "stats": {
+        "calls": 0,
+        "calls_today": 0,
+        "calls_week": 0,
+        "errors": 0,
+        "last_activity": null,
+        "tools": []
+      }
+    },
+    {
+      "id": "business-scale-doubling",
+      "name": "业务规模翻倍专项",
+      "priority": "高",
+      "status": "进行中",
+      "type": "内部基建",
+      "owner": "张津闻",
+      "start_date": "2026-05-01",
+      "deadline": "2026-06-30",
+      "updated": "2026-05-17",
+      "progress_pct": 0,
+      "tasks_done": 0,
+      "tasks_total": 10,
+      "health": "ok",
+      "remaining_days": 43,
+      "metrics": [
+        {
+          "label": "用户规模",
+          "value": ""
+        },
+        {
+          "label": "产出价值",
+          "value": ""
+        },
+        {
+          "label": "子项目",
+          "value": ""
+        },
+        {
+          "label": ":------",
+          "value": ""
+        },
+        {
+          "label": "泛知识业务合作运营项目翻倍",
+          "value": ""
+        },
+        {
+          "label": "【好主播】项目",
+          "value": ""
+        }
+      ],
+      "decisions": [
+        {
+          "date": "—",
+          "content": "—",
+          "context": "—"
+        }
+      ],
+      "color": "#5b8af7",
+      "stats": {
+        "calls": 0,
+        "calls_today": 0,
+        "calls_week": 0,
+        "errors": 0,
+        "last_activity": null,
+        "tools": []
+      }
+    },
+    {
+      "id": "project-optimization",
+      "name": "项目优化专项",
+      "priority": "高",
+      "status": "进行中",
+      "type": "业务专项",
+      "owner": "贾婕",
+      "start_date": "2026-05-01",
+      "deadline": "2026-06-30",
+      "updated": "2026-05-17",
+      "progress_pct": 0,
+      "tasks_done": 0,
+      "tasks_total": 6,
+      "health": "ok",
+      "remaining_days": 43,
+      "metrics": [
+        {
+          "label": "Q2释放人力总数",
+          "value": ""
+        },
+        {
+          "label": "已确认释放",
+          "value": ""
+        },
+        {
+          "label": "推进中",
+          "value": ""
+        },
+        {
+          "label": "有卡点",
+          "value": ""
+        },
+        {
+          "label": "待定项",
+          "value": ""
+        }
+      ],
+      "decisions": [
+        {
+          "date": "—",
+          "content": "—",
+          "context": "—"
+        }
+      ],
+      "color": "#4caf50",
+      "stats": {
+        "calls": 0,
+        "calls_today": 0,
+        "calls_week": 0,
+        "errors": 0,
+        "last_activity": null,
+        "tools": []
+      }
+    },
+    {
+      "id": "ai-learning",
+      "name": "AI知识学习",
+      "priority": "高",
+      "status": "待启动",
+      "type": "内部基建",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": "",
+      "updated": "2026-05-17",
+      "progress_pct": 0,
+      "tasks_done": 0,
+      "tasks_total": 3,
+      "health": "ok",
+      "remaining_days": null,
+      "metrics": [
+        {
+          "label": "来源覆盖",
+          "value": "0/4"
+        },
+        {
+          "label": "每日阅读量",
+          "value": "0"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "05-17",
+          "content": "列为 W20 方向之二，待启动",
+          "context": "三个方向之一"
+        }
+      ],
+      "color": "#00bcd4",
+      "stats": {
+        "calls": 0,
+        "calls_today": 0,
+        "calls_week": 0,
+        "errors": 0,
+        "last_activity": null,
+        "tools": []
+      }
+    },
+    {
+      "id": "vista-content-presentation",
+      "name": "内容呈现优化（VISTA）",
+      "priority": "高",
+      "status": "已完成",
+      "type": "内部基建",
+      "owner": "蒋金才 + Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": "2026-05-17",
+      "updated": "2026-05-17",
+      "progress_pct": 67,
+      "tasks_done": 2,
+      "tasks_total": 3,
+      "health": "ok",
+      "remaining_days": -1,
+      "metrics": [
+        {
+          "label": "耗时",
+          "value": "1 天"
+        },
+        {
+          "label": "Skill 文件数",
+          "value": "5（1 入口 + 3 参考 + 1 模板）"
+        },
+        {
+          "label": "迭代版本",
+          "value": "V1→V2→V3→V4"
+        },
+        {
+          "label": "公网地址",
+          "value": "✅ 可访问"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "05-17",
+          "content": "对齐先行：先深度对齐来意背景愿景，再执行",
+          "context": "后续所有工作默认遵守"
+        },
+        {
+          "date": "05-17",
+          "content": "项目管理基建从「8 张项目卡片」起步",
+          "context": "最小可行单元，不搞系统"
+        },
+        {
+          "date": "05-17",
+          "content": "卡片字段：项目名+优先级+状态+时间+指标+决策",
+          "context": "6 个字段，够用"
+        },
+        {
+          "date": "05-17",
+          "content": "项目卡片只记录「我们的项目」，不是你的业务项目",
+          "context": "明确范畴，不混淆"
+        }
+      ],
+      "color": "#5b8af7",
+      "stats": {
+        "calls": 0,
+        "calls_today": 0,
+        "calls_week": 0,
+        "errors": 0,
+        "last_activity": null,
+        "tools": []
+      }
+    },
+    {
+      "id": "team-org",
+      "name": "团队组织架构",
+      "priority": "高",
+      "status": "已完成",
+      "type": "内部基建",
+      "owner": "蒋金才",
+      "start_date": "2026-05-17",
+      "deadline": "2026-05-17",
+      "updated": "2026-05-17",
+      "progress_pct": 100,
+      "tasks_done": 4,
+      "tasks_total": 4,
+      "health": "ok",
+      "remaining_days": -1,
+      "metrics": [
+        {
+          "label": "组别",
+          "value": "高价值项目运营二组、四组"
+        },
+        {
+          "label": "总人数",
+          "value": "13"
+        },
+        {
+          "label": "架构层级",
+          "value": "3 层（负责人→项目督导→成员）"
+        },
+        {
+          "label": "文件",
+          "value": "组织架构图 HTML（已公网部署）"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "05-17",
+          "content": "对外禁止使用 TL/SV 术语",
+          "context": "内部有但对外不能用"
+        },
+        {
+          "date": "05-17",
+          "content": "TL 改为「团队负责人」或「项目督导」",
+          "context": "看层级"
+        },
+        {
+          "date": "05-17",
+          "content": "组别带「高价值」前缀",
+          "context": "保持全称"
+        }
+      ],
+      "color": "#607d8b",
+      "stats": {
+        "calls": 0,
+        "calls_today": 0,
+        "calls_week": 0,
+        "errors": 0,
+        "last_activity": null,
+        "tools": []
+      }
+    }
+  ]
+}

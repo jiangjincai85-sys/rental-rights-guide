@@ -1,0 +1,2860 @@
+{
+  "meta": {
+    "version": "1.0",
+    "description": "项目知识流水线 · 统一数据源。所有项目信息在这里，任何skill/会话/人都可以读取。",
+    "last_updated": "2026-05-21",
+    "total_projects": 20,
+    "query_guide": "读取本文件即可获取所有项目信息。支持模糊匹配query_keywords字段。"
+  },
+  "projects": [
+    {
+      "project_id": "project-expansion-headcount",
+      "name": "人力挂账推动专项",
+      "priority": "S+",
+      "status": "进行中",
+      "owner": "贾婕 / 张津闻",
+      "start_date": "2026-05-01",
+      "deadline": "2026-08-31",
+      "last_updated": "2026-05-19",
+      "definition": "推动Q2/Q3人力挂账，从预算划转转为邮件挂账策略，目标是Q2挂账4个人力、Q3挂账12个人力。",
+      "source_materials": [
+        {
+          "type": "docs_link",
+          "url": "https://docs.corp.kuaishou.com/meeting/fcACzwjlcBqs3E0XgNRtRgbXK",
+          "title": "人力挂账会议纪要",
+          "date_accessed": "2026-05-17",
+          "key_info": "外呼和社群整合走一封邮件、费用科目统一"
+        },
+        {
+          "type": "docs_link",
+          "url": "https://docs.corp.kuaishou.com/d/home/fcAD27pXAMCZqFnhTi3d3d6Tu",
+          "title": "人力挂账共识文档",
+          "date_accessed": "2026-05-17",
+          "key_info": "Q2挂账2.5人力、Q3目标12人力"
+        },
+        {
+          "type": "local_file",
+          "path": "knowledge-base/挂账邮件/社群运营预算外运营资源挂账流程.md",
+          "title": "挂账邮件模板（修正版）",
+          "key_info": "费用科目：其他业务费用_项目外包服务费；术语：运营资源替代人力"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "预算划转→邮件挂账策略转变、术语统一为运营资源"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-中",
+          "content": "缺口4个人力拟从泛知识和新业务拓展补足",
+          "background": "Q3盘点仅确认8个，差4个"
+        },
+        {
+          "date": "2026-05-中",
+          "content": "特效师挂账策略从预算划转→邮件挂账",
+          "background": "预算划转阻力大（L4+财务审批），邮件挂账仅需L3老板确认"
+        },
+        {
+          "date": "2026-05-中",
+          "content": "外呼和社群整合走一封邮件",
+          "background": "同一L4成本部门，避免发两次邮件"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "🔴 游戏合伙人人力卡点",
+          "impact": "需要解决准出问题腾出人力",
+          "mitigation": "推进准出流程"
+        },
+        {
+          "risk": "🟡 Q3缺口4个人力",
+          "impact": "泛知识+新业务能否补足待定",
+          "mitigation": "持续寻找新业务合作方"
+        }
+      ],
+      "todos": [
+        {
+          "content": "🔴 和业务方拉齐（确认下半年扩量规划+对齐共识文档）",
+          "priority": "🔴",
+          "deadline": "本周",
+          "status": "已完成 ✅（5/18会议已拉齐）"
+        },
+        {
+          "content": "确认邮件模板（费用科目统一、术语统一）",
+          "priority": "🔴",
+          "deadline": "5/22前",
+          "status": "已完成 ✅"
+        },
+        {
+          "content": "确认邮件内容（补充资源消耗明细，贾婕+尹富君对接）",
+          "priority": "🔴",
+          "deadline": "本周",
+          "status": "已完成 ✅"
+        },
+        {
+          "content": "确定业务邮件发送日期",
+          "priority": "🔴",
+          "deadline": "5/22前",
+          "status": "已完成 ✅"
+        },
+        {
+          "content": "邮件发送完成",
+          "priority": "🔴",
+          "deadline": "5/22",
+          "status": "已完成 ✅"
+        },
+        {
+          "content": "🟡 人力挂账缺口计算（需等用户提供团队实际人力数据）",
+          "priority": "🟡",
+          "deadline": "5/29前",
+          "status": "待用户数据"
+        },
+        {
+          "content": "户外主播挂账5月下旬承接",
+          "priority": "🟡",
+          "deadline": "5月下旬",
+          "status": "待启动"
+        },
+        {
+          "content": "游戏主播需求共识6月",
+          "priority": "🟡",
+          "deadline": "6月",
+          "status": "待启动"
+        },
+        {
+          "content": "Q3项目挂账推进7-8月",
+          "priority": "🟡",
+          "deadline": "8月",
+          "status": "待启动"
+        }
+      ],
+      "kpi": {
+        "Q2人力挂账总数": {
+          "目标": "4个",
+          "当前": "特效师2+户外2.5推进中"
+        },
+        "Q3人力挂账总数": {
+          "目标": "12个",
+          "当前": "盘点出8个，缺口4个"
+        },
+        "特效师挂账": {
+          "人力": "2.5",
+          "状态": "🔴本周重点推进"
+        },
+        "户外主播挂账": {
+          "人力": "1.6",
+          "状态": "🟡5月下旬承接"
+        }
+      },
+      "skills_produced": [
+        "scrapling-agent"
+      ],
+      "output_tracking": [],
+      "uncertain_items": [
+        {
+          "type": "todo",
+          "content": "特效师挂账邮件5/22前发出",
+          "reason": "已重新拉会，5/19 10:30再对邮件内容，争取加到张翔预期的3个人力；需给L3负责人准备社群价值截屏话术",
+          "flagged_at": "2026-05-18",
+          "status": "推进中 ✅"
+        },
+        {
+          "type": "data",
+          "content": "Q3缺口4个人力的来源尚未确定",
+          "reason": "用户计划6/3后找胡学辉聊好主播项目看能否补齐",
+          "flagged_at": "2026-05-19",
+          "status": "待确认（6/3后推进）"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "人力挂账",
+        "挂账邮件",
+        "特效师",
+        "运营资源",
+        "预算外",
+        "贾婕",
+        "张津闻",
+        "Q2",
+        "Q3"
+      ]
+    },
+    {
+      "project_id": "business-scale-doubling",
+      "name": "业务规模翻倍专项",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "张津闻",
+      "start_date": "2026-05-01",
+      "deadline": "2026-06-30",
+      "last_updated": "2026-05-17",
+      "definition": "直播类型项目规模翻倍（用户3,884→10,500人，产出2,077→4,754万/月），加上打开理由类型项目翻倍。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "各项目数据明细、A/B方向规划"
+        }
+      ],
+      "decisions": [],
+      "risks": [
+        {
+          "risk": "🟡 好主播项目需求尚在梳理",
+          "impact": "方向B推进节奏不确定",
+          "mitigation": "等待5月底需求梳理完成"
+        },
+        {
+          "risk": "🟡 泛知识翻倍方案待定",
+          "impact": "方向B规模未知",
+          "mitigation": "尽快制定方案"
+        }
+      ],
+      "todos": [
+        {
+          "content": "5月下旬 户外主播业务开始接入测试",
+          "priority": "🟡",
+          "deadline": "5月下旬",
+          "status": "待启动"
+        },
+        {
+          "content": "6月 游戏主播需求共识",
+          "priority": "🟡",
+          "deadline": "6月",
+          "status": "待启动"
+        },
+        {
+          "content": "6月底 户外主播挂账邮件",
+          "priority": "🟡",
+          "deadline": "6月底",
+          "status": "待启动"
+        },
+        {
+          "content": "7月 音乐高价值主播扩量至3000人",
+          "priority": "🟡",
+          "deadline": "7月",
+          "status": "待启动"
+        },
+        {
+          "content": "5月底 好主播项目需求梳理完成",
+          "priority": "🟡",
+          "deadline": "5月底",
+          "status": "进行中"
+        },
+        {
+          "content": "泛知识业务合作运营翻倍方案制定",
+          "priority": "🟡",
+          "deadline": "待定",
+          "status": "待启动"
+        }
+      ],
+      "kpi": {
+        "方向A-用户规模": {
+          "当前": "3,884人",
+          "目标": "10,500人",
+          "增幅": "2.7倍"
+        },
+        "方向A-产出价值": {
+          "当前": "2,077万/月",
+          "目标": "4,754万/月",
+          "增幅": "2.3倍"
+        },
+        "新业务扩量收益": {
+          "覆盖规模": "3,000人",
+          "新增收益": "+742.20万/月"
+        },
+        "老业务扩量收益": {
+          "覆盖规模": "3,578人",
+          "新增收益": "+1,614.06万/月"
+        },
+        "合计新增收益": {
+          "覆盖规模": "6,578人",
+          "新增收益": "+2,356.26万/月"
+        }
+      },
+      "skills_produced": [
+        "liubei-weekly-report",
+        "weekly-report-visualization",
+        "liubei-roi-calc",
+        "community-roi-report",
+        "community-output-calculation",
+        "operation-weekly-report",
+        "auto-data-report",
+        "kwaibi-data-query",
+        "liubei-daily-intel",
+        "weekly-meeting-data-builder"
+      ],
+      "output_tracking": [],
+      "uncertain_items": [
+        {
+          "type": "decision",
+          "content": "泛知识翻倍方案尚未制定",
+          "reason": "主要通过引入新项目好主播项目来实现翻倍，需要确定规模目标和具体措施",
+          "flagged_at": "2026-05-19",
+          "status": "已确认 ✅（真实Proxy测试成功，中文场景有效，但需3个适配改动）"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "业务翻倍",
+        "规模翻倍",
+        "直播扩量",
+        "好主播",
+        "泛知识翻倍",
+        "张津闻",
+        "523→1047"
+      ]
+    },
+    {
+      "project_id": "project-optimization",
+      "name": "项目优化专项",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "贾婕",
+      "start_date": "2026-05-01",
+      "deadline": "2026-06-30",
+      "last_updated": "2026-05-17",
+      "definition": "释放人力4.5个以上，通过准出、优化、风险处置等方式让低效项目释放资源。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "各项目优化方案明细表"
+        }
+      ],
+      "decisions": [],
+      "risks": [
+        {
+          "risk": "🟡 企微客服推进中（张咏琪已回复，流程继续）",
+          "impact": "进展中，暂不阻塞",
+          "mitigation": "继续跟进，本周内确认方案"
+        },
+        {
+          "risk": "🟡 金条-医疗判定有风险",
+          "impact": "1.5个人力待定",
+          "mitigation": "引导业务优化，失败则停止合作"
+        },
+        {
+          "risk": "🟡 影视综-版权无方案",
+          "impact": "3个人力释放空间未被利用",
+          "mitigation": "需评估最佳处置路径"
+        }
+      ],
+      "todos": [
+        {
+          "content": "5月18日 AI创想家正式准出（释放2人）",
+          "priority": "🔴",
+          "deadline": "5月18日",
+          "status": "即将完成"
+        },
+        {
+          "content": "5月底 企微客服方案落地",
+          "priority": "🔴",
+          "deadline": "5月底",
+          "status": "进行中"
+        },
+        {
+          "content": "5月底 金条-医疗风险处置完成",
+          "priority": "🟡",
+          "deadline": "5月底",
+          "status": "推进中"
+        },
+        {
+          "content": "6月初 影视综方案决策",
+          "priority": "🟡",
+          "deadline": "6月初",
+          "status": "待启动"
+        }
+      ],
+      "kpi": {
+        "Q2释放人力总数": {
+          "目标": "4.5个",
+          "当前": "AI创想家2人即将准出"
+        },
+        "已确认释放": "AI创想家2人（5/18准出）",
+        "推进中": "影视综2人 + 金条医疗1.5人",
+        "有卡点": "企微客服1人（张咏琪无响应）"
+      },
+      "skills_produced": [],
+      "output_tracking": [],
+      "uncertain_items": [
+        {
+          "type": "todo",
+          "content": "企微客服1人释放——张咏琪无响应（延迟高优推进中）",
+          "reason": "延迟高优推进，目前企微正在测试端口中，卡点开始松动",
+          "flagged_at": "2026-05-19",
+          "status": "推进中（企微测试端口阶段）"
+        },
+        {
+          "type": "decision",
+          "content": "影视综优化方案：明确业务价值+业务方邮件挂账+说明社群价值情况",
+          "reason": "优化方案已明确三步走：明确业务价值 → 业务方邮件挂账 → 说明社群价值情况，6月初决策",
+          "flagged_at": "2026-05-19",
+          "status": "方案已明确（6月初决策）"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "项目优化",
+        "人力释放",
+        "准出",
+        "创想家",
+        "企微客服",
+        "金条医疗",
+        "影视综",
+        "贾婕"
+      ]
+    },
+    {
+      "project_id": "claude-monitor",
+      "name": "ClaudeCode监控",
+      "priority": "中",
+      "status": "进行中",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": null,
+      "last_updated": "2026-05-18",
+      "definition": "让Claude Code监控AI自身行为并汇报工作，搭建监控基础设施（hook→JSONL→SQLite→看板→JSON API）。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "poammgoflb4i5w10xbxb会话中设计并实现整套监控系统"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-17",
+          "content": "PostToolUse hook + JSONL + aggregate.py + SQLite架构",
+          "background": "需要持久化存储和可查询的监控数据"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "JSON API分离架构：monitor-data.json + 动态HTML",
+          "background": "其他skill/app需要直接读取数据"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "30秒自动刷新看板",
+          "background": "实时性需求"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "监控数据持续积累和验证",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "持续进行"
+        }
+      ],
+      "kpi": {
+        "会话数": "183",
+        "工具调用数": "931",
+        "错误率": "0.5%",
+        "今日调用": "30"
+      },
+      "skills_produced": [],
+      "output_tracking": [
+        {
+          "output_type": "script",
+          "output_name": "gen_monitor_dashboard.py",
+          "output_path": "scripts/gen_monitor_dashboard.py",
+          "usage_count": 5,
+          "last_used": "2026-05-18",
+          "usage_source": "monitor-db:execute_command",
+          "usage_trend": "高频",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 5
+            },
+            {
+              "date": "2026-05-21",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "output_type": "script",
+          "output_name": "aggregate.py",
+          "output_path": "~/.claude/hooks/aggregate.py",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "hook触发自动运行",
+          "usage_trend": "自动",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "script",
+          "output_name": "log_event.py",
+          "output_path": "~/.claude/hooks/log_event.py",
+          "usage_count": 931,
+          "last_used": "2026-05-18",
+          "usage_source": "hook触发每次工具调用",
+          "usage_trend": "高频",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 931
+            },
+            {
+              "date": "2026-05-21",
+              "count": 931
+            }
+          ]
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "AI监控实时看板",
+          "output_path": "output/monitor-dashboard.html",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "公网访问（暂无法追踪）",
+          "usage_trend": "待追踪"
+        },
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "monitor-data.json（JSON API）",
+          "output_path": "output/monitor-data.json",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/monitor-data.json",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 17,
+        "errors": 1,
+        "last_activity": "2026-05-18"
+      },
+      "query_keywords": [
+        "监控",
+        "Claude监控",
+        "monitor",
+        "hook",
+        "看板",
+        "AI监控"
+      ]
+    },
+    {
+      "project_id": "vista-content",
+      "name": "内容呈现优化（VISTA）",
+      "priority": "高",
+      "status": "已完成",
+      "owner": "蒋金才 + Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": "2026-05-17",
+      "last_updated": "2026-05-17",
+      "definition": "基于VISTA方法论（视觉钩子→信息骨架→结构展开→叙事支撑→行动收口），打造可复用的内容呈现方法。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "深度对齐来意背景愿景后，设计并封装VISTA Skill"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-17",
+          "content": "对齐先行：先深度对齐来意背景愿景，再执行",
+          "background": "后续所有工作默认遵守"
+        },
+        {
+          "date": "2026-05-17",
+          "content": "项目管理基建从「8张项目卡片」起步",
+          "background": "最小可行单元，不搞系统"
+        },
+        {
+          "date": "2026-05-17",
+          "content": "小白友好原则：所有输出必须让不懂的人也能看懂",
+          "background": "避免专家诅咒"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "已完结",
+          "priority": null,
+          "deadline": null,
+          "status": "已完成"
+        }
+      ],
+      "kpi": {
+        "耗时": "1天",
+        "Skill文件数": "5（1入口+3参考+1模板）",
+        "迭代版本": "V1→V2→V3→V4",
+        "公网地址": "✅可访问"
+      },
+      "skills_produced": [
+        "vista-presentation",
+        "svg-flowchart-designer",
+        "web-online"
+      ],
+      "output_tracking": [
+        {
+          "output_type": "skill",
+          "output_name": "vista-presentation",
+          "output_path": "~/.codeflicker/skills/vista-presentation/",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "新上线",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "skill",
+          "output_name": "svg-flowchart-designer",
+          "output_path": "~/.codeflicker/skills/svg-flowchart-designer/",
+          "usage_count": 1,
+          "last_used": "2026-05-21",
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "新上线",
+          "runtime_health": {
+            "total_calls": 1,
+            "total_errors": 0,
+            "error_rate": 0.0,
+            "health_status": "✅正常",
+            "last_used": "2026-05-15"
+          },
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 1
+            },
+            {
+              "date": "2026-05-21",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "output_type": "skill",
+          "output_name": "web-online",
+          "output_path": "~/.codeflicker/skills/web-online/",
+          "usage_count": 1,
+          "last_used": "2026-05-21",
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "新上线",
+          "runtime_health": {
+            "total_calls": 1,
+            "total_errors": 0,
+            "error_rate": 0.0,
+            "health_status": "✅正常",
+            "last_used": "2026-05-13"
+          },
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 1
+            },
+            {
+              "date": "2026-05-21",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "项目管理研究HTML",
+          "output_path": "output/project-management-infra-research.html",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "公网访问",
+          "usage_trend": "待追踪"
+        }
+      ],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "VISTA",
+        "内容呈现",
+        "优化呈现",
+        "可视化",
+        "小白友好",
+        "降级呈现"
+      ]
+    },
+    {
+      "project_id": "ai-avatar",
+      "name": "AI分身体系",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "蒋金才 + Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": null,
+      "last_updated": "2026-05-17",
+      "definition": "打造AI分身，每个分身有独立角色、知识体系和输出风格。已有刘备（用户运营）、boss-perspective（老板视角）、data-validator（数据审查）、jiangjincai-mentor（能力导师）。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "W20方向之三，列为整体方向"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-17",
+          "content": "列为W20方向之三",
+          "background": "作为整体方向"
+        },
+        {
+          "date": "2026-05-17",
+          "content": "分身定义在 ~/.codeflicker/agents/",
+          "background": "CodeFlicker标准位置"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "梳理还需哪些新分身",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "待启动"
+        },
+        {
+          "content": "为每个分身完善知识库",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "待启动"
+        }
+      ],
+      "kpi": {
+        "已有分身": "4",
+        "覆盖场景": "用户运营 / 汇报审查 / 数据验证 / 能力诊断"
+      },
+      "skills_produced": [
+        "boss-perspective",
+        "data-validator",
+        "jiangjincai-mentor"
+      ],
+      "output_tracking": [
+        {
+          "output_type": "subagent",
+          "output_name": "boss-perspective",
+          "output_path": "~/.codeflicker/agents/boss-perspective.md",
+          "usage_count": 0,
+          "last_used": null,
+          "usage_source": "monitor-db:use_subagent",
+          "usage_trend": "未使用",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "subagent",
+          "output_name": "data-validator",
+          "output_path": "~/.codeflicker/agents/data-validator.md",
+          "usage_count": 0,
+          "last_used": null,
+          "usage_source": "monitor-db:use_subagent",
+          "usage_trend": "未使用",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "subagent",
+          "output_name": "jiangjincai-mentor",
+          "output_path": "~/.codeflicker/agents/jiangjincai-mentor.md",
+          "usage_count": 0,
+          "last_used": null,
+          "usage_source": "monitor-db:use_subagent",
+          "usage_trend": "未使用",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "AI分身",
+        "boss-perspective",
+        "data-validator",
+        "jiangjincai-mentor",
+        "刘备",
+        "能力导师"
+      ]
+    },
+    {
+      "project_id": "ai-learning",
+      "name": "AI知识学习",
+      "priority": "高",
+      "status": "已取消（被AI向外看取代）",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": null,
+      "last_updated": "2026-05-21",
+      "definition": "【已取消】原计划系统性摄入AI最新理论和实践，已被AI向外看研究简报（ai-outlook）取代。",
+      "source_materials": [
+        {
+          "type": "reference",
+          "date": "2026-05-21",
+          "key_info": "被AI向外看研究简报取代，详见knowledge-base/ai-outlook/"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-17",
+          "content": "列为W20方向之二，待启动",
+          "background": "三个方向之一"
+        },
+        {
+          "date": "2026-05-21",
+          "content": "项目已取消，被AI向外看研究简报（ai-outlook）取代",
+          "background": "已有更成熟的AI前沿跟踪体系（AI向外看简报+研究简报线上化），不需要单独的知识学习项目"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "确定学习的节奏和深度",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "已取消（被AI向外看取代）"
+        },
+        {
+          "content": "确定需要关注的领域",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "已取消（被AI向外看取代）"
+        },
+        {
+          "content": "启动第一期学习",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "已取消（被AI向外看取代）"
+        }
+      ],
+      "kpi": {
+        "状态": "已取消",
+        "取代项目": "AI向外看研究简报（ai-outlook）",
+        "来源覆盖": "已有AI向外看研究简报线上版"
+      },
+      "skills_produced": [
+        "clawbook",
+        "clawbook-daily-summary",
+        "github-skillhub",
+        "deep-thinking",
+        "kstack-reader"
+      ],
+      "output_tracking": [
+        {
+          "output_type": "skill",
+          "output_name": "clawbook",
+          "output_path": "~/.codeflicker/skills/clawbook/",
+          "usage_count": 3,
+          "last_used": "2026-05-21",
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "稳定",
+          "runtime_health": {
+            "total_calls": 3,
+            "total_errors": 0,
+            "error_rate": 0.0,
+            "health_status": "✅正常",
+            "last_used": "2026-05-13"
+          },
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 3
+            },
+            {
+              "date": "2026-05-21",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "output_type": "skill",
+          "output_name": "clawbook-daily-summary",
+          "output_path": "~/.codeflicker/skills/clawbook-daily-summary/",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "新上线",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "skill",
+          "output_name": "github-skillhub",
+          "output_path": "~/.codeflicker/skills/github-skillhub/",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "未使用",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "skill",
+          "output_name": "deep-thinking",
+          "output_path": "~/.claude/skills/deep-thinking/",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "未使用",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "skill",
+          "output_name": "kstack-reader",
+          "output_path": "~/.codeflicker/remote-personal-skills/kstack-reader/",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "未使用",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "AI学习",
+        "知识摄入",
+        "GitHub Trending",
+        "KStack",
+        "前沿动态",
+        "ClawBook"
+      ]
+    },
+    {
+      "project_id": "scrapling-research",
+      "name": "Scrapling爬虫研究",
+      "priority": "高",
+      "status": "已完成",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-17",
+      "deadline": null,
+      "last_updated": "2026-05-19",
+      "definition": "系统学习Scrapling → 从爬虫工具→AI信息查找助手（v2.0）→置信度三层评估体系（v3.0）→按场景分级L1/L2/L3（v3.1）→半自动/全自动模式选择（v3.2）。已沉淀为爬虫信息查找skill。 ✅ 已完成——v3.2版本已沉淀为scrapling-agent skill，半自动/全自动模式可选。",
+      "source_materials": [
+        {
+          "type": "web_url",
+          "url": "https://github.com/D4V1D-0M4R/scrapling",
+          "title": "Scrapling GitHub仓库",
+          "date_accessed": "2026-05-17",
+          "key_info": "近9K stars，自适应元素追踪，三种Fetcher，Spider框架"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "系统学习+实战Demo+文档沉淀"
+        },
+        {
+          "type": "memory_ref",
+          "memory_id": "353eea7f4d14dbb0",
+          "title": "Scrapling学习报告记忆",
+          "date_accessed": "2026-05-19",
+          "key_info": "包含15章学习笔记+2个Demo+API差异（css_first不存在等）"
+        },
+        {
+          "type": "local_file",
+          "path": ".codeflicker/skills/scrapling-agent/SKILL.md",
+          "title": "scrapling-agent SKILL.md v3.2",
+          "date_accessed": "2026-05-19",
+          "key_info": "AI信息查找助手，置信度三层评估，半自动/全自动模式"
+        },
+        {
+          "type": "local_file",
+          "path": ".codeflicker/skills/scrapling-agent/references/confidence-rating.md",
+          "title": "置信度评估方案 v3.1",
+          "date_accessed": "2026-05-19",
+          "key_info": "三层评估体系（来源30%+内容40%+共识30%）+ 按价值分层 + 模式选择"
+        },
+        {
+          "type": "local_file",
+          "path": ".codeflicker/skills/scrapling-agent/references/optimization-plan.html",
+          "title": "技术方案可视化页面 v3.2",
+          "date_accessed": "2026-05-19",
+          "key_info": "VISTA方法论呈现：含层级卡、流程图、成本收益表、案例对比、模式选择"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-18",
+          "key_info": "三次关键对话：设计三层评估体系（来源+内容+共识）+ 方法论依据讨论 + 分层优化 + 模式选择"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-17",
+          "content": "启动Scrapling系统学习",
+          "background": "自适应特性有独特价值"
+        },
+        {
+          "date": "2026-05-17",
+          "content": "创建基础+进阶Demo验证",
+          "background": "确保实操可用"
+        },
+        {
+          "date": "2026-05-17",
+          "content": "从爬虫工具→AI信息查找助手（v2.0）",
+          "background": "用户明确不要爬虫工具，要AI自动找信息"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "设计三层置信度评估体系（来源+内容+共识）",
+          "background": "用户要求可追责的评估方案，引用法院"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "按场景价值分层（L1快速/L2标准/L3深度）",
+          "background": "18秒增量换准确度优化，60%走L2"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "设计内容权重最高40%",
+          "background": "有数据的百家号不该被死刑，内容好>来源强"
+        },
+        {
+          "date": "2026-05-19",
+          "content": "半自动/全自动模式选择",
+          "background": "用户要求先确认再执行，而不是直接跑"
+        },
+        {
+          "date": "2026-05-19",
+          "content": "默认半自动模式归档完成",
+          "background": "用户确认先给计划再执行"
+        },
+        {
+          "date": "2026-05-19",
+          "content": "Scrapling项目核心目标已完成——从爬虫研究→AI信息查找skill全链路闭环",
+          "background": "v3.2版本半自动/全自动模式选择已完成，skill可正常调用"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "挖掘实际应用场景（粉条日报/社群数据/竞品监控）",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "进行中（粉条日报已在用）"
+        },
+        {
+          "content": "基于实际场景做端到端Demo",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "待启动"
+        },
+        {
+          "content": "沉淀为可复用的skill或模板",
+          "priority": "✅",
+          "deadline": null,
+          "status": "已完成 ✅ scrapling-agent skill v3.2"
+        }
+      ],
+      "kpi": {
+        "学习文档": "1篇（15章）",
+        "Demo脚本": "2个（全部通过）",
+        "迭代版本": "v1.0→v2.0→v3.0→v3.1→v3.2",
+        "评估体系": "三层（来源30%+内容40%+共识30%）",
+        "评估分层": "L1~28s / L2~36s / L3~46s",
+        "操作模式": "半自动（默认）/ 全自动",
+        "可视化页面": "optimization-plan.html（VISTA）",
+        "置信度方法论文档": "confidence-rating.md v3.1"
+      },
+      "skills_produced": [
+        "scrapling-agent"
+      ],
+      "output_tracking": [
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "Scrapling学习笔记（15章）",
+          "output_path": "memory/daily_discoveries/2026-05-17.md",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "置信度评估方案 v3.1",
+          "output_path": ".codeflicker/skills/scrapling-agent/references/confidence-rating.md",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "优化方案可视化HTML",
+          "output_path": ".codeflicker/skills/scrapling-agent/references/optimization-plan.html",
+          "local_url": "http://localhost:8766/.codeflicker/skills/scrapling-agent/references/optimization-plan.html",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "本地预览",
+          "usage_trend": "新上线"
+        },
+        {
+          "output_type": "skill",
+          "output_name": "scrapling-agent（v3.2）",
+          "output_path": ".codeflicker/skills/scrapling-agent/",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:use_skill",
+          "usage_trend": "已迭代",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "memory",
+          "output_name": "scrapling-agent半自动模式偏好",
+          "memory_id": "9d96cdc5fa3de6e2",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:search_memory（暂无调用）",
+          "usage_trend": "已录入",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [
+        {
+          "type": "decision",
+          "content": "Scrapling最终沉淀为skill还是模板尚未确定",
+          "reason": "取决于实际应用场景的挖掘结果",
+          "flagged_at": "2026-05-18",
+          "status": "已确认 ✅ 沉淀为scrapling-agent skill"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "Scrapling",
+        "爬虫",
+        "自适应",
+        "Fetcher",
+        "Spider",
+        "数据采集",
+        "竞品监控",
+        "置信度",
+        "评估体系",
+        "三层评估",
+        "L1",
+        "L2",
+        "L3",
+        "半自动",
+        "全自动",
+        "模式选择",
+        "来源评估",
+        "内容评估",
+        "共识验证",
+        "VISTA",
+        "优化方案"
+      ]
+    },
+    {
+      "project_id": "team-org",
+      "name": "团队组织架构（完整版）",
+      "priority": "高",
+      "status": "已完成（完整版）",
+      "owner": "蒋金才",
+      "start_date": "2026-05-17",
+      "deadline": "2026-05-18",
+      "last_updated": "2026-05-18",
+      "definition": "团队从13人2组扩展为28人5组，涵盖五个运营组和一个项目管理组。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "张翔给出的完整组织架构表"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-18",
+          "key_info": "HR正式名单比对待完成"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-17",
+          "content": "按张翔给出的完整版28人5组组织架构执行",
+          "background": "之前13人2组信息不完整"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "🟡 HR正式名单尚未比对完成",
+          "impact": "无法确认架构表100%准确",
+          "mitigation": "5/19到HR名单后比对"
+        }
+      ],
+      "todos": [
+        {
+          "content": "5/19 HR正式名单比对",
+          "priority": "🟡",
+          "deadline": "5月19日",
+          "status": "待启动"
+        }
+      ],
+      "kpi": {
+        "总人数": "28人",
+        "组数": "5组 + 1项目管理",
+        "源数据": "张翔提供",
+        "HR比对": "待完成"
+      },
+      "skills_produced": [],
+      "output_tracking": [],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "组织架构",
+        "团队架构",
+        "HR比对",
+        "张翔",
+        "28人",
+        "5组"
+      ]
+    },
+    {
+      "project_id": "wangjian-handover",
+      "name": "经营管理会基建交接——王坚专项",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "蒋金才 / 王坚",
+      "start_date": "2026-05-18",
+      "deadline": "2026-05-31",
+      "last_updated": "2026-05-18",
+      "definition": "将项目经营管理会的完整基建内容交接给王坚，包括流程执行、数据操作、呈现方法三块核心能力。",
+      "source_materials": [
+        {
+          "type": "meeting_link",
+          "url": "https://docs.corp.kuaishou.com/meeting/fcADP5HS9Gf5f50PEbHbO6Hlg",
+          "title": "经营管理会交接会议纪要（5/18）",
+          "date_accessed": "2026-05-18",
+          "key_info": "周报先瘦身、取消PMO角色、王坚负责OKR与周会运营"
+        },
+        {
+          "type": "docs_link",
+          "url": "https://docs.corp.kuaishou.com/d/home/fcABb-_l3lySn2zJcMVhpT-OQ",
+          "title": "流程文档",
+          "date_accessed": "2026-05-18",
+          "key_info": "7步流程（周五起跑→周一周二跑数→周三预验收→周四经营周会）"
+        },
+        {
+          "type": "docs_link",
+          "url": "https://docs.corp.kuaishou.com/t/home/VDKguRw4uqrI/fcABbgeL5EO_i3s-ICrueSk2B",
+          "title": "出勤考勤表",
+          "date_accessed": "2026-05-18",
+          "key_info": "4个sheet（一组/二组/三组/综合组人力）"
+        },
+        {
+          "type": "docs_link",
+          "url": "https://docs.corp.kuaishou.com/d/home/fcAD_OB4r5_DgoqjLAxPYAy7L",
+          "title": "沟通文档",
+          "date_accessed": "2026-05-18",
+          "key_info": "交接进度与沟通记录"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-18",
+          "key_info": "与王坚+张翔沟通确认交接方案"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-18",
+          "content": "周报先瘦身，取消独立PMO角色",
+          "background": "张翔+王坚会议决策，PMO人员下沉项目一线"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "王坚负责OKR与经营周会整体运营",
+          "background": "承接TODO管理、数据监控、流程执行监督"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "🟡 王坚5/19开始学做数据，时间紧",
+          "impact": "交接时间窗口短",
+          "mitigation": "5/19蒋金才带王坚跑一遍完整流程"
+        }
+      ],
+      "todos": [
+        {
+          "content": "🔴 5/19 教王坚学做数据（带跑完整流程）",
+          "priority": "🔴",
+          "deadline": "5月19日",
+          "status": "进行中"
+        },
+        {
+          "content": "🔴 做周报瘦身版字段清单",
+          "priority": "🔴",
+          "deadline": "本周",
+          "status": "待启动"
+        },
+        {
+          "content": "🟡 发数据口径文档给王坚",
+          "priority": "🟡",
+          "deadline": "本周",
+          "status": "待启动"
+        },
+        {
+          "content": "🟡 安排流程图更新",
+          "priority": "🟡",
+          "deadline": "本周",
+          "status": "待启动"
+        }
+      ],
+      "kpi": {
+        "交接完成度": "流程文档✅ / 操作手册✅ / 数据口径🟡 / 周报瘦身🔴"
+      },
+      "skills_produced": [],
+      "output_tracking": [
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "王坚交接操作手册 v1.1",
+          "output_path": "knowledge-base/经营管理会交接/王坚交接操作手册.md",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "经营管理会交接项目卡片",
+          "output_path": "projects/wangjian-handover.md",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "王坚",
+        "经营管理会",
+        "交接",
+        "周报瘦身",
+        "PMO取消",
+        "出勤数据",
+        "价值产出"
+      ]
+    },
+    {
+      "project_id": "wangjian-wednesday-handover",
+      "name": "经营管理会基建交接——王坚专项（周三版）",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "蒋金才 / 王坚",
+      "start_date": "2026-05-18",
+      "deadline": "2026-05-31",
+      "last_updated": "2026-05-18",
+      "definition": "【已废弃】经营管理会基建交接的周三独立版本，与wangjian-handover合并。",
+      "source_materials": [],
+      "decisions": [],
+      "risks": [],
+      "todos": [
+        {
+          "content": "【已废弃】合并到wangjian-handover项目",
+          "priority": null,
+          "deadline": null,
+          "status": "已完成"
+        }
+      ],
+      "kpi": {},
+      "skills_produced": [],
+      "output_tracking": [],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "王坚",
+        "经营管理会",
+        "交接",
+        "已废弃"
+      ]
+    },
+    {
+      "project_id": "bp-cooperation",
+      "name": "BP共建专项",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "蒋金才 + 肖阳",
+      "start_date": "2026-05-17",
+      "deadline": "2026-06-15",
+      "last_updated": "2026-05-21",
+  "real_proxy_test_completed": "2026-05-21"
+      "definition": "与BP（商业伙伴）推进合作共建，目标是完成准入规则、案例网页、发送口径、天台共建问题list、新业务方拓展、5/25对齐会议6项任务。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-18",
+          "key_info": "BP共建专项进度更新，移除非BP项"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-18",
+          "content": "移除非BP项（周报对齐不属于本专项）",
+          "background": "精简范围"
+        },
+        {
+          "date": "2026-05-20",
+          "content": "马越的项目已暂停合作，不再继续推进",
+          "background": "合作方不靠谱或资源不匹配"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "准入规则——已完成",
+          "priority": null,
+          "deadline": null,
+          "status": "已完成"
+        },
+        {
+          "content": "案例网页（业务篇+反馈篇）——已部署 ✅",
+          "priority": null,
+          "deadline": "5月18日",
+          "status": "已完成"
+        },
+        {
+          "content": "发送口径——已完成",
+          "priority": null,
+          "deadline": null,
+          "status": "已完成"
+        },
+        {
+          "content": "体验共建问题list，周四下班前做好",
+          "priority": "🔴",
+          "deadline": "5/22（周四）下班前",
+          "status": "内容已准备好，明天和张翔对齐"
+        },
+        {
+          "content": "找新业务方（双周）",
+          "priority": "🟡",
+          "deadline": "双周（5/25左右）",
+          "status": "待启动"
+        },
+        {
+          "content": "5/25对齐会议准备",
+          "priority": "🟡",
+          "deadline": "5月25日",
+          "status": "待启动"
+        },
+        {
+          "content": "和张翔对齐体验共建list",
+          "priority": "🟡",
+          "deadline": "5/22（周四）下班前",
+          "status": "明天5/22和张翔对齐"
+        }
+      ],
+      "kpi": {
+        "总任务": "6项",
+        "已完成": "3项",
+        "进行中": "3项（其中1项内容已备好，明日对齐）",
+        "完成率": "50%"
+      },
+      "skills_produced": [],
+      "output_tracking": [
+        {
+          "output_type": "dashboard",
+          "output_name": "BP案例页面（业务篇）",
+          "output_path": null,
+          "public_url": "https://bp-case-business.frontend-cloud.corp.kuaishou.com",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "公网访问",
+          "usage_trend": "已部署"
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "BP案例页面（反馈篇）",
+          "output_path": null,
+          "public_url": "https://bp-case-feedback.frontend-cloud.corp.kuaishou.com",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "公网访问",
+          "usage_trend": "已部署"
+        }
+      ],
+      "uncertain_items": [
+        {
+          "type": "todo",
+          "content": "体验共建问题list，周四（5/22）下班前做好和张翔对齐",
+          "reason": "内容已准备好，明天找张翔review对齐",
+          "flagged_at": "2026-05-19",
+          "status": "内容已准备好，明日5/22对齐"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "BP共建",
+        "肖阳",
+        "案例网页",
+        "准入规则",
+        "发送口径",
+        "天台共建",
+        "对齐会议"
+      ]
+    },
+    {
+      "project_id": "fentiao-active-calculation",
+      "name": "粉条活跃数据计算专项",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "刘备",
+      "start_date": "2026-05-19",
+      "deadline": null,
+      "last_updated": "2026-05-20",
+      "definition": "每天自动计算粉条用户的发言活跃和产出活跃两个维度数据，沉淀到本地并推送到KIM群。发言活跃=单位周期内用户在群里发了≥1条消息；产出活跃=当天有粉条消耗。 在此之前已完成粉条日报周报自动化流程：每天9:00自动从KwaiBI取数→生成HTML报告→deploy frontend-cloud→推KIM群@all。线上地址：https://fentiao-daily-report.frontend-cloud.corp.kuaishou.com",
+      "source_materials": [
+        {
+          "type": "memory_ref",
+          "id": "ab7ebd7a377d2119",
+          "title": "粉条日报周报自动化流程",
+          "date_accessed": "2026-05-19",
+          "key_info": "现有粉条日报使用KwaiBI dashboardId=2132296, Data Agent 515"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-19",
+          "key_info": "对齐口径：发言活跃=群里发≥1条消息，产出活跃=当天有粉条消耗"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-04-01",
+          "key_info": "粉条日报周报自动化流程搭建全过程"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-19",
+          "content": "两个活跃维度都用'有就算'阈值，先不看程度",
+          "background": "先建基础版，后续优化"
+        },
+        {
+          "date": "2026-05-19",
+          "content": "每日自动计算→存本地→推KIM群",
+          "background": "用户要求全自动"
+        },
+        {
+          "date": "2026-04-01",
+          "content": "使用Data Agent 515 + KwaiBI dashboard 2132296",
+          "background": "已有看板数据直接可用"
+        },
+        {
+          "date": "2026-04-01",
+          "content": "日报对比当月1日到当日 vs 上月1日到同日",
+          "background": "不能用整月对比"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "数据源看板链接尚未确认",
+          "impact": "无法完成脚本和数据链路联调",
+          "mitigation": "等待用户提供KwaiBI看板链接"
+        }
+      ],
+      "todos": [
+        {
+          "content": "确认数据源看板链接（发言+产出两个看板）",
+          "priority": "🔴",
+          "deadline": "尽快",
+          "status": "进行中"
+        },
+        {
+          "content": "编写计算脚本并联调跑通",
+          "priority": "🔴",
+          "deadline": "看板链接确认后",
+          "status": "待启动"
+        },
+        {
+          "content": "设置定时任务自动执行",
+          "priority": "🟡",
+          "deadline": "脚本跑通后",
+          "status": "待启动"
+        },
+        {
+          "content": "✅ 自动化流程已正常运行中",
+          "priority": null,
+          "deadline": null,
+          "status": "已完成"
+        }
+      ],
+      "kpi": {
+        "日报": "每天9:00自动运行 ✅",
+        "KIM群ID": "6247182661653760",
+        "线上地址": "https://fentiao-daily-report.frontend-cloud.corp.kuaishou.com",
+        "看板ID": "2132296"
+      },
+      "skills_produced": [
+        "auto-data-report"
+      ],
+      "output_tracking": [
+        {
+          "output_type": "dashboard",
+          "output_name": "粉条日报线上页面",
+          "output_path": null,
+          "public_url": "https://fentiao-daily-report.frontend-cloud.corp.kuaishou.com",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "公网访问",
+          "usage_trend": "每日运行"
+        },
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "粉条日报周报自动化流程记忆",
+          "output_path": "memory（记忆系统）",
+          "usage_count": null,
+          "last_used": null,
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [
+        {
+          "type": "source",
+          "content": "发言活跃数据来源看板尚未确认",
+          "reason": "用户在查找看板链接中",
+          "flagged_at": "2026-05-19",
+          "status": "本周推进中"
+        },
+        {
+          "type": "source",
+          "content": "粉条消耗数据看板链接尚未确认",
+          "reason": "用户在查找看板链接中",
+          "flagged_at": "2026-05-19",
+          "status": "本周推进中"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "粉条",
+        "活跃数据",
+        "发言活跃",
+        "产出活跃",
+        "消耗活跃",
+        "每日自动化",
+        "KIM推送",
+        "日报",
+        "周报",
+        "自动化",
+        "Data Agent",
+        "动漫2期",
+        "导师天团"
+      ]
+    },
+    {
+      "project_id": "wuxi-migration",
+      "name": "无锡高价值四组迁移专项",
+      "priority": "S+",
+      "status": "进行中",
+      "owner": "蒋金才（统筹）、谈娟（接口人）、南雪妮（无锡承接）",
+      "start_date": "2026-05-18",
+      "deadline": "2026-06",
+      "last_updated": "2026-05-20",
+      "definition": "无锡原快成长/二次元共建暂停（马跃转做策略），将谈娟组的美妆项目和大服饰项目整体迁移至无锡南雪妮组。分步实施：先美妆后大服饰，仅迁移有价值新用户。当前处于交接+培训落地阶段。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-18",
+          "key_info": "盘点商业化项目，确定美妆+大服饰整体迁移"
+        },
+        {
+          "type": "meeting",
+          "date": "2026-05-18",
+          "key_info": "和南雪妮沟通纪要",
+          "url": "https://docs.corp.kuaishou.com/meeting/fcADcJWz-xz4zyhtcGUlyoY7w"
+        },
+        {
+          "type": "meeting",
+          "date": "2026-05-18",
+          "key_info": "和谈娟组沟通纪要",
+          "url": "https://docs.corp.kuaishou.com/meeting/fcABwil85gdUQq1HhnrVowoAM"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-18",
+          "content": "美妆+大服饰整体迁移至无锡南雪妮组，优先交接美妆",
+          "background": "原二次元共建暂停，需补新项目"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "仅迁移有价值新用户，长期沉默老用户不迁",
+          "background": "原运营脱节"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "二次元项目已准出，群通知已发",
+          "background": "释放人力"
+        },
+        {
+          "date": "2026-05-19",
+          "content": "谈娟作为交接培训主要责任人，需出培训规划",
+          "background": "在经营管理会上说明背书"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "南雪妮组人力不足（现有2人+南雪妮，难保双休）",
+          "impact": "运营质量下降",
+          "mitigation": "需至少补1人，最好补2人",
+          "level": "🔴"
+        },
+        {
+          "risk": "交接规划尚未拿到，时间不确定",
+          "impact": "迁移节奏延后",
+          "mitigation": "明天找谈娟要，明确时间点",
+          "level": "🟡"
+        },
+        {
+          "risk": "商业化知识门槛高，新人需1-2周学习期",
+          "impact": "短期服务质量波动",
+          "mitigation": "培训+验收+兜底方案",
+          "level": "🟡"
+        },
+        {
+          "risk": "企微账号频繁被限（单号日加约30人即触发风控）",
+          "impact": "建联效率低",
+          "mitigation": "推动短信+二维码方案试跑",
+          "level": "🟡"
+        }
+      ],
+      "todos": [
+        {
+          "content": "谈娟出交接+培训规划（含交接内容、培训方案、验收标准、兜底）",
+          "priority": "🔴",
+          "deadline": "尽快",
+          "status": "进行中"
+        },
+        {
+          "content": "蒋金才线下核实南雪妮组排班与职责口径",
+          "priority": "🟡",
+          "deadline": "本周",
+          "status": "待启动"
+        },
+        {
+          "content": "收到交接规划后，与南雪妮团队拉通交接会",
+          "priority": "🟡",
+          "deadline": "交接规划后",
+          "status": "待启动"
+        },
+        {
+          "content": "协调申请商业化C4运营权限",
+          "priority": "🔵",
+          "deadline": "交接前",
+          "status": "待启动"
+        }
+      ],
+      "kpi": {
+        "二次元项目": "✅ 已准出",
+        "美妆交接": "🔄 进行中",
+        "大服饰交接": "⏳ 待美妆完成后启动"
+      },
+      "skills_produced": [],
+      "output_tracking": [
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "wuxi-migration-project.md（项目文件）",
+          "output_path": "projects/wuxi-migration-project.md",
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "memory",
+          "output_name": "谈娟组→无锡高价值四组迁移专项（记忆）",
+          "output_path": "memory（记忆系统）",
+          "output_name_for_match": "谈娟组→无锡高价值四组迁移",
+          "usage_source": "monitor-db:search_memory（暂无调用）",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [
+        {
+          "type": "schedule",
+          "content": "谈娟交接规划何时交付",
+          "reason": "刚沟通，时间未定",
+          "flagged_at": "2026-05-19",
+          "status": "本周推进中"
+        },
+        {
+          "type": "resource",
+          "content": "无锡侧人力补充时间未知",
+          "reason": "招聘进度不确定",
+          "flagged_at": "2026-05-19",
+          "status": "跟进中"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "无锡",
+        "迁移",
+        "南雪妮",
+        "谈娟",
+        "美妆",
+        "大服饰",
+        "高价值四组",
+        "交接",
+        "二次元准出"
+      ]
+    },
+    {
+      "project_id": "project-management-system",
+      "name": "项目管理体系",
+      "priority": "中",
+      "status": "进行中",
+      "owner": "蒋金才",
+      "start_date": "2026-05-17",
+      "deadline": null,
+      "last_updated": "2026-05-20",
+      "definition": "建立完整的项目管理基础设施：项目注册表→数据统一源→看板可视化→定时同步→产出追踪→健康监控→Skill封装。实现14个项目全生命周期管理，通过GitHub Pages公网可访问。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "看板+组织架构图从零搭建，GitHub Pages部署"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-17",
+          "key_info": "数据流水线设计：registry→sync→projects-data→看板"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-18",
+          "key_info": "项目注册表+分类器+自动归类机制"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-19",
+          "key_info": "输出追踪体系+时序历史+Skill封装v2.1.0"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-17",
+          "content": "用单一projects-data.json作为统一数据源，sync脚本负责合并多源",
+          "background": "避免多文件数据不一致"
+        },
+        {
+          "date": "2026-05-17",
+          "content": "用GitHub Pages部署公网可访问",
+          "background": "无需服务器，免费托管"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "采用三维分类器（关键词+多数派+工具分布）自动归类",
+          "background": "手动归类不可持续"
+        },
+        {
+          "date": "2026-05-18",
+          "content": "新增usage_history时间序列，覆盖6类产出中的5类追踪",
+          "background": "支持未来复盘趋势分析"
+        },
+        {
+          "date": "2026-05-19",
+          "content": "封装为project-management Skill v2.1.0，发布内网CDN",
+          "background": "可复用、可安装"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "看板标签语义升级（三级标签替代不可追踪）",
+          "priority": "🟡",
+          "deadline": "本周",
+          "status": "待启动"
+        }
+      ],
+      "kpi": {},
+      "skills_produced": [
+        "project-management"
+      ],
+      "output_tracking": [
+        {
+          "output_type": "dashboard",
+          "output_name": "项目管理看板",
+          "output_path": "output/kanban.html",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/"
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "监控看板",
+          "output_path": "output/monitor-dashboard.html"
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "新人介绍页",
+          "output_path": "knowledge-base/project-management-for-newcomers/index.html",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/pm-intro.html"
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "追踪诊断页",
+          "output_path": "knowledge-base/output-tracking-diagnosis/index.html",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/tracking-diagnosis.html"
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "追踪战略页",
+          "output_path": "knowledge-base/output-tracking-strategy/index.html",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/tracking-strategy.html"
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "数据流水线介绍",
+          "output_path": "knowledge-base/project-data-pipeline/index.html",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/project-plan.html"
+        },
+        {
+          "output_type": "dashboard",
+          "output_name": "Skill介绍页",
+          "output_path": "knowledge-base/project-management-skill-vista/index.html",
+          "public_url": "https://jiangjincai85-sys.github.io/mario-pm-infra/skill-vista.html"
+        },
+        {
+          "output_type": "script",
+          "output_name": "sync_projects_data.py",
+          "output_path": "scripts/sync_projects_data.py",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "script",
+          "output_name": "gen_project_stats.py",
+          "output_path": "scripts/gen_project_stats.py",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "script",
+          "output_name": "gen_monitor_dashboard.py",
+          "output_path": "scripts/gen_monitor_dashboard.py",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "script",
+          "output_name": "classify_tool_calls.py",
+          "output_path": "scripts/classify_tool_calls.py",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "projects-data.json（统一数据源）",
+          "output_path": "output/projects-data.json",
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "project-management-for-newcomers（新人介绍）",
+          "output_path": "knowledge-base/project-management-for-newcomers/",
+          "usage_count": 1,
+          "last_used": "2026-05-14",
+          "usage_source": "monitor-db:read_file",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 1
+            },
+            {
+              "date": "2026-05-21",
+              "count": 1
+            }
+          ],
+          "usage_trend": "低频"
+        },
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "data-structure.md（数据结构参考）",
+          "output_path": "~/.codeflicker/skills/project-management/references/data-structure.md",
+          "usage_source": "monitor-db:read_file（暂无调用）",
+          "usage_trend": "已产出",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [
+        {
+          "type": "design",
+          "content": "看板标签语义升级方案待确认",
+          "reason": "阶段2待推进",
+          "flagged_at": "2026-05-20",
+          "status": "本周推进中"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "项目管理",
+        "看板",
+        "sync",
+        "部署",
+        "产出追踪",
+        "健康监控",
+        "project-management",
+        "注册表"
+      ]
+    },
+    {
+      "project_id": "weekly-report-dashboard",
+      "name": "经营周报看板体系",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "蒋金才（即将交接王坚）",
+      "start_date": "2026-05-06",
+      "deadline": null,
+      "last_updated": "2026-05-20",
+      "definition": "每周生成经营周报HTML可视化看板：4个KPI卡片+17个图表+桥图归因+TOP5/BOTTOM5+连续趋势表格+项目复盘。从Excel原始数据→JS数据数组→ECharts渲染→frontend-cloud部署。WK18起持续迭代至WK20，累积12条踩坑经验，建立数据校验函数+配色层级体系+下钻标准模板+衍生指标全量扫描规范。即将交接王坚。",
+      "source_materials": [
+        {
+          "type": "conversation",
+          "date": "2026-05-06",
+          "key_info": "WK18看板首次搭建"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-12",
+          "key_info": "WK19看板更新+人效公式修正"
+        },
+        {
+          "type": "conversation",
+          "date": "2026-05-19",
+          "key_info": "WK20看板更新+人天产出计算"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-06",
+          "content": "用ECharts+纯HTML实现，不依赖React框架",
+          "background": "降低依赖、快速迭代"
+        },
+        {
+          "date": "2026-05-19",
+          "content": "人效公式修正为组级口径：各组总产出÷各组总挂靠人力",
+          "background": "旧公式用项目级口径导致人效虚高"
+        },
+        {
+          "date": "2026-05-19",
+          "content": "建立衍生指标全量引用扫描清单（11处检查点）",
+          "background": "WK19人效修正后遗漏5处引用导致线上数据不一致"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "王坚接手后可能出现数据更新遗漏",
+          "impact": "周报数据错误",
+          "mitigation": "操作手册+数据校验清单+周二11:00前检查",
+          "level": "🟡"
+        }
+      ],
+      "todos": [
+        {
+          "content": "周报瘦身：梳理高价值指标，低价值指标下沉/砍掉",
+          "priority": "🔴",
+          "deadline": "本周",
+          "status": "进行中"
+        },
+        {
+          "content": "王坚跟学做数据（周二实操）",
+          "priority": "🔴",
+          "deadline": "2026-05-20",
+          "status": "进行中"
+        }
+      ],
+      "kpi": {
+        "每周更新": "✅ WK18-20持续运行",
+        "图表数量": "17个",
+        "KPI卡片": "4个（含双口径Coverage）",
+        "踩坑经验": "12条（WK19 8条 + WK20 6条）"
+      },
+      "skills_produced": [
+        "weekly-report-visualization",
+        "operation-weekly-report"
+      ],
+      "output_tracking": [
+        {
+          "output_type": "skill",
+          "output_name": "weekly-report-visualization",
+          "output_path": "~/.codeflicker/skills/weekly-report-visualization",
+          "usage_count": 1,
+          "last_used": "2026-05-21",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 1
+            },
+            {
+              "date": "2026-05-21",
+              "count": 1
+            }
+          ],
+          "usage_trend": "新上线",
+          "runtime_health": {
+            "total_calls": 1,
+            "total_errors": 0,
+            "error_rate": 0.0,
+            "health_status": "✅正常",
+            "last_used": "2026-05-14"
+          }
+        },
+        {
+          "output_type": "skill",
+          "output_name": "operation-weekly-report",
+          "output_path": "~/.codeflicker/skills/operation-weekly-report",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "knowledge_doc",
+          "output_name": "weekly-report-optimization（优化文档）",
+          "output_path": "knowledge-base/weekly-report-optimization/",
+          "usage_count": 1,
+          "last_used": "2026-05-14",
+          "usage_source": "monitor-db:read_file",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 1
+            },
+            {
+              "date": "2026-05-21",
+              "count": 1
+            }
+          ],
+          "usage_trend": "低频"
+        },
+        {
+          "output_type": "memory",
+          "output_name": "WK19周报踩坑经验（8条）",
+          "output_path": "memory（记忆系统）",
+          "output_name_for_match": "WK19修复,数组错位,饼图标签,人服务比,衍生指标",
+          "usage_source": "monitor-db:search_memory（暂无调用）",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "output_type": "memory",
+          "output_name": "WK20周报踩坑经验（6条）",
+          "output_path": "memory（记忆系统）",
+          "output_name_for_match": "WK20复盘,桥图,饼图下钻,数据校验,配色层级",
+          "usage_source": "monitor-db:search_memory（暂无调用）",
+          "usage_history": [
+            {
+              "date": "2026-05-20",
+              "count": 0
+            },
+            {
+              "date": "2026-05-21",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "周报",
+        "看板",
+        "经营周会",
+        "WK",
+        "人效",
+        "桥图",
+        "饼图",
+        "ECharts",
+        "趋势",
+        "前端部署",
+        "王坚"
+      ]
+    },
+    {
+      "project_id": "ai-guard-forge",
+      "name": "AI监工（Forge）",
+      "priority": "高",
+      "status": "进行中",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-20",
+      "deadline": "2026-06-20",
+      "last_updated": "2026-05-20",
+      "definition": "引进 Forge 护栏系统，为 AI 配一个监工。5层护栏机制（提醒重来、绕过卡点、步骤强制、乱输出纠正、内存腾挪），让便宜 AI（8B 模型）做 100 件事只错不到 1 件，超过没用监工的贵 AI。有零改动 Proxy 模式，放在 AI 外面就能用，不碰原代码。",
+      "source_materials": [
+        {
+          "type": "web_url",
+          "url": "https://github.com/antoinezambelli/forge",
+          "title": "Forge GitHub 仓库",
+          "date_accessed": "2026-05-20",
+          "key_info": "5层护栏架构，Ministral 8B 从 53%→99.3%，ACM CAIS '26 论文"
+        },
+        {
+          "type": "local_file",
+          "path": "knowledge-base/ai-outlook/repos/forge/",
+          "title": "Forge 本地代码仓库（已安装）",
+          "key_info": "pip install 完成，venv 位于 .venv/，Python 3.12 环境"
+        },
+        {
+          "type": "web_url",
+          "url": "https://ai-outlook-vista.frontend-cloud.corp.kuaishou.com",
+          "title": "AI向外看研究简报",
+          "date_accessed": "2026-05-20",
+          "key_info": "含 Forge 人话版解读+技术对照翻译"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-20",
+          "content": "采用 Proxy 零改动模式做初次尝试",
+          "background": "不碰现有代码，放在 AI 外层做防护"
+        },
+        {
+          "date": "2026-05-20",
+          "content": "先本地测试，验证效果后再考虑生产环境集成",
+          "background": "需要实测中文场景和快手业务环境下的表现"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "🟡 中文场景适配未知",
+          "impact": "Forge 论文和测试以英文为主，中文业务场景需要验证",
+          "mitigation": "本地测试时重点关注中文提示和快手工具链"
+        },
+        {
+          "risk": "🟡 Proxy 模式增加一层延迟",
+          "impact": "每个 AI 调用多经过一层代理，可能影响响应速度",
+          "mitigation": "实测通过！Forge Proxy 延迟低于纯 Ollama（retry nudge 帮助更快收敛）",
+          "status": "已验证风险解除 ✅"
+        }
+      ],
+      "todos": [
+        {
+          "content": "部署 Proxy 模式，接入本地 AI 工具链做验证",
+          "priority": "🔴",
+          "deadline": "5月27日前",
+          "status": "已完成 ✅（qwen2.5:1.5b + Forge Proxy 真实联调成功，工具调用率33%→100%）"
+        },
+        {
+          "content": "实测中文场景：用快手业务典型任务跑一遍，看护栏是否有效",
+          "priority": "🔴",
+          "deadline": "5月30日前",
+          "status": "已完成 ✅（5层护栏测试完成，71%中文救回率，报告已出）"
+        },
+        {
+          "content": "评估是否值得投入生产环境",
+          "priority": "🟡",
+          "deadline": "6月10日前",
+          "status": "进行中（真实Proxy测试成功！工具调用率1/3→3/3。结论：值得投入，但需3个中文适配改动）"
+        },
+        {
+          "content": "如果效果好：写一份接入文档，让团队其他人也能用",
+          "priority": "🟡",
+          "deadline": "6月20日前",
+          "status": "待启动"
+        }
+      ],
+      "kpi": {
+        "目标": "验证 Forge 在中文/快手场景的效果",
+        "Proxy模式状态": "已部署（端口8081，已用qwen2.5:1.5b实测通过）",
+        "Python环境": "3.12 ✅",
+        "pip安装": "已完成 ✅",
+        "模拟测试": "已完成 ✅（5层护栏全测）",
+        "护栏1识别率": "100%",
+        "护栏2+3正确率": "100%",
+        "护栏4中文救回率": "71%（模拟测试）",
+        "真实Proxy测试": "已完成 ✅（qwen2.5:1.5b, 3场景）",
+        "纯Ollama工具调用率": "1/3 (33%)",
+        "Forge Proxy工具调用率": "3/3 (100%)",
+        "护栏提升效果": "+67%",
+        "关键发现": "Forge护栏在真实Proxy模式下有效提升小模型工具调用成功率，且无明显额外延迟
+        "错误预算": "有效 ✅",
+        "内存腾挪": "有效 ✅"
+      },
+      "skills_produced": [],
+      "output_tracking": [],
+      "uncertain_items": [
+        {
+          "type": "data",
+          "content": "Forge 在中文场景下的准确率尚未验证",
+          "reason": "论文数据全是英文基准，中文效果待实测",
+          "flagged_at": "2026-05-20",
+          "status": "待确认"
+        },
+        {
+          "type": "decision",
+          "content": "是否值得长期投入维护 Forge？",
+          "reason": "需要看实测效果再决定，一个月后用数据说话",
+          "flagged_at": "2026-05-20",
+          "status": "待确认（6月20日前评估）"
+        }
+      ],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "Forge",
+        "forge",
+        "护栏",
+        "监工",
+        "guard",
+        "guardrail",
+        "AI准确率",
+        "AI防错",
+        "AI容错"
+      ]
+    },
+    {
+      "project_id": "ai-agent-handbook",
+      "name": "AI员工手册（agents-best-practices）",
+      "priority": "中",
+      "status": "进行中",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-20",
+      "deadline": null,
+      "last_updated": "2026-05-21",
+      "definition": "引进 agents-best-practices：一套给 AI 助手用的员工手册。16 篇参考文档覆盖全流程：从 AI 循环怎么做到什么操作能自己做、什么要审批、什么绝对不能碰。核心价值：把操作按危险程度分成 7 级（只读→草稿→写内部→发外部→花钱→删东西→管理员权限），每级配不同规则。弥补我们目前「危险的别干」这种模糊约束。",
+      "source_materials": [
+        {
+          "type": "web_url",
+          "url": "https://github.com/DenisSergeevitch/agents-best-practices",
+          "title": "agents-best-practices GitHub 仓库",
+          "date_accessed": "2026-05-20",
+          "key_info": "874⭐，7条循环铁律，16篇参考文档，7级风险分类"
+        },
+        {
+          "type": "local_file",
+          "path": "knowledge-base/ai-outlook/repos/agents-best-practices/",
+          "title": "本地代码仓库",
+          "key_info": "含 SKILL.md + references/ 目录，可作为 CodeFlicker Skill 安装"
+        },
+        {
+          "type": "web_url",
+          "url": "https://ai-outlook-vista.frontend-cloud.corp.kuaishou.com",
+          "title": "AI向外看研究简报",
+          "date_accessed": "2026-05-20",
+          "key_info": "含对比表：手册规矩 vs 我们现状"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-20",
+          "content": "作为 CodeFlicker Skill 安装到系统",
+          "background": "SKILL.md 格式兼容，直接放入 ~/.codeflicker/skills/"
+        },
+        {
+          "date": "2026-05-20",
+          "content": "手册内容作为参考，不强制执行——每次设计新 AI 功能时翻一翻",
+          "background": "适合作为规范参考而非硬性规则"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "把仓库内容复制到 ~/.codeflicker/skills/agents-best-practices/",
+          "priority": "🔴",
+          "deadline": "5月21日",
+          "status": "已完成 ✅（5/20已克隆至skill目录，内容一致）"
+        },
+        {
+          "content": "提取 7 级风险分类表，做成一页纸速查卡",
+          "priority": "🟡",
+          "deadline": "5月25日前",
+          "status": "待启动"
+        },
+        {
+          "content": "下次给 AI 设计新能力时，用这个手册做安全检查",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "持续"
+        }
+      ],
+      "kpi": {
+        "覆盖章节": "16篇",
+        "风险分级": "7级",
+        "现状对标": "我们目前3项缺明确规则"
+      },
+      "skills_produced": [],
+      "output_tracking": [],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "员工手册",
+        "best-practices",
+        "最佳实践",
+        "AI规范",
+        "风险分级",
+        "操作权限",
+        "权限矩阵",
+        "AI安全"
+      ]
+    },
+    {
+      "project_id": "one-click-html",
+      "name": "一键出图（html-anything）",
+      "priority": "中",
+      "status": "进行中",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-20",
+      "deadline": null,
+      "last_updated": "2026-05-20",
+      "definition": "研究 html-anything：一个 AI 驱动的页面生成工具。说「做个周报」就直接出成品页面，75种模板覆盖 9 种场景（数据报告、海报、小红书卡片等）。一键推送到微信/朋友圈/知乎。零 API Key，复用本机已登录的 AI 工具。对我们最有价值的是「一键推送工作群」模式——这是我们简报下一步的方向。",
+      "source_materials": [
+        {
+          "type": "web_url",
+          "url": "https://github.com/nexu-io/html-anything",
+          "title": "html-anything GitHub 仓库",
+          "date_accessed": "2026-05-20",
+          "key_info": "4.1K⭐，75种模板，9种场景，nexu-io 团队（背后是 Open Design 4万星项目）"
+        },
+        {
+          "type": "local_file",
+          "path": "knowledge-base/ai-outlook/repos/html-anything/",
+          "title": "本地代码仓库",
+          "key_info": "TypeScript/Next.js 项目，含中文 CONTRIBUTING.zh-CN.md"
+        },
+        {
+          "type": "web_url",
+          "url": "https://ai-outlook-vista.frontend-cloud.corp.kuaishou.com",
+          "title": "AI向外看研究简报",
+          "date_accessed": "2026-05-20",
+          "key_info": "含 html-anything 人话版解读"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-20",
+          "content": "先不部署生产，仅提取设计模式借鉴",
+          "background": "我们已有 VISTA + frontend-cloud 体系，暂时不需要换工具"
+        },
+        {
+          "date": "2026-05-20",
+          "content": "重点研究它的一键推送工作群模式，作为我们简报下一版本方向",
+          "background": "目前简报部署到公网但没推送到 Kim 群的能力"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "安装依赖（pnpm install），本地跑起来看效果",
+          "priority": "🟡",
+          "deadline": "5月25日前",
+          "status": "待启动"
+        },
+        {
+          "content": "提取它的一键推送设计模式，写一份借鉴清单",
+          "priority": "🟡",
+          "deadline": "5月28日前",
+          "status": "待启动"
+        },
+        {
+          "content": "评估是否把一键推 Kim 群能力加进我们的简报系统",
+          "priority": "🟡",
+          "deadline": null,
+          "status": "待规划"
+        }
+      ],
+      "kpi": {
+        "模板数": "75种",
+        "场景覆盖": "9种",
+        "中文支持": "✅（含中文贡献指南）"
+      },
+      "skills_produced": [],
+      "output_tracking": [],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "html-anything",
+        "一键出图",
+        "页面生成",
+        "AI出图",
+        "推送",
+        "一键推送",
+        "卡片生成",
+        "模板"
+      ]
+    },
+    {
+      "project_id": "ai-native-lang",
+      "name": "AI专属语言（zerolang）",
+      "priority": "低",
+      "status": "跟踪观察",
+      "owner": "Mario Claw",
+      "start_date": "2026-05-20",
+      "deadline": null,
+      "last_updated": "2026-05-20",
+      "definition": "跟踪 zerolang：Vercel Labs 推出的 AI 原生编程语言。设计理念：语法极规律（规则少、例外少）、AI 看例子就能学会、报错不但说哪里错还说什么怎么修、同一种事只有一种写法（不用纠结选哪种）。目前 Pre-1.0，实验阶段，不适合生产——但设计哲学值得记住。",
+      "source_materials": [
+        {
+          "type": "web_url",
+          "url": "https://github.com/vercel-labs/zerolang",
+          "title": "zerolang GitHub 仓库",
+          "date_accessed": "2026-05-20",
+          "key_info": "3.7K⭐，Vercel Labs，Pre-1.0，C 编写，结构化诊断信息"
+        },
+        {
+          "type": "local_file",
+          "path": "knowledge-base/ai-outlook/repos/zerolang/",
+          "title": "本地代码仓库",
+          "key_info": "含 AGENTS.md（给 AI 看的说明）、conformance 测试套件、80+ 示例"
+        },
+        {
+          "type": "web_url",
+          "url": "https://ai-outlook-vista.frontend-cloud.corp.kuaishou.com",
+          "title": "AI向外看研究简报",
+          "date_accessed": "2026-05-20",
+          "key_info": "含 zerolang 人话版解读——日语 vs 普通话比喻"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-05-20",
+          "content": "仅观察跟踪，不做任何投入",
+          "background": "Pre-1.0 实验阶段，随时可能大改，不适合任何实际使用"
+        },
+        {
+          "date": "2026-05-20",
+          "content": "记住设计哲学：简单规律、错了给提示",
+          "background": "可以作为我们设计 AI 工具时的指导原则"
+        }
+      ],
+      "risks": [],
+      "todos": [
+        {
+          "content": "每 2-4 周检查一次更新（关注是否进入 Beta/1.0）",
+          "priority": "🟢",
+          "deadline": null,
+          "status": "持续"
+        },
+        {
+          "content": "如果进入 1.0：重新评估是否值得尝试",
+          "priority": "🟢",
+          "deadline": null,
+          "status": "等待"
+        }
+      ],
+      "kpi": {
+        "当前版本": "Pre-1.0",
+        "关注度": "3.7K⭐",
+        "团队": "Vercel Labs"
+      },
+      "skills_produced": [],
+      "output_tracking": [],
+      "uncertain_items": [],
+      "monitor_stats": {
+        "calls": 0,
+        "errors": 0,
+        "last_activity": null
+      },
+      "query_keywords": [
+        "zerolang",
+        "zero",
+        "AI语言",
+        "编程语言",
+        "Vercel",
+        "AI原生",
+        "智能体语言",
+        "agent语言"
+      ]
+    }
+  ]
+}

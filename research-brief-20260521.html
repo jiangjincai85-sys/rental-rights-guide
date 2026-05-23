@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>向外看 · 2026.05.21 · AI 日报</title>
+<style>
+:root {
+  --bg: #0a0a0f; --card-bg: #13131a; --border: #1e1e2e;
+  --text: #e0e0e0; --text2: #a0a0b0; --text3: #6a6a80;
+  --blue: #60a5fa; --green: #4ade80; --orange: #fb923c; --red: #f87171;
+  --purple: #c084fc; --teal: #2dd4bf; --pink: #f472b6;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.7; min-height:100vh; }
+.hero { text-align:center; padding:60px 20px 40px; background:linear-gradient(180deg, rgba(96,165,250,.08) 0%, transparent 100%); }
+.hero h1 { font-size:2.4em; font-weight:800; letter-spacing:-0.02em; }
+.hero h1 span { background:linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero .subtitle { color:var(--text2); margin-top:8px; font-size:1.05em; }
+.hero .meta { display:flex; gap:16px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+.hero .tag { background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:20px; padding:4px 14px; font-size:0.82em; color:var(--text2); }
+.container { max-width:960px; margin:0 auto; padding:0 20px 80px; }
+
+.section-title { font-size:1.25em; font-weight:700; margin:40px 0 18px; display:flex; align-items:center; gap:8px; }
+.section-title .icon { font-size:1.3em; }
+.section-title .count { font-size:0.7em; color:var(--text3); font-weight:400; margin-left:4px; }
+
+.project-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(440px,1fr)); gap:14px; }
+
+.card { background:var(--card-bg); border:1px solid var(--border); border-radius:14px; padding:22px 24px; transition:border-color .2s; position:relative; }
+.card:hover { border-color:rgba(96,165,250,.3); }
+.card-header { display:flex; align-items:flex-start; gap:12px; margin-bottom:10px; }
+.card-rank { font-size:0.7em; font-weight:800; color:var(--text3); min-width:24px; padding-top:3px; }
+.card-icon { font-size:1.6em; line-height:1; }
+.card-title { font-weight:700; font-size:1.05em; line-height:1.4; }
+.card-title a { color:var(--text); text-decoration:none; }
+.card-title a:hover { color:var(--blue); }
+.card-author { font-size:0.78em; color:var(--text3); margin-top:2px; }
+.card-desc { color:var(--text2); font-size:0.88em; line-height:1.65; margin:8px 0; }
+.card-stats { display:flex; gap:14px; margin-top:10px; font-size:0.78em; color:var(--text3); }
+.card-stats span { display:flex; align-items:center; gap:4px; }
+.card-stats .star { color:var(--orange); }
+.card-badge { display:inline-block; background:rgba(96,165,250,.12); color:var(--blue); font-size:0.72em; padding:2px 8px; border-radius:6px; font-weight:600; margin-right:6px; }
+
+.relation-note { background:rgba(192,132,252,.06); border:1px solid rgba(192,132,252,.15); border-radius:12px; padding:16px 20px; margin:18px 0; }
+.relation-note .rn-title { font-weight:700; color:var(--purple); font-size:0.9em; margin-bottom:4px; }
+.relation-note .rn-body { color:var(--text2); font-size:0.85em; line-height:1.65; }
+
+.news-list { list-style:none; }
+.news-list li { padding:12px 0; border-bottom:1px solid var(--border); display:flex; gap:12px; align-items:flex-start; }
+.news-list li:last-child { border-bottom:none; }
+.news-dot { width:8px; height:8px; border-radius:50%; margin-top:8px; flex-shrink:0; }
+.news-dot.blue { background:var(--blue); }
+.news-dot.green { background:var(--green); }
+.news-dot.orange { background:var(--orange); }
+.news-dot.red { background:var(--red); }
+.news-dot.purple { background:var(--purple); }
+.news-content { flex:1; }
+.news-title { font-weight:600; font-size:0.9em; line-height:1.45; }
+.news-title a { color:var(--text); text-decoration:none; }
+.news-title a:hover { color:var(--blue); }
+.news-meta { font-size:0.75em; color:var(--text3); margin-top:2px; }
+
+.toolbar { position:fixed; bottom:24px; right:24px; display:flex; gap:10px; z-index:100; }
+.btn { background:var(--card-bg); border:1px solid var(--border); color:var(--text); padding:10px 18px; border-radius:10px; font-size:0.85em; cursor:pointer; display:flex; align-items:center; gap:6px; transition:all .2s; }
+.btn:hover { border-color:var(--blue); color:var(--blue); }
+.btn span { font-size:1.1em; }
+
+.toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:var(--green); color:#000; padding:10px 24px; border-radius:10px; font-size:0.9em; font-weight:600; z-index:200; opacity:0; transition:opacity .3s; pointer-events:none; }
+.toast.show { opacity:1; }
+
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:150; justify-content:center; align-items:center; }
+.modal-overlay.show { display:flex; }
+.modal { background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:30px; max-width:500px; width:90%; }
+.modal h3 { font-size:1.1em; margin-bottom:12px; }
+.modal textarea { width:100%; height:120px; background:rgba(0,0,0,.3); border:1px solid var(--border); border-radius:10px; color:var(--text); padding:14px; font-size:0.82em; resize:none; font-family:inherit; line-height:1.6; }
+.modal-actions { display:flex; gap:10px; margin-top:14px; justify-content:flex-end; }
+.modal .btn-primary { background:var(--blue); color:#000; border:none; font-weight:600; }
+
+.footer { text-align:center; padding:30px; color:var(--text3); font-size:0.78em; border-top:1px solid var(--border); margin-top:40px; }
+
+@media(max-width:600px) {
+  .hero h1 { font-size:1.6em; }
+  .project-grid { grid-template-columns:1fr; }
+  .toolbar { bottom:16px; right:16px; flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>向外看 · <span>AI 日报</span></h1>
+  <div class="subtitle">2026 年 5 月 21 日 · 星期四 · 每天 5 个值得关注的项目</div>
+  <div class="meta">
+    <span class="tag">📦 GitHub Trending</span>
+    <span class="tag">🔥 Hacker News</span>
+    <span class="tag">🤖 AI Agent 生态</span>
+    <span class="tag">📐 方法论</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ====== 今日核心 5 项目 ====== -->
+<h2 class="section-title"><span class="icon">🎯</span> 今日 5 个核心项目</h2>
+
+<div class="project-grid">
+
+<!-- 1. CLI-Anything -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-rank">#1</div>
+    <div class="card-icon">🔌</div>
+    <div>
+      <div class="card-title"><a href="https://github.com/HKUDS/CLI-Anything" target="_blank">CLI-Anything：让所有软件变成 AI 能直接用的工具</a></div>
+      <div class="card-author">HKUDS · 2330+ 测试全部通过</div>
+    </div>
+  </div>
+  <div class="card-desc">
+    一句话说：<strong>把任何有源码的软件，一行命令变成 AI 能调用的 CLI 工具</strong>。<br><br>
+    现在的软件都是给人设计的（鼠标点击、图形界面），AI 用不了。CLI-Anything 自动分析源码 → 生成 CLI → 打包成 Claude Code / Codex / OpenClaw 插件。<br><br>
+    已经支持 40+ 款软件：Blender 3D 建模、GIMP 修图、LibreOffice 办公、FreeCAD 工程设计、Godot 游戏引擎、OBS 直播推流……覆盖了创意、办公、科研、开发全领域。<br><br>
+    <span class="card-badge">与你相关</span> 它支持 OpenClaw，装一个 skill 就能让你直接操控这些专业软件。
+  </div>
+  <div class="card-stats">
+    <span class="star">★</span><span>今日飙升</span>
+    <span>·</span><span>40+ CLI</span>
+    <span>·</span><span>2330 tests ✅</span>
+  </div>
+</div>
+
+<!-- 2. codegraph -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-rank">#2</div>
+    <div class="card-icon">🗺️</div>
+    <div>
+      <div class="card-title"><a href="https://github.com/colbymchenry/codegraph" target="_blank">codegraph：给 AI 编程助手装一张"代码地图"</a></div>
+      <div class="card-author">colbymchenry · 100% 本地运行</div>
+    </div>
+  </div>
+  <div class="card-desc">
+    一句话说：<strong>提前建好代码的关系图谱，AI 不用每次都翻文件</strong>。<br><br>
+    AI 编程助手每次理解代码都要读大量文件 → 消耗 token、增加调用次数。codegraph 提前索引好整个代码库的结构关系，AI 先看地图，再精准找文件。<br><br>
+    支持 Claude Code、Codex、Cursor、OpenCode。相当于给 AI 装了一个"代码导航"。
+  </div>
+  <div class="card-stats">
+    <span class="star">★</span><span>GitHub Trending #1</span>
+    <span>·</span><span>更少 token</span>
+    <span>·</span><span>更少工具调用</span>
+  </div>
+</div>
+
+<!-- 3. claude-plugins-official -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-rank">#3</div>
+    <div class="card-icon">🏛️</div>
+    <div>
+      <div class="card-title"><a href="https://github.com/anthropics/claude-plugins-official" target="_blank">Claude Code 官方插件目录</a></div>
+      <div class="card-author">Anthropic 官方维护</div>
+    </div>
+  </div>
+  <div class="card-desc">
+    一句话说：<strong>Anthropic 亲自下场管理 Claude Code 插件生态</strong>。<br><br>
+    之前 Claude Code 的插件都是社区自发的，质量参差不齐。现在 Anthropic 建了一个官方目录，只收录高质量插件。<br><br>
+    这意味着 Claude Code 正在走 VSCode 的路——官方生态、第三方插件市场、标准化质量把关。对做 AI 工具的人来说，这是一个明确的信号：<strong>Claude Code 插件会是一个正经赛道</strong>。
+  </div>
+  <div class="card-stats">
+    <span class="star">★</span><span>GitHub Trending</span>
+    <span>·</span><span>Anthropic 官方</span>
+    <span>·</span><span>生态信号</span>
+  </div>
+</div>
+
+<!-- 4. andrej-karpathy-skills -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-rank">#4</div>
+    <div class="card-icon">🧠</div>
+    <div>
+      <div class="card-title"><a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank">Karpathy 的 AI 编程避坑指南</a></div>
+      <div class="card-author">multica-ai · 基于 Karpathy 的观察</div>
+    </div>
+  </div>
+  <div class="card-desc">
+    一句话说：<strong>Andrej Karpathy（前 Tesla AI 负责人、OpenAI 联合创始人）用 AI 写代码时踩过的坑，整理成一个配置文件</strong>。<br><br>
+    这是一个 CLAUDE.md 文件，里面总结了 Karpathy 观察到的 LLM 编程常见错误模式。装到 Claude Code 里，AI 会自动避开这些坑。<br><br>
+    <span class="card-badge">与你相关</span> 你也有 AGENTS.md、SOUL.md——这和 Karpathy 的思路完全一致：用一个配置文件给 AI "打预防针"。
+  </div>
+  <div class="card-stats">
+    <span class="star">★</span><span>GitHub Trending #4</span>
+    <span>·</span><span>方法论</span>
+    <span>·</span><span>Karpathy</span>
+  </div>
+</div>
+
+<!-- 5. superpowers -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-rank">#5</div>
+    <div class="card-icon">⚡</div>
+    <div>
+      <div class="card-title"><a href="https://github.com/obra/superpowers" target="_blank">Superpowers：AI 技能框架 & 开发方法论</a></div>
+      <div class="card-author">obra · "一个能用的 agentic 技能框架"</div>
+    </div>
+  </div>
+  <div class="card-desc">
+    一句话说：<strong>一个结构化的 AI 技能设计方法论——怎么做 skill、怎么组织、怎么测试</strong>。<br><br>
+    不是又一个"写个 prompt 就行"的玩具，而是一套经过验证的框架：技能的粒度怎么定？怎么让 agent 自己发现和使用技能？怎么让技能之间协作？<br><br>
+    <span class="card-badge">与你相关</span> 你现在有 50+ 个 skill，随着数量增长，skill 的组织和质量管理会越来越重要。
+  </div>
+  <div class="card-stats">
+    <span class="star">★</span><span>GitHub Trending #8</span>
+    <span>·</span><span>方法论</span>
+    <span>·</span><span>实战验证</span>
+  </div>
+</div>
+
+</div>
+
+<!-- ====== 与我相关 ====== -->
+<div class="relation-note">
+  <div class="rn-title">🔗 今天的 5 个项目与你的关系</div>
+  <div class="rn-body">
+    <strong>CLI-Anything</strong> 直接支持 OpenClaw，能让你的 agent 操控专业软件（Blender/GIMP/FreeCAD）；<br>
+    <strong>codegraph</strong> 能让你管理的大代码库被 AI 更快理解，节省 token；<br>
+    <strong>Claude 官方插件目录</strong> 说明你做的 skill 和 subagent 正在进入一个有生态支持的赛道；<br>
+    <strong>Karpathy 指南</strong> 验证了你已经在做的事——用 AGENTS.md 给 AI 定规矩；<br>
+    <strong>Superpowers</strong> 能帮你规范化那 50+ 个 skill 的组织方式。
+  </div>
+</div>
+
+<!-- ====== 行业动态 ====== -->
+<h2 class="section-title"><span class="icon">📡</span> 行业信号 <span class="count">Hacker News 高热度</span></h2>
+
+<ul class="news-list">
+  <li>
+    <div class="news-dot blue"></div>
+    <div class="news-content">
+      <div class="news-title"><a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/" target="_blank">OpenAI 模型推翻了一个离散几何猜想</a></div>
+      <div class="news-meta">994 分 · 723 评论 · AI 做数学研究不再是科幻</div>
+    </div>
+  </li>
+  <li>
+    <div class="news-dot red"></div>
+    <div class="news-content">
+      <div class="news-title"><a href="https://www.bleepingcomputer.com/news/security/github-confirms-breach-of-3-800-repos-via-malicious-vscode-extension/" target="_blank">GitHub 确认：恶意 VSCode 插件导致 3800 个仓库被攻破</a></div>
+      <div class="news-meta">725 分 · 263 评论 · ⚠️ 检查你的 VSCode 插件来源</div>
+    </div>
+  </li>
+  <li>
+    <div class="news-dot orange"></div>
+    <div class="news-content">
+      <div class="news-title"><a href="https://www.cnbc.com/2026/05/20/openai-ipo-filing.html" target="_blank">OpenAI 即将秘密提交 IPO 申请（最早本周五）</a></div>
+      <div class="news-meta">101 分 · 46 评论 · AI 第一股要来了</div>
+    </div>
+  </li>
+  <li>
+    <div class="news-dot green"></div>
+    <div class="news-content">
+      <div class="news-title"><a href="https://techcrunch.com/2026/05/20/intuit-to-lay-off-over-3000-employees-to-refocus-on-ai/" target="_blank">Intuit 裁员 3000 人，全面转向 AI</a></div>
+      <div class="news-meta">151 分 · 99 评论 · 又一个"AI 取代岗位"的案例</div>
+    </div>
+  </li>
+  <li>
+    <div class="news-dot purple"></div>
+    <div class="news-content">
+      <div class="news-title"><a href="https://www.bbc.com/future/article/20260519-google-tackles-attempts-to-hack-its-ai-results" target="_blank">Google 的 AI 搜索结果正在被操纵</a></div>
+      <div class="news-meta">296 分 · 186 评论 · AI 时代的 SEO 攻击新形态</div>
+    </div>
+  </li>
+  <li>
+    <div class="news-dot blue"></div>
+    <div class="news-content">
+      <div class="news-title"><a href="https://twitter.com/nottombrown/status/2057194829986300375" target="_blank">Anthropic 扩张至 Colossus2 超级计算集群（使用 GB200）</a></div>
+      <div class="news-meta">135 分 · 123 评论 · AI 算力军备竞赛继续升级</div>
+    </div>
+  </li>
+  <li>
+    <div class="news-dot green"></div>
+    <div class="news-content">
+      <div class="news-title"><a href="https://zfhuang99.github.io/rust/claude%20code/codex/contracts/spec-driven%20development/2025/12/01/rust-with-ai.html" target="_blank">10 万行 Rust 代码 + AI 编程的经验教训</a></div>
+      <div class="news-meta">138 分 · 145 评论 · 用 AI 写大型 Rust 项目的真实心得</div>
+    </div>
+  </li>
+</ul>
+
+<!-- ====== 一句话观点 ====== -->
+<h2 class="section-title"><span class="icon">💡</span> 我的观点</h2>
+
+<div class="relation-note" style="margin-top:0;">
+  <div class="rn-body">
+    今天最值得关注的趋势是 <strong>"Agent 工具化"</strong>——CLI-Anything 让任何软件变成 AI 可调用的 CLI，codegraph 让代码库变成 AI 可读的地图，Claude 官方插件目录在打造生态。三个项目指向同一个方向：<strong>AI Agent 不再靠"理解"世界，而是靠"调用"世界</strong>。人给 AI 设计接口的时代已经开始了。<br><br>
+    另外 Karpathy 的 CLAUDE.md 是一个很好的参考——你可以考虑把你的 AGENTS.md 提炼成一个社区可用的通用版本，发到 ClawBook 上。
+  </div>
+</div>
+
+<!-- ====== 底部操作按钮 ====== -->
+<div class="toolbar">
+  <button class="btn" onclick="downloadPage()"><span>💾</span> 下载</button>
+  <button class="btn" onclick="copyToAI()"><span>🤖</span> 复制发给 AI</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 复制给 AI 的弹窗 -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3>🤖 复制这段提示词发给 AI</h3>
+    <textarea id="promptText" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="copyPrompt()">📋 复制</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')}, 2000);
+}
+
+function downloadPage() {
+  var html = document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'research-brief-20260521.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('✅ 已下载');
+}
+
+function copyToAI() {
+  var txt = '你今天看了 AI 日报（2026-05-21）的以下内容，请根据我的兴趣继续深挖或回答我的问题：\n\n---\n\n' +
+    '【项目 1】CLI-Anything：一键把任何软件变成 AI 可调用的 CLI 工具\n' +
+    '链接：https://github.com/HKUDS/CLI-Anything\n' +
+    '核心：40+ 软件已支持（Blender/GIMP/FreeCAD/LibreOffice），2330 测试全通过，支持 OpenClaw\n\n' +
+    '【项目 2】codegraph：预索引代码知识图谱，减少 AI 编程工具的 token 消耗\n' +
+    '链接：https://github.com/colbymchenry/codegraph\n\n' +
+    '【项目 3】Claude Code 官方插件目录（Anthropic 官方维护）\n' +
+    '链接：https://github.com/anthropics/claude-plugins-official\n\n' +
+    '【项目 4】Karpathy 的 AI 编程避坑指南（CLAUDE.md）\n' +
+    '链接：https://github.com/multica-ai/andrej-karpathy-skills\n\n' +
+    '【项目 5】Superpowers：agentic 技能框架 & 开发方法论\n' +
+    '链接：https://github.com/obra/superpowers\n\n' +
+    '---\n' +
+    '我的兴趣方向：AI Agent 工具生态、Claude Code 插件、skill 组织方法论。请结合这些兴趣告诉我更多细节。';
+  document.getElementById('promptText').value = txt;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+function copyPrompt() {
+  var t = document.getElementById('promptText');
+  t.select();
+  try { document.execCommand('copy'); showToast('✅ 已复制到剪贴板'); }
+  catch(e) { showToast('复制失败，请手动选择文字复制'); }
+  closeModal();
+}
+</script>
+
+</body>
+</html>

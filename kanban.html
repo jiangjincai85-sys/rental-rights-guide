@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目管理看板 · Mario Claw</title>
+<style>
+  :root {
+    --bg: #0a0c12;
+    --surface: #12161f;
+    --surface2: #1a2030;
+    --border: #1e2840;
+    --text: #e2e8f0;
+    --text2: #8892a8;
+    --text3: #4a5470;
+    --blue: #5b8af7;
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --orange: #f97316;
+    --red: #f87171;
+    --purple: #a78bfa;
+    --pink: #f472b6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+  }
+
+  .header {
+    padding: 40px 32px 24px;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .header h1 { font-size: 1.3em; font-weight: 700; color: var(--text); }
+  .header .sub { font-size: 0.8em; color: var(--text2); margin-top: 4px; }
+  .header-right { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 8px; font-size: 0.72em; font-weight: 700; }
+  .badge-n { background: rgba(52,211,153,0.12); color: var(--green); }
+  .badge-time { background: rgba(91,138,247,0.1); color: var(--blue); }
+
+  .board {
+    max-width: 1200px; margin: 0 auto; padding: 0 32px 60px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  @media (max-width: 900px) { .board { flex-direction: column; } }
+
+  .column {
+    flex: 1; min-width: 0;
+    background: var(--surface); border-radius: 14px;
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .col-header {
+    padding: 14px 18px; font-weight: 700; font-size: 0.82em;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .col-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .col-count { margin-left: auto; font-size: 0.78em; color: var(--text3); font-weight: 400; }
+  .col-body { padding: 12px; }
+
+  .card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px; margin-bottom: 10px;
+    transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .card:hover { border-color: rgba(91,138,247,0.3); transform: translateY(-1px); }
+  .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .card-title { font-weight: 700; font-size: 0.88em; }
+  .card-body { font-size: 0.78em; color: var(--text2); }
+  .card-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .card-tag { padding: 2px 8px; border-radius: 4px; font-size: 0.68em; font-weight: 600; }
+
+  .p1 { background: rgba(248,113,113,0.12); color: var(--red); }
+  .p2 { background: rgba(249,115,22,0.12); color: var(--orange); }
+  .p3 { background: rgba(91,138,247,0.12); color: var(--blue); }
+  .p4 { background: rgba(74,84,112,0.12); color: var(--text3); }
+
+  .done { border-left: 3px solid var(--green); }
+  .active { border-left: 3px solid var(--blue); }
+  .paused { border-left: 3px solid var(--yellow); }
+  .pending { border-left: 3px solid var(--text3); }
+
+  .col-dot.d1 { background: var(--green); }
+  .col-dot.d2 { background: var(--blue); }
+  .col-dot.d3 { background: var(--yellow); }
+  .col-dot.d4 { background: var(--text3); }
+
+  .metrics { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(30,40,64,0.5); }
+  .metrics-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .metric-item { font-size: 0.72em; color: var(--text2); white-space: nowrap; }
+  .metric-item strong { color: var(--text); }
+
+  .decisions-toggle {
+    font-size: 0.72em; color: var(--text3); cursor: pointer;
+    margin-top: 6px; display: inline-block;
+  }
+  .decisions-toggle:hover { color: var(--blue); }
+  .decisions-box { display: none; margin-top: 6px; font-size: 0.72em; color: var(--text2); }
+  .decisions-box.show { display: block; }
+  .decisions-box li { margin-bottom: 4px; }
+
+  .empty { padding: 30px 18px; text-align: center; color: var(--text3); font-size: 0.82em; }
+
+  .live-activity { display:flex; gap:10px; margin-top:8px; padding:6px 10px; background:rgba(33,150,243,0.04); border-radius:6px; border:1px solid rgba(33,150,243,0.06); }
+  .live-item { font-size:0.68em; color:var(--text2); }
+  .live-item strong { color:var(--blue); }
+
+  <!-- 底部汇总 -->
+  .summary-strip { max-width:1200px; margin:-8px auto 0; padding:0 32px 40px; }
+  .summary-strip-inner { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 18px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .ss-item { display:flex; align-items:center; gap:6px; font-size:0.75em; color:var(--text2); }
+  .ss-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .ss-count { font-weight:700; color:var(--text); }
+
+  /* ========== 底部工具栏 ========== */
+  .toolbar { position:fixed; bottom:0; left:0; right:0; background:rgba(10,12,18,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--border); padding:12px 20px; display:flex; align-items:center; justify-content:center; gap:12px; z-index:100; }
+  .toolbar .btn { display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-size:0.88em; font-weight:600; cursor:pointer; border:1px solid transparent; transition:all .2s; font-family:inherit; }
+  .btn-download { background:rgba(91,138,247,.1); color:var(--blue); border-color:rgba(91,138,247,.2); }
+  .btn-download:hover { background:rgba(91,138,247,.18); transform:translateY(-1px); }
+  .btn-copy { background:rgba(167,139,250,.1); color:var(--purple); border-color:rgba(167,139,250,.2); }
+  .btn-copy:hover { background:rgba(167,139,250,.18); transform:translateY(-1px); }
+  .toolbar-spacer { height:80px; }
+
+  /* ========== 弹窗 ========== */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200; align-items:center; justify-content:center; }
+  .modal-overlay.show { display:flex; }
+  .modal { background:var(--surface2); border-radius:18px; border:1px solid var(--border); width:90%; max-width:600px; max-height:80vh; overflow-y:auto; box-shadow:0 24px 48px rgba(0,0,0,.4); }
+  .modal-header { padding:20px 24px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+  .modal-header h3 { font-size:1.05em; font-weight:700; color:var(--text); }
+  .modal-close { width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.05); border:none; color:var(--text2); font-size:1.1em; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+  .modal-close:hover { background:rgba(255,255,255,.1); }
+  .modal-body { padding:20px 24px; }
+  .modal-body .prompt-box { background:rgba(0,0,0,.3); border-radius:12px; padding:16px; font-size:0.85em; color:#c0c0d0; line-height:1.8; white-space:pre-wrap; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; max-height:350px; overflow-y:auto; border:1px solid var(--border); }
+  .modal-body .copy-btn { display:block; width:100%; margin-top:12px; padding:12px; border-radius:10px; background:rgba(167,139,250,.12); border:1px solid rgba(167,139,250,.25); color:var(--purple); font-size:0.9em; font-weight:600; cursor:pointer; transition:all .2s; font-family:inherit; }
+  .modal-body .copy-btn:hover { background:rgba(167,139,250,.2); }
+
+  /* ========== Toast ========== */
+  .toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:var(--green); color:var(--bg); padding:10px 24px; border-radius:10px; font-size:0.85em; font-weight:600; z-index:300; opacity:0; transition:opacity .3s; pointer-events:none; }
+  .toast.show { opacity:1; }
+
+  /* ========== 每日运行日报 ========== */
+  .daily-report-modal { max-width:640px; }
+  .dr-date { font-size:0.75em; color:var(--text3); margin-top:2px; }
+  .dr-kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px; }
+  .dr-kpi { background:rgba(0,0,0,.25); border-radius:10px; padding:14px 10px; text-align:center; border:1px solid var(--border); }
+  .dr-kpi-val { font-size:1.6em; font-weight:800; line-height:1.2; }
+  .dr-kpi-label { font-size:0.72em; color:var(--text3); margin-top:4px; }
+  .dr-kpi-blue .dr-kpi-val { color:var(--blue); }
+  .dr-kpi-green .dr-kpi-val { color:var(--green); }
+  .dr-kpi-orange .dr-kpi-val { color:var(--orange); }
+  .dr-kpi-red .dr-kpi-val { color:var(--red); }
+  .dr-section { margin-bottom:16px; }
+  .dr-section-title { font-size:0.82em; font-weight:700; color:var(--text); margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  .dr-item { display:flex; align-items:center; gap:8px; padding:6px 0; font-size:0.82em; color:var(--text2); }
+  .dr-bullet { flex-shrink:0; font-size:0.9em; }
+  .dr-name { font-weight:600; color:var(--text); white-space:nowrap; }
+  .dr-reason { color:var(--text3); font-size:0.85em; }
+  .dr-empty { text-align:center; padding:32px 0; color:var(--text3); }
+  .dr-empty-icon { font-size:2em; margin-bottom:8px; }
+  .dr-actions { display:flex; align-items:center; justify-content:space-between; margin-top:20px; padding-top:16px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+  .dr-actions-right { display:flex; align-items:center; }
+  .dr-checkbox { font-size:0.78em; color:var(--text3); cursor:pointer; display:flex; align-items:center; gap:6px; }
+  .dr-checkbox input { accent-color:var(--purple); }
+  .btn-daily { background:rgba(52,211,153,.1); color:var(--green); border-color:rgba(52,211,153,.2); }
+  .btn-daily:hover { background:rgba(52,211,153,.18); transform:translateY(-1px); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>📋 项目管理看板</h1>
+    <div class="sub">W20 · 自动更新 · 10 个项目</div>
+  </div>
+  <div class="header-right">
+    <span class="badge badge-n">✅ 已完成 2</span>
+    <span class="badge badge-time">🔄 最近更新：2026-05-20</span>
+  </div>
+</div>
+
+<div class="board">
+  
+    <div class="column">
+      <div class="col-header">
+        <span class="col-dot d2"></span>
+        🟢 进行中
+        <span class="col-count">7</span>
+      </div>
+      <div class="col-body">
+        
+    <div class="card active">
+      <div class="card-top">
+        <span class="card-title">人力挂账推动专项</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p1">S+</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">贾婕 / 张津闻</span>
+        <span class="card-tag" style="background:rgba(251,191,36,0.1);color:var(--yellow)">📝 11</span>
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-01 → 2026-08-31</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">人力挂账总数: <strong></strong></span><span class="metric-item">老业务挂账: <strong></strong></span><span class="metric-item">新业务挂账: <strong></strong></span></div></div>
+      
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (6条)</div>
+        <div class="decisions-box"><ul><li>2026-05中 · </li><li>2026-05中 · </li><li>2026-05中 · </li></ul></div>
+    </div>
+    <div class="card active">
+      <div class="card-top">
+        <span class="card-title">AI分身体系</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">蒋金才 + Mario Claw</span>
+        <span class="card-tag" style="background:rgba(251,191,36,0.1);color:var(--yellow)">📝 2</span>
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-17 ~</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">已有分身: <strong>4</strong></span><span class="metric-item">覆盖场景: <strong>用户运营 / 汇报审查 / 数据验证 / 能力诊断</strong></span><span class="metric-item">待扩展场景: <strong>TBD</strong></span></div></div>
+      
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (2条)</div>
+        <div class="decisions-box"><ul><li>05-17 · 列为 W20 方向之三</li><li>05-17 · 分身定义在 `~/.codeflicker/agents/`</li></ul></div>
+    </div>
+    <div class="card active">
+      <div class="card-top">
+        <span class="card-title">ClaudeCode 监控</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">Mario Claw</span>
+        
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-17 ~</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">累计工具调用: <strong>17</strong></span><span class="metric-item">今日调用: <strong>17</strong></span><span class="metric-item">本周调用: <strong>17</strong></span></div></div>
+      
+        <div class="live-activity">
+          <div class="live-item">📞 已调用 <strong>17</strong> 次</div>
+          <div class="live-item">📆 最后活动 <strong>2026-05-17</strong></div>
+        </div>
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (4条)</div>
+        <div class="decisions-box"><ul><li>05-17 · Phase 1: hooks 事件采集</li><li>05-17 · Phase 2: SQLite 数据仓库</li><li>05-17 · Phase 3: 可视化监控看板</li></ul></div>
+    </div>
+    <div class="card active">
+      <div class="card-top">
+        <span class="card-title">Scrapling 爬虫研究</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">Mario Claw</span>
+        <span class="card-tag" style="background:rgba(251,191,36,0.1);color:var(--yellow)">📝 3</span>
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-17 ~</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">学习文档: <strong>1 篇（15 章）</strong></span><span class="metric-item">Demo 脚本: <strong>2 个（全部通过）</strong></span><span class="metric-item">应用场景: <strong>0 个（待挖掘）</strong></span></div></div>
+      
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (3条)</div>
+        <div class="decisions-box"><ul><li>05-17 · 启动 Scrapling 系统学习</li><li>05-17 · 创建基础+进阶 Demo 验证</li><li>05-18 · 纳入项目管理体系</li></ul></div>
+    </div>
+    <div class="card active">
+      <div class="card-top">
+        <span class="card-title">业务规模翻倍专项</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">张津闻</span>
+        <span class="card-tag" style="background:rgba(251,191,36,0.1);color:var(--yellow)">📝 10</span>
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-01 → 2026-06-30</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">用户规模: <strong></strong></span><span class="metric-item">产出价值: <strong></strong></span><span class="metric-item">子项目: <strong></strong></span></div></div>
+      
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (1条)</div>
+        <div class="decisions-box"><ul><li>— · </li></ul></div>
+    </div>
+    <div class="card active">
+      <div class="card-top">
+        <span class="card-title">经营管理会基建内容交接——王坚专项</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)"></span>
+        <span class="card-tag" style="background:rgba(251,191,36,0.1);color:var(--yellow)">📝 12</span>
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-18 → 2026-06-15（预估）</span>
+      </div>
+      
+      
+      
+    </div>
+    <div class="card active">
+      <div class="card-top">
+        <span class="card-title">项目优化专项</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">贾婕</span>
+        <span class="card-tag" style="background:rgba(251,191,36,0.1);color:var(--yellow)">📝 5</span>
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-01 → 2026-06-30</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">Q2 准出释放人力: <strong></strong></span><span class="metric-item">项目准出完成标准: <strong></strong></span><span class="metric-item">目标人力: <strong></strong></span></div></div>
+      
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (1条)</div>
+        <div class="decisions-box"><ul><li>2026-05-19 · </li></ul></div>
+    </div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="col-header">
+        <span class="col-dot d1"></span>
+        ✅ 已完成
+        <span class="col-count">2</span>
+      </div>
+      <div class="col-body">
+        
+    <div class="card done">
+      <div class="card-top">
+        <span class="card-title">内容呈现优化（VISTA）</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">蒋金才 + Mario Claw</span>
+        <span class="card-tag" style="background:rgba(251,191,36,0.1);color:var(--yellow)">📝 1</span>
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-17 → 2026-05-17</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">耗时: <strong>1 天</strong></span><span class="metric-item">Skill 文件数: <strong>5（1 入口 + 3 参考 + 1 模板）</strong></span><span class="metric-item">迭代版本: <strong>V1→V2→V3→V4</strong></span></div></div>
+      
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (4条)</div>
+        <div class="decisions-box"><ul><li>05-17 · 对齐先行：先深度对齐来意背景愿景，再执行</li><li>05-17 · 项目管理基建从「8 张项目卡片」起步</li><li>05-17 · 卡片字段：项目名+优先级+状态+时间+指标+决策</li></ul></div>
+    </div>
+    <div class="card done">
+      <div class="card-top">
+        <span class="card-title">团队组织架构</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">蒋金才</span>
+        
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-17 → 2026-05-17</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">组别: <strong>高价值项目运营二组、四组</strong></span><span class="metric-item">总人数: <strong>13</strong></span><span class="metric-item">架构层级: <strong>3 层（负责人→项目督导→成员）</strong></span></div></div>
+      
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (3条)</div>
+        <div class="decisions-box"><ul><li>05-17 · 对外禁止使用 TL/SV 术语</li><li>05-17 · TL 改为「团队负责人」或「项目督导」</li><li>05-17 · 组别带「高价值」前缀</li></ul></div>
+    </div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="col-header">
+        <span class="col-dot d3"></span>
+        ⏸️ 暂停
+        <span class="col-count">0</span>
+      </div>
+      <div class="col-body">
+        <div class="empty">—</div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="col-header">
+        <span class="col-dot d4"></span>
+        📌 待启动
+        <span class="col-count">1</span>
+      </div>
+      <div class="col-body">
+        
+    <div class="card pending">
+      <div class="card-top">
+        <span class="card-title">AI知识学习</span>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag p2">高</span>
+        <span class="card-tag" style="background:rgba(74,84,112,0.12);color:var(--text2)">Mario Claw</span>
+        <span class="card-tag" style="background:rgba(251,191,36,0.1);color:var(--yellow)">📝 3</span>
+        <span class="card-tag" style="background:rgba(91,138,247,0.08);color:var(--text3);font-weight:400">2026-05-17 ~</span>
+      </div>
+      <div class="metrics"><div class="metrics-row"><span class="metric-item">来源覆盖: <strong>0/4</strong></span><span class="metric-item">每日阅读量: <strong>0</strong></span></div></div>
+      
+      
+        <div class="decisions-toggle">▶ 查看决策记录 (1条)</div>
+        <div class="decisions-box"><ul><li>05-17 · 列为 W20 方向之二，待启动</li></ul></div>
+    </div>
+      </div>
+    </div>
+</div>
+
+<div class="summary-strip">
+  <div class="summary-strip-inner">
+    <div class="ss-item">📊 监控统计数据</div>
+    <div class="ss-item"><span class="ss-dot" style="background:#2196f3"></span>ClaudeCode 监控 <span class="ss-count">17</span></div><div class="ss-item"><span class="ss-dot" style="background:#888"></span>谈娟组→无锡高价值四组迁移专项 <span class="ss-count">1</span></div><div class="ss-item">📌 今日 <span class="ss-count">51</span> 次调用</div><div class="ss-item">📦 总计 <span class="ss-count">51</span> 次调用</div>
+  </div>
+</div>
+
+<!-- 底部留白 -->
+<div class="toolbar-spacer"></div>
+
+<!-- 底部工具栏 -->
+<div class="toolbar">
+  <button class="btn btn-daily" onclick="openDailyReport()"><span>📊</span> 运行日报</button>
+  <button class="btn btn-download" onclick="downloadPage()"><span>💾</span> 下载看板</button>
+</div>
+
+<!-- ========== 每日运行日报弹窗 ========== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal daily-report-modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h3>📊 项目运行日报</h3>
+        <div class="dr-date">2026-05-20</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- KPI 卡片 -->
+      <div class="dr-kpi-row">
+        <div class="dr-kpi dr-kpi-blue"><div class="dr-kpi-val">20</div><div class="dr-kpi-label">总项目</div></div><div class="dr-kpi dr-kpi-green"><div class="dr-kpi-val">0</div><div class="dr-kpi-label">进行中</div></div><div class="dr-kpi dr-kpi-orange"><div class="dr-kpi-val">1</div><div class="dr-kpi-label">有风险</div></div><div class="dr-kpi dr-kpi-green"><div class="dr-kpi-val">0</div><div class="dr-kpi-label">今日到期</div></div>
+      </div>
+
+      <!-- 风险预警 -->
+      <div class="dr-section"><div class="dr-section-title">⚠️ 风险预警</div><div class="dr-item"><span class="dr-bullet">🔴</span><span class="dr-name"></span><span class="dr-reason">已逾期3天</span></div><div class="dr-item"><span class="dr-bullet">🔴</span><span class="dr-name"></span><span class="dr-reason">已逾期2天</span></div></div>
+
+      <!-- 今日到期 -->
+      
+
+      <!-- 停滞项目 -->
+      
+
+      <!-- 待确认事项 -->
+      <div class="dr-section"><div class="dr-section-title">📋 待确认事项</div><div class="dr-item"><span class="dr-bullet">❓</span><span class="dr-name"></span><span class="dr-reason">{'type': 'todo', 'content': '特效师挂账邮件5/22…</span></div><div class="dr-item"><span class="dr-bullet">❓</span><span class="dr-name"></span><span class="dr-reason">{'type': 'data', 'content': 'Q3缺口4个人力的来源…</span></div><div class="dr-item"><span class="dr-bullet">❓</span><span class="dr-name"></span><span class="dr-reason">{'type': 'decision', 'content': '泛知识翻倍方案…</span></div><div class="dr-item"><span class="dr-bullet">❓</span><span class="dr-name"></span><span class="dr-reason">{'type': 'todo', 'content': '企微客服1人释放——张…</span></div><div class="dr-item"><span class="dr-bullet">❓</span><span class="dr-name"></span><span class="dr-reason">{'type': 'decision', 'content': '影视综优化方案…</span></div><div class="dr-item"><span class="dr-bullet">❓</span><span class="dr-name"></span><span class="dr-reason">{'type': 'decision', 'content': 'Scrapli…</span></div></div>
+
+      <!-- 空状态 -->
+      <div class="dr-empty" id="drEmpty" style="display:none">
+        <div class="dr-empty-icon">✅</div>
+        <div>一切正常，没有风险项</div>
+      </div>
+
+      <!-- 操作区 -->
+      <div class="dr-actions">
+        <label class="dr-checkbox" id="drCheckLabel"><input type="checkbox" id="drDismiss" onchange="dismissToday()"> 🕐 今日不再显示</label>
+        <div class="dr-actions-right">
+          <button class="copy-btn" onclick="copyDailyReport()" style="width:auto;display:inline-flex;align-items:center;gap:8px;margin-top:0;margin-right:8px">🤖 复制发给 AI</button>
+          <button class="btn btn-download" onclick="downloadPage();closeModal()" style="font-size:0.9em;padding:10px 16px">💾 下载看板</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+document.querySelectorAll('.decisions-toggle').forEach(el => {
+  el.addEventListener('click', () => {
+    const box = el.nextElementSibling;
+    box.classList.toggle('show');
+    el.textContent = box.classList.contains('show') ? '▼ 收起决策记录' : '▶ 查看决策记录';
+  });
+});
+
+// ========== 每日自动弹出 ==========
+(function() {
+  var today = new Date().toISOString().slice(0,10);
+  var lastShown = localStorage.getItem('kanban_daily_report_date');
+  if (lastShown !== today) {
+    setTimeout(function() { openDailyReport(); }, 600);
+  }
+})();
+
+// ========== 下载看板 ==========
+function downloadPage() {
+  var html = document.documentElement.outerHTML;
+  var blob = new Blob(['<!DOCTYPE html>\n' + html], {type: 'text/html;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = '项目管理看板-2026-05-20.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('✅ 已下载！可以离线看或转发给别人');
+}
+
+// ========== 日报弹窗 ==========
+function openDailyReport() {
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  // 检查是否有风险项
+  var hasContent = document.querySelector('.dr-section');
+  document.getElementById('drEmpty').style.display = hasContent ? 'none' : 'block';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function dismissToday() {
+  var checked = document.getElementById('drDismiss').checked;
+  if (checked) {
+    var today = new Date().toISOString().slice(0,10);
+    localStorage.setItem('kanban_daily_report_date', today);
+    showToast('🕐 今天不再弹出日报');
+  } else {
+    localStorage.removeItem('kanban_daily_report_date');
+    showToast('✅ 下次打开看板会再次弹出');
+  }
+}
+
+// ========== 复制日报发给 AI ==========
+var dailyPrompt = `🤖 你好，这是我的项目运行日报（2026-05-20）。请帮我审视一下。
+
+📋 看板地址：https://jiangjincai85-sys.github.io/mario-pm-infra/
+📊 项目数据：https://jiangjincai85-sys.github.io/mario-pm-infra/projects-data.json
+
+当前状态：
+- 共 10 个项目，2 个已完成，7 个进行中
+
+请你做的事：
+1. 读取看板项目数据JSON，逐项目检查运行状态
+2. 识别风险项目——截止日期临近、停滞超过3天的
+3. 识别需要我立即处理的事项（今日到期、高优待办）
+4. 给我一个「今日优先处理清单」，按紧急程度排序
+5. 如果有项目之间的联动机会，也请指出`;
+
+function copyDailyReport() {
+  navigator.clipboard.writeText(dailyPrompt).then(function() {
+    showToast('✅ 已复制！直接粘贴发给 AI 就行');
+  }).catch(function() {
+    showToast('❌ 复制失败，请手动选中文字复制');
+  });
+}
+
+// ========== Toast ==========
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(function() { t.classList.remove('show'); }, 2200);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
